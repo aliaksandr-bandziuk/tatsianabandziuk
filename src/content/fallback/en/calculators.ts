@@ -476,28 +476,21 @@ const gmroiCalculator: CalculatorPage = {
         { label: "Guide", kind: "text" },
         { label: "Retail in general", kind: "text" },
         { label: "Apparel", kind: "text" },
-        { label: "Source named", kind: "text" },
       ],
       rows: [
-        { cells: ["Toolio", "2.0 or more", "not given", "no"] },
+        { cells: ["Toolio", "2.0 or more", "not given"] },
         {
-          cells: [
-            "Retail Ops Toolkit",
-            "2.0 to 3.5 is good",
-            "2.5 to 4.5",
-            "no",
-          ],
+          cells: ["Retail Ops Toolkit", "2.0 to 3.5 is good", "2.5 to 4.5"],
         },
-        { cells: ["Lightspeed", "3.0", "2.5 to 3.5, with footwear", "no"] },
+        { cells: ["Lightspeed", "3.0", "2.5 to 3.5, with footwear"] },
         {
           cells: [
             "Modanomics",
             "above 3.0 is strong",
-            "2.5 to 4 luxury, 4 to 7 mid-market, 8 to 15 fast fashion",
-            "no",
+            "luxury 2.5–4, mid-market 4–7, fast fashion 8–15",
           ],
         },
-        { cells: ["Iris Finance", "3.2 or more", "1.5 to 3.0", "no"] },
+        { cells: ["Iris Finance", "3.2 or more", "1.5 to 3.0"] },
       ],
     },
     {

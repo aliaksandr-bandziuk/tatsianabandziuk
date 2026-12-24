@@ -1,7 +1,7 @@
 import "@/app/globals.css";
 import DeferredWidgets from "@/app/components/site/DeferredWidgets";
 import CustomCookieConsent, { COOKIE_BANNER_HEAD_SCRIPT } from "@/app/components/shared/CustomCookieConsent/CustomCookieConsent";
-import { ogImage, getContent, localizeHref } from "@/content";
+import { ogImage, siteName, getContent, localizeHref } from "@/content";
 import type { SiteContent } from "@/content/types";
 import { ConsultationModalProvider } from "@/app/components/site/ConsultationModal";
 import type { Metadata, Viewport } from "next";
@@ -76,12 +76,8 @@ export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
 }
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: `${SITE_NAME} — Retail and Fashion Analytics Consultant`,
-    template: `%s | ${SITE_NAME}`,
-  },
   description:
     "Assortment planning, retail pricing analysis and Power BI reporting for fashion and retail brands. Consultant based in Warsaw, working in English, Polish and Russian.",
   robots: INDEXING_ALLOWED ? undefined : NOINDEX_ROBOTS,
@@ -89,6 +85,17 @@ export const metadata: Metadata = {
   openGraph: { images: [ogImage("en")] },
   twitter: { card: "summary_large_image", images: [ogImage("en").url] },
 };
+
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await props.params;
+  return {
+    ...metadata,
+    title: {
+      default: `${SITE_NAME} — Retail and Fashion Analytics Consultant`,
+      template: `%s | ${siteName(lang)}`,
+    },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#faf8f4",

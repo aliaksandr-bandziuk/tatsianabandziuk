@@ -325,7 +325,7 @@ export const calculators: CalculatorPage[] = [
     cardTitle: "Kalkulator GMROI",
     cardText: "Zwrot z inwestycji w zapas: ile złotych marży brutto przynosi każda złotówka zapasu.",
     breadcrumb: "Kalkulator GMROI",
-    h1: { before: "Kalkulator GMROI —", accent: "marża brutto z inwestycji w zapas" },
+    h1: { before: "Kalkulator GMROI —", accent: "zwrot z inwestycji w zapasy" },
     lead:
       "Kalkulator GMROI pokazuje, ile złotych marży brutto przynosi każda złotówka zainwestowana w zapas. Wystarczy wpisać marżę brutto z okresu i przeciętny zapas w cenach zakupu.",
     body: [
@@ -344,41 +344,273 @@ export const calculators: CalculatorPage[] = [
       {
         type: "list",
         items: [
-          "Marża brutto to przychód netto ze sprzedaży minus koszt zakupu sprzedanego towaru za wybrany okres.",
-          "Przeciętny zapas wpisuje się w cenach zakupu, za ten sam okres co marżę.",
-          "Wynik czyta się jako kwotę: GMROI 1,5 oznacza 1,50 zł marży brutto z każdej złotówki zapasu.",
-          "Kalkulator można stosować dla całej firmy, kategorii, marki lub pojedynczego modelu.",
+          "Wybierz okres. Pełny rok pozwala porównać wynik z rocznym celem, a sezon z tym samym sezonem rok wcześniej.",
+          "Wpisz marżę brutto w złotych: przychód ze sprzedaży bez VAT minus koszt zakupu sprzedanego towaru.",
+          "Wpisz przeciętny zapas w cenach zakupu za ten sam okres.",
+          "Porównaj wynik z celem policzonym z własnych kosztów i z innymi kategoriami liczonymi tą samą metodą.",
         ],
       },
-      { type: "h2", id: "gmroi-wzor", text: "GMROI wzór i znaczenie wskaźnika" },
+      { type: "h2", id: "gmroi-wzor", text: "GMROI: co to jest i jaki jest wzór" },
+      {
+        type: "p",
+        text: "GMROI (gross margin return on inventory investment) to zwrot marży brutto z inwestycji w zapasy. Mówi, ile złotych marży brutto przyniosła w danym okresie każda złotówka zamrożona w towarze.",
+      },
       { type: "formula", text: "GMROI = marża brutto ÷ przeciętny zapas w cenach zakupu" },
       { type: "formula", text: "GMROI = marża brutto % × rotacja zapasów ÷ (1 − marża brutto %)" },
       {
         type: "p",
-        text: "GMROI (gross margin return on inventory investment) łączy dwa wskaźniki: marżę i rotację zapasów. Druga postać wzoru pokazuje, że ten sam wynik można osiągnąć wysoką marżą przy wolnej rotacji albo niższą marżą przy szybkiej rotacji. Dzięki temu GMROI pozwala porównywać kategorie o zupełnie innym modelu sprzedaży, np. płaszcze i podstawowe koszulki.",
+        text: "Druga postać wzoru pokazuje, że ten sam wynik można osiągnąć wysoką marżą przy wolnej rotacji albo niższą marżą przy szybkiej rotacji. Dzięki temu GMROI pozwala porównywać kategorie o zupełnie innym modelu sprzedaży, np. płaszcze i podstawowe koszulki. Wynik zapisuje się jako liczbę albo procent: 2,5 i 250% to ten sam GMROI.",
+      },
+      {
+        type: "p",
+        text: "Roczny GMROI poniżej 1 oznacza, że zapas przyniósł mniej marży brutto, niż wynosi jego wartość. To nie jest próg rentowności firmy. Czynsze, wynagrodzenia i koszty utrzymania zapasów nie wchodzą do wzoru, więc rzeczywisty próg jest zwykle wyższy.",
       },
       { type: "h2", id: "przyklad-gmroi", text: "Przykład obliczenia GMROI dla kategorii" },
       {
         type: "p",
-        text: "Kategoria wygenerowała w roku 120 000 zł marży brutto, a przeciętny zapas w cenach zakupu wynosił 80 000 zł. GMROI to 120 000 ÷ 80 000 = 1,5. Każda złotówka zamrożona w zapasie przyniosła więc 1,50 zł marży brutto. Jeśli inna kategoria przy tym samym zapasie daje GMROI 0,9, to ona w pierwszej kolejności wymaga przeglądu głębokości zakupu i cen.",
+        text: "Dwie przykładowe kategorie, ten sam rok. Dzianina przyniosła 120 000 zł marży brutto przy przeciętnym zapasie 80 000 zł, więc jej GMROI to 1,5. Okrycia wierzchnie przyniosły 150 000 zł marży, ale przeciętny zapas wynosił 150 000 zł, więc GMROI to 1,0. Okrycia zarobiły więcej w złotych, ale dzianina lepiej wykorzystała pieniądze zamrożone w towarze.",
+      },
+      {
+        type: "table",
+        caption: "Przykładowy GMROI według kategorii · jeden rok",
+        columns: [
+          { label: "Kategoria", kind: "text" },
+          { label: "Marża brutto (zł)", kind: "number" },
+          { label: "Przeciętny zapas (zł)", kind: "number" },
+          { label: "GMROI", kind: "number", format: "scale" },
+        ],
+        rows: [{ cells: ["Dzianina", 120000, 80000, 1.5] }, { cells: ["Okrycia wierzchnie", 150000, 150000, 1] }],
+      },
+      { type: "h2", id: "przecietny-zapas", text: "Przeciętny stan zapasów: wzór i GMROI w Excelu" },
+      {
+        type: "p",
+        text: "Sposób liczenia przeciętnego zapasu potrafi zmienić wynik bardziej niż sama sprzedaż. Przykład: marża brutto za rok wynosi 960 tys. zł, a stany zapasu na początek kolejnych kwartałów i na koniec roku to 400, 520, 460, 600 i 420 tys. zł.",
+      },
+      {
+        type: "table",
+        caption: "Ten sam zapas, trzy wzory na przeciętny stan",
+        columns: [
+          { label: "Metoda", kind: "text" },
+          { label: "Obliczenie (tys. zł)", kind: "text" },
+          { label: "Przeciętny zapas", kind: "number" },
+          { label: "GMROI", kind: "number", format: "scale" },
+        ],
+        rows: [
+          { cells: ["Początek i koniec okresu", "(400 + 420) ÷ 2", 410, 2.34] },
+          { cells: ["Średnia ze wszystkich stanów", "(400 + 520 + 460 + 600 + 420) ÷ 5", 480, 2] },
+          { cells: ["Średnia chronologiczna", "(200 + 520 + 460 + 600 + 210) ÷ 4", 497.5, 1.93] },
+        ],
       },
       {
         type: "p",
-        text: "Wynik poniżej 1 nie zawsze oznacza stratę, bo koszty działalności pokrywa marża z całego asortymentu. Jest jednak sygnałem, że pieniądze w zapasie tej kategorii pracują słabiej niż w innych.",
+        text: "Średnia z początku i końca roku pomija szczyt sezonu i zawyża GMROI. W modzie lepiej liczyć średnią z trzynastu stanów: bilansu otwarcia i dwunastu końców miesięcy. W Excelu marża brutto trafia do B2, a stany zapasu do C2:C14.",
+      },
+      { type: "code", caption: "GMROI w Excelu z trzynastu stanów zapasu.", code: "=B2/ŚREDNIA(C2:C14)" },
+      { type: "h2", id: "dobry-gmroi", text: "Jaki GMROI jest dobry: porównanie publikowanych wartości" },
+      {
+        type: "p",
+        text: "Oficjalnej normy nie ma. Dla handlu ogółem poradniki podają cele od 2,0 do 3,2, a dla odzieży od 1,5 do 15. Żaden z pięciu poradników w tabeli nie wskazuje źródła swoich wartości.",
+      },
+      {
+        type: "table",
+        caption: "Publikowane wartości GMROI · stan na grudzień 2026",
+        columns: [
+          { label: "Poradnik", kind: "text" },
+          { label: "Handel ogółem", kind: "text" },
+          { label: "Odzież", kind: "text" },
+        ],
+        rows: [
+          { cells: ["Toolio", "od 2,0", "nie podano"] },
+          { cells: ["Leafio", "powyżej 2,0 dobry, cel 3,0", "może przekraczać 3,5"] },
+          { cells: ["Lightspeed", "3,0", "2,5–3,5 razem z obuwiem"] },
+          { cells: ["Modanomics", "powyżej 3,0", "2,5–4 luksus, 4–7 środek rynku, 8–15 fast fashion"] },
+          { cells: ["Iris Finance", "od 3,2", "1,5–3,0"] },
+        ],
+      },
+      { type: "h2", id: "gmroi-lpp", text: "GMROI LPP, Inditex, H&M, Gap i Abercrombie & Fitch" },
+      {
+        type: "p",
+        text: "Zamiast powtarzać cudze normy, policzyłam GMROI z opublikowanych wyników pięciu grup odzieżowych za rok obrotowy 2025. Metoda jest wszędzie ta sama: zysk brutto ze sprzedaży za rok podzielony przez średnią z zapasu na początek i na koniec roku.",
+      },
+      {
+        type: "figure",
+        src: "/images/blog/gmroi-fashion-retailers-pl.svg",
+        alt: "GMROI pięciu grup odzieżowych za rok obrotowy 2025, policzony jako zysk brutto ze sprzedaży podzielony przez średnią z zapasu na początek i koniec roku. Inditex 7,07, Abercrombie & Fitch 5,50, H&M 3,22, Gap 2,93, LPP 2,77. Zaznaczony pas to cele z poradników dla handlu ogółem, od 2,0 do 3,2: LPP i Gap mieszczą się w nim, H&M jest tuż powyżej.",
+        width: 960,
+        height: 462,
+        caption: "Rok obrotowy 2025. W H&M kończy się w listopadzie, w pozostałych spółkach w styczniu 2026.",
+      },
+      {
+        type: "table",
+        caption: "GMROI z opublikowanych wyników · rok obrotowy 2025",
+        columns: [
+          { label: "Grupa", kind: "text" },
+          { label: "Zysk brutto ze sprzedaży", kind: "text" },
+          { label: "Średnia z zapasu na początek i koniec roku", kind: "text" },
+          { label: "GMROI", kind: "number", format: "scale" },
+        ],
+        rows: [
+          { cells: ["Inditex (Zara)", "23 222 mln €", "3 285 mln €", 7.07] },
+          { cells: ["Abercrombie & Fitch", "3 237 mln $", "588 mln $", 5.5] },
+          { cells: ["H&M", "121 821 mln SEK", "37 888 mln SEK", 3.22] },
+          { cells: ["Gap", "6 268 mln $", "2 137 mln $", 2.93] },
+          { cells: ["LPP (Sinsay, Reserved)", "12 842 mln zł", "4 628 mln zł", 2.77] },
+        ],
+      },
+      {
+        type: "p",
+        text: "To punkt odniesienia, nie cel. Dane obejmują całe grupy, razem z e-commerce i wyprzedażami, a spółki nie zaliczają tych samych kosztów do kosztu sprzedaży. Abercrombie & Fitch nie podaje zysku brutto, więc to przychody minus koszt sprzedaży.",
+      },
+      { type: "h2", id: "cel-gmroi", text: "Jak obliczyć docelowy GMROI z własnych kosztów" },
+      {
+        type: "p",
+        text: "Cel, który coś znaczy dla firmy, wynika z kosztów, które marża ma pokryć, i z budżetu na zapas.",
+      },
+      { type: "formula", text: "Docelowy GMROI = (koszty operacyjne + planowany zysk operacyjny) ÷ przeciętny zapas w cenach zakupu" },
+      {
+        type: "p",
+        text: "Przykładowa marka ma rocznie 6 000 000 zł sprzedaży netto, 2 700 000 zł kosztów operacyjnych, planuje 300 000 zł zysku operacyjnego i utrzymuje przeciętnie 1 200 000 zł zapasu. Próg rentowności to 2 700 000 ÷ 1 200 000 = 2,25, a cel to 3 000 000 ÷ 1 200 000 = 2,5. Wynik 2,0 spełniałby popularną regułę z poradników, a marka i tak miałaby stratę operacyjną.",
+      },
+      {
+        type: "p",
+        text: "Każdy koszt liczy się raz. Jeśli czynsz lub logistyka są już w koszcie sprzedaży, nie dodawaj ich do kosztów operacyjnych. Z celu wynika rotacja zapasów, której kategoria potrzebuje przy swojej marży:",
+      },
+      { type: "formula", text: "Potrzebna rotacja = docelowy GMROI × (1 − marża brutto %) ÷ marża brutto %" },
+      {
+        type: "table",
+        caption: "Rotacja i tygodnie zapasu potrzebne do GMROI 2,5",
+        columns: [
+          { label: "Marża brutto", kind: "text" },
+          { label: "Potrzebna rotacja w roku", kind: "number" },
+          { label: "Średnio tygodni zapasu", kind: "number" },
+        ],
+        rows: [{ cells: ["60%", 1.67, 31] }, { cells: ["50%", 2.5, 21] }, { cells: ["40%", 3.75, 14] }, { cells: ["30%", 5.83, 9] }],
+      },
+      {
+        type: "p",
+        text: "Cel dotyczy średniej dla całej firmy, a nie każdej kategorii z osobna. Kategoria tania w obsłudze może mieć wynik niższy, a ta, która wymaga więcej miejsca, ludzi lub obsługi zwrotów, musi mieć wyższy. Gdy zmienia się planowany zapas, cel trzeba policzyć od nowa.",
+      },
+      { type: "h2", id: "zastosowanie-gmroi", text: "Do czego kupiec i category manager używają GMROI" },
+      {
+        type: "list",
+        items: [
+          "Podział budżetu zakupowego: kategoria z wyższym GMROI zarabia więcej na tej samej kwocie zapasu, więc jako pierwsza może dostać większy udział.",
+          "Wybór między głębokością a szerokością oferty: dodatkową marżę porównuje się z dodatkowym zapasem, a nie ze średnią kategorii.",
+          "Przegląd wolno rotujących modeli: dobra marża procentowa może ukrywać towar, który leży przez większość roku.",
+          "Rozmowa z finansami: GMROI łączy w jednym wzorze marżę kupca i kapitał zamrożony w zapasach.",
+        ],
+      },
+      { type: "h2", id: "jak-poprawic-gmroi", text: "Jak poprawić GMROI: marża, zapas i sprzedaż" },
+      {
+        type: "p",
+        text: "GMROI rośnie, gdy ten sam zapas przynosi więcej marży albo gdy ta sama marża wymaga mniejszego zapasu. Przykładowa kategoria zaczyna od 1 000 000 zł sprzedaży netto, marży 50% i przeciętnego zapasu 250 000 zł.",
+      },
+      {
+        type: "table",
+        caption: "Wpływ pojedynczej zmiany na GMROI · przykładowa kategoria",
+        columns: [
+          { label: "Zmiana", kind: "text" },
+          { label: "Marża brutto (zł)", kind: "number" },
+          { label: "Przeciętny zapas (zł)", kind: "number" },
+          { label: "GMROI", kind: "number", format: "scale" },
+        ],
+        rows: [
+          { cells: ["Punkt wyjścia", 500000, 250000, 2] },
+          { cells: ["Zapas −10%, sprzedaż bez zmian", 500000, 225000, 2.22] },
+          { cells: ["Zapas −10%, sprzedaż −5%", 475000, 225000, 2.11] },
+          { cells: ["Marża +2 p.p., sprzedaż i zapas bez zmian", 520000, 250000, 2.08] },
+          { cells: ["Zapas +10%, sprzedaż +5%", 525000, 275000, 1.91] },
+        ],
+      },
+      {
+        type: "p",
+        text: "Dwa wiersze ze zmianą sprzedaży pokazują pułapkę. Cięcie zapasu podnosi GMROI do 2,11, choć kategoria traci 25 000 zł marży. Dołożenie zapasu obniża go do 1,91, choć marża rośnie o 25 000 zł. Dlatego dodatkowy zapas warto ocenić osobno: tutaj 25 000 zł marży z 25 000 zł zapasu daje GMROI 1,0, czyli mniej niż średnia kategorii.",
+      },
+      { type: "h2", id: "gmroi-sezon", text: "GMROI za sezon, kwartał lub miesiąc: jak przeliczyć na rok" },
+      {
+        type: "p",
+        text: "Marża narasta z każdym tygodniem, a przeciętny zapas nie. Wynik za 13 tygodni jest więc mniej więcej cztery razy niższy niż roczny i trzeba go przeliczyć, zanim porówna się go z rocznym celem.",
+      },
+      { type: "formula", text: "GMROI w skali roku = GMROI za okres × 52 ÷ liczba tygodni w okresie" },
+      {
+        type: "p",
+        text: "Sezon z marżą brutto 75 000 zł i przeciętnym zapasem 120 000 zł ma GMROI 0,625 za 13 tygodni, czyli 2,5 w skali roku. Takie przeliczenie zakłada, że reszta roku będzie podobna, a w modzie rzadko tak jest. Dla kategorii sezonowych lepsze są ostatnie 52 tygodnie albo ten sam sezon rok wcześniej, zawsze razem z tygodniami wyprzedaży.",
+      },
+      { type: "h2", id: "roznice-gmroi", text: "Dlaczego GMROI różnych firm trudno porównać" },
+      {
+        type: "list",
+        items: [
+          "Koszt sprzedaży zawiera różne pozycje. LPP pokazuje czynsze sklepów i koszty dystrybucji w kosztach operacyjnych, poniżej zysku brutto. Gap łączy koszt towaru z kosztami lokali w jednej pozycji, co obniża zysk brutto i GMROI. Abercrombie & Fitch podaje koszt sprzedaży bez amortyzacji.",
+          "Przeciętny zapas liczy się inaczej. W raporcie wewnętrznym można użyć trzynastu stanów, a w tabeli powyżej są tylko dwa. Jeśli oba przypadają na sezonowy dołek, GMROI wygląda lepiej.",
+          "Modele biznesowe są różne. Firma, która projektuje i sprzedaje własną markę, zatrzymuje marżę, którą sklep wielomarkowy dzieli z dostawcami.",
+        ],
+      },
+      { type: "h2", id: "ograniczenia-gmroi", text: "Ograniczenia wskaźnika GMROI" },
+      {
+        type: "list",
+        items: [
+          "Utracona sprzedaż. Puste półki obniżają przeciętny zapas, więc GMROI może rosnąć, gdy klienci nie znajdują swojego rozmiaru.",
+          "Koszty utrzymania zapasów. Magazyn, ubezpieczenie, finansowanie i ubytki nie wchodzą do wzoru, chyba że są w koszcie sprzedaży.",
+          "Odpisy na zapasy. Obniżenie wartości starego towaru poprawia późniejszy GMROI, choć zakupy nie są lepsze.",
+          "Towar w komisie. Nie należy do firmy i nie ma go w jej zapasie, więc takiego GMROI nie da się porównać z towarem własnym.",
+          "Zwroty w drodze. Dopóki nie są zaksięgowane, sprzedaż i marża są zawyżone, co najmocniej widać w e-commerce.",
+        ],
+      },
+      { type: "h2", id: "gmroi-power-bi", text: "GMROI w Power BI: miary DAX" },
+      {
+        type: "p",
+        text: "Zapas to stan na dany dzień, więc po czasie się go uśrednia, a nie sumuje. Miary zakładają tygodniowe stany zapasu z wartością w cenach zakupu, oznaczoną tabelę dat i gotową miarę [Marża brutto]. Nazwy tabel i kolumn trzeba zamienić na własne.",
+      },
+      {
+        type: "code",
+        caption: "Zapas na koniec tygodnia i jego średnia z wybranego okresu.",
+        code: "Zapas na koniec =\nVAR OstatniStan =\n    CALCULATE (\n        MAX ( Zapas[Data] ),\n        ALLEXCEPT ( Zapas, Kalendarz )\n    )\nRETURN\n    CALCULATE (\n        SUM ( Zapas[WartoscZakupu] ),\n        Kalendarz[Data] = OstatniStan\n    )\n\nPrzeciętny zapas =\nAVERAGEX (\n    VALUES ( Kalendarz[KoniecTygodnia] ),\n    [Zapas na koniec]\n)",
+      },
+      {
+        type: "code",
+        caption: "GMROI z ostatnich 52 tygodni, porównywalny z rocznym celem.",
+        code: "GMROI 52T =\nVAR OstatniStan =\n    CALCULATE (\n        MAX ( Zapas[Data] ),\n        ALLEXCEPT ( Zapas, Kalendarz )\n    )\nVAR Okno =\n    DATESINPERIOD ( Kalendarz[Data], OstatniStan, -364, DAY )\nRETURN\n    CALCULATE (\n        DIVIDE ( [Marża brutto], [Przeciętny zapas] ),\n        Okno\n    )",
+      },
+      {
+        type: "p",
+        text: "AVERAGEX pomija tygodnie bez wartości. Jeśli w danych nie ma wierszy z zerowym stanem, kategoria wyprzedana przez dziesięć tygodni zostanie uśredniona tylko z pozostałych 42 i jej GMROI wyjdzie za niski. Pomaga zapisywanie zer albo dzielenie sumy przez liczbę tygodni.",
+      },
+      { type: "h2", id: "gmroii-gmros-gmrol", text: "GMROII, GMROS i GMROL: co oznaczają te skróty" },
+      {
+        type: "list",
+        items: [
+          "GMROII: gross margin return on inventory investment. To ten sam wskaźnik co GMROI, tylko z drugim „I” od słowa investment.",
+          "GMROS lub GMROF: marża brutto w przeliczeniu na powierzchnię sprzedaży.",
+          "GMROL: marża brutto w przeliczeniu na koszt pracy lub liczbę godzin.",
+        ],
       },
       { type: "h2", id: "bledy-gmroi", text: "Najczęstsze błędy przy liczeniu GMROI" },
       {
         type: "list",
         items: [
           "Wpisanie zapasu w cenach detalicznych zamiast w cenach zakupu.",
-          "Użycie przychodu zamiast marży brutto.",
-          "Porównywanie GMROI z różnych okresów, np. sezonu i całego roku.",
+          "Użycie przychodu albo marży procentowej zamiast marży brutto w złotych.",
+          "Liczenie marży od przychodu z VAT.",
+          "Porównywanie wyniku za sezon z rocznym celem.",
           "Pomijanie obniżek w marży, co zawyża wynik kategorii sprzedawanych w promocji.",
+          "Mnożenie marży procentowej przez rotację bez dzielenia przez (1 − marża). Przy marży 40% i rotacji 3,0 daje to 1,20 zamiast poprawnego 2,00.",
         ],
       },
+      { type: "h2", id: "zrodla-gmroi", text: "Źródła danych o GMROI i wynikach spółek" },
       {
-        type: "p",
-        text: "GMROI warto czytać razem z innymi wskaźnikami: sell-through, rotacją zapasów i udziałem sprzedaży w pełnej cenie. Dopiero zestawienie tych liczb pokazuje, czy słaby wynik wynika ze zbyt głębokiego zakupu, zbyt niskiej ceny, czy z obniżek. Pełny zestaw wskaźników opisuje artykuł o KPI w handlu detalicznym.",
+        type: "sources",
+        items: [
+          { label: "Grupa LPP, skonsolidowany raport roczny za 2025", url: "https://www.lpp.com/wp-content/uploads/2026/03/GK_LPP-Skonsolidowany-roczny-raport-za-2025.pdf" },
+          { label: "Inditex, wyniki za rok 2025 (EN)", url: "https://www.inditex.com/itxcomweb/api/media/1da2c9d1-dbca-49fb-9563-982a8a27fae6/INDITEXFullYear2025.pdf" },
+          { label: "H&M Group, raport za cały rok 2025 (EN)", url: "https://hmgroup.com/wp-content/uploads/2026/01/H-M-Hennes-Mauritz-AB-Full-year-report-2025.pdf" },
+          { label: "Gap Inc., wyniki za rok 2025 (EN)", url: "https://www.sec.gov/Archives/edgar/data/39911/000162828026015208/q42025eprexhibit991.htm" },
+          { label: "Abercrombie & Fitch Co., wyniki za rok 2025 (EN)", url: "https://www.sec.gov/Archives/edgar/data/1018840/000101884026000006/q42025pressrelease.htm" },
+          { label: "Toolio, poradnik o GMROI (EN)", url: "https://www.toolio.com/post/the-complete-guide-to-gmroi-for-retail-brands" },
+          { label: "Leafio, analiza GMROI (EN)", url: "https://www.leafio.ai/blog/gross-margin-return-on-investment-analysis/" },
+          { label: "Lightspeed, GMROI w handlu (EN)", url: "https://www.lightspeedhq.com/blog/gmroi-in-retail/" },
+          { label: "Modanomics, wzór na GMROI (EN)", url: "https://modanomics.com/2026/06/15/gmroi-formula/" },
+          { label: "Iris Finance, GMROI i wartości odniesienia (EN)", url: "https://www.irisfinance.co/blog/gmroi-formula-and-benchmarks" },
+        ],
       },
     ],
     faqTitle: "Kalkulator GMROI — najczęstsze pytania",
@@ -386,7 +618,7 @@ export const calculators: CalculatorPage[] = [
       {
         question: "Co to jest GMROI?",
         answer:
-          "GMROI to wskaźnik zwrotu marży brutto z inwestycji w zapas. Pokazuje, ile złotych marży brutto przynosi każda złotówka zapasu w cenach zakupu. Łączy w jednej liczbie marżę i rotację zapasów.",
+          "GMROI to wskaźnik zwrotu marży brutto z inwestycji w zapasy. Pokazuje, ile złotych marży brutto przynosi każda złotówka zapasu w cenach zakupu. Łączy w jednej liczbie marżę i rotację zapasów.",
       },
       {
         question: "Jak obliczyć GMROI?",
@@ -396,19 +628,29 @@ export const calculators: CalculatorPage[] = [
       {
         question: "Jaki GMROI jest dobry?",
         answer:
-          "Wynik powyżej 1 oznacza, że zapas przynosi w okresie więcej marży brutto, niż wynosi jego przeciętna wartość w cenach zakupu. Dobry poziom zależy od kategorii, modelu sprzedaży i kosztów firmy, dlatego GMROI porównuje się głównie między kategoriami i z poprzednimi sezonami.",
+          "Taki, który pokrywa koszty operacyjne i planowany zysk: ich sumę dzieli się przez przeciętny zapas w cenach zakupu. Oficjalnej normy nie ma, a poradniki podają dla handlu od 2,0 do 3,2. Z wyników za rok 2025 wychodzi 2,77 dla LPP, 3,22 dla H&M i 7,07 dla Inditex.",
+      },
+      {
+        question: "Czy GMROI liczy się w procentach?",
+        answer:
+          "Można go zapisać na oba sposoby. GMROI 2,5 to to samo co 250%. Nie należy go mylić z marżą procentową, która jest udziałem w cenie sprzedaży.",
       },
       {
         question: "Czym GMROI różni się od rotacji zapasów?",
         answer:
           "Rotacja zapasów mówi tylko, jak szybko sprzedaje się towar. GMROI dodaje do tego marżę, więc pokazuje, czy szybka sprzedaż przynosi też pieniądze. Kategoria z wysoką rotacją i niską marżą może mieć niższy GMROI niż wolniej rotująca kategoria z wysoką marżą.",
       },
+      {
+        question: "Czy GMROI poniżej 1 oznacza stratę?",
+        answer:
+          "Nie musi. Oznacza, że zapas przyniósł w okresie mniej marży brutto, niż wynosi jego wartość. Za kwartał to normalny wynik, bo 0,625 za 13 tygodni odpowiada 2,5 w skali roku. O stracie decyduje porównanie z progiem policzonym z kosztów firmy.",
+      },
     ],
     relatedPostKey: "retail-kpis",
     seo: {
-      title: "Kalkulator GMROI — wzór i zwrot z zapasu",
+      title: "Kalkulator GMROI: co to jest, wzór i dobry wynik",
       description:
-        "Darmowy kalkulator GMROI: ile złotych marży brutto przynosi każda złotówka zapasu. GMROI wzór, przykład dla kategorii i najczęstsze błędy.",
+        "Kalkulator GMROI z wzorem i przykładem, cel z własnych kosztów, Excel i Power BI oraz GMROI policzony dla LPP, Inditex, H&M i Gap.",
     },
   },
   {

@@ -329,6 +329,11 @@ const OG_CARD = {
   },
 } as const;
 
+/** Her name as visitors of this language see it: Cyrillic on Russian pages (owner's rule). */
+export function siteName(lang: string): string {
+  return OG_CARD[isLocale(lang) ? lang : "en"].name;
+}
+
 export function ogImage(lang: string) {
   const l = isLocale(lang) ? lang : "en";
   return {
@@ -383,7 +388,7 @@ export function pageMetadata(
       title: seo.title,
       description: seo.description,
       url: canonical,
-      siteName: SITE_NAME,
+      siteName: siteName(lang),
       locale: { en: "en_GB", pl: "pl_PL", ru: "ru_RU" }[lang] ?? "en_GB",
       type: opts.type ?? "website",
       images: [ogImage(lang)],

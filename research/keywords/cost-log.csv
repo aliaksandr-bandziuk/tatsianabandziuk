@@ -516,3 +516,12 @@ timestamp,endpoint,cache_name,tasks,cost_usd
 2026-12-24T17:25:59.635Z,/v3/serp/google/organic/live/advanced,serp-us-gmroi-2026-12-24,1,0.00615
 2026-12-24T17:26:19.014Z,/v3/serp/google/organic/live/advanced,serp-us-gmroi-formula-2026-12-24,1,0.00615
 2026-12-24T17:26:22.807Z,/v3/serp/google/organic/live/advanced,serp-us-calculating-gmroi-2026-12-24,1,0.00615
+2026-12-24T20:03:18.601Z,/v3/keywords_data/google_ads/search_volume/live,gmroivol-pl-2026-12-24,1,0.09
+2026-12-24T20:03:20.390Z,/v3/keywords_data/google_ads/search_volume/live,gmroivol-kz-2026-12-24,1,0.09
+2026-12-24T20:03:23.816Z,/v3/keywords_data/google_ads/search_volume/live,gmroivol-ua-2026-12-24,1,0.09
+2026-12-24T20:03:26.730Z,/v3/serp/google/organic/live/advanced,gmroiserp-pl-gmroi-2026-12-24,1,0.006
+2026-12-24T20:03:30.854Z,/v3/serp/google/organic/live/advanced,gmroiserp-pl-rentowność-zapasów-2026-12-24,1,0.00615
+2026-12-24T20:03:31.037Z,/v3/dataforseo_labs/google/keyword_suggestions/live,gmroisug-pl-2026-12-24,1,0.012
+2026-12-24T20:03:36.523Z,/v3/serp/google/organic/live/advanced,gmroiserp-kz-gmroi-2026-12-24,1,0.00615
+2026-12-24T20:03:45.261Z,/v3/serp/google/organic/live/advanced,gmroiserp-kz-рентабельность-запасов-2026-12-24,1,0.00615
+2026-12-24T20:03:45.432Z,/v3/dataforseo_labs/google/keyword_suggestions/live,gmroisug-kz-2026-12-24,1,0.012
