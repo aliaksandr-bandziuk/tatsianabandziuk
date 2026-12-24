@@ -113,7 +113,15 @@ export default function DataSheet({
     };
   }, []);
 
-  const fmt = new Intl.NumberFormat(lang === "en" ? "en-GB" : lang, { maximumFractionDigits: 1 });
+  const locale = lang === "en" ? "en-GB" : lang;
+  // A column that holds hundredths shows them in every row: 1.25 must not read as 1.3.
+  const fmts = columns.map((_, c) => {
+    const hundredths = rows.some((row) => {
+      const v = row.cells[c];
+      return typeof v === "number" && Math.abs(v * 10 - Math.round(v * 10)) > 1e-6;
+    });
+    return new Intl.NumberFormat(locale, hundredths ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 1 });
+  });
 
   return (
     <figure className={s.figure}>
@@ -184,7 +192,7 @@ export default function DataSheet({
                       )}
                       {trendColumn === c && row.trend && <span className={`${s.icon} ${s[row.trend]}`} aria-hidden="true" />}
                       <span className={s.value}>
-                        {typeof v === "number" ? fmt.format(v) : v}
+                        {typeof v === "number" ? fmts[c].format(v) : v}
                         {col.suffix && typeof v === "number" ? col.suffix : ""}
                       </span>
                     </Cell>

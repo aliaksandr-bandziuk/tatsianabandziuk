@@ -113,6 +113,21 @@
   }
 }
 
+.sources {
+  margin: 0 0 26px;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.6;
+
+  li + li {
+    margin-top: 6px;
+  }
+
+  a {
+    overflow-wrap: anywhere;
+  }
+}
+
 .aside {
   position: sticky;
   top: 100px;

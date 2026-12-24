@@ -179,6 +179,22 @@ export const articleFigure = block(
   "alt",
 );
 
+export const articleSources = block(
+  "articleSources",
+  "Sources (external links)",
+  [
+    objects(
+      "items",
+      [
+        str("label", { required: true, description: "Publisher and title" }),
+        str("url", { required: true, description: "Full address, https://" }),
+      ],
+      { preview: { title: "label", subtitle: "url" } },
+    ),
+  ],
+  "items.0.label",
+);
+
 export const ARTICLE_BLOCKS = [
   articleParagraph,
   articleHeading,
@@ -190,6 +206,7 @@ export const ARTICLE_BLOCKS = [
   articleVideo,
   articleTable,
   articleFigure,
+  articleSources,
 ];
 
 export const ARTICLE_BLOCK_NAMES = ARTICLE_BLOCKS.map((b) => b.name);

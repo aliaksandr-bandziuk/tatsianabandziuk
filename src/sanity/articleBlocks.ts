@@ -12,6 +12,7 @@ export const ARTICLE_BLOCK_TYPES: Record<ArticleBlock["type"], string> = {
   video: "articleVideo",
   table: "articleTable",
   figure: "articleFigure",
+  sources: "articleSources",
 };
 
 /** Sanity object type → ArticleBlock `type`. */

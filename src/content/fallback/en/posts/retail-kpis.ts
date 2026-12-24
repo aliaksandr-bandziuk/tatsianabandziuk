@@ -86,7 +86,7 @@ export const post: Post = {
     { type: "formula", text: "GMROI = gross margin ÷ average inventory at cost" },
     {
       type: "p",
-      text: "A category that earned 120,000 of gross margin over the year with average stock of 80,000 at cost has a GMROI of 1.5: every 1 invested in stock returned 1.50 of margin. Below 1, the stock earns less than it costs to hold. As a rough guide for fashion, I treat anything above 2 as healthy and above 3 as strong, but the right level depends on your operating costs, so set the threshold with finance.",
+      text: "A category that earned 120,000 of gross margin over the year with average stock of 80,000 at cost has a GMROI of 1.5: every 1 invested in stock returned 1.50 of margin. Below 1, the stock earns less gross margin in a year than the money invested in it. As a rough guide for fashion, I treat anything above 2 as healthy and above 3 as strong, but the right level depends on your operating costs. To calculate your own target, add annual operating costs and target operating profit, then divide by average inventory at cost.",
     },
     {
       type: "p",
@@ -169,7 +169,7 @@ export const post: Post = {
     },
     {
       question: "What is a good GMROI in fashion retail?",
-      answer: "A GMROI below 1 means stock earns less margin than it costs. Above 2 is generally healthy for fashion and above 3 is strong, but the right threshold depends on the brand’s operating costs. Agree it with finance and compare categories against it.",
+      answer: "There is no official standard. As a rough guide for fashion, I treat an annual GMROI above 2 as healthy and above 3 as strong. The right threshold depends on the brand’s operating costs: add them to the target operating profit and divide by average inventory at cost.",
     },
     {
       question: "How do you calculate weeks of cover?",

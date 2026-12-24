@@ -125,6 +125,23 @@ export async function ArticleBody({
                 ))}
               </ul>
             );
+          case "sources":
+            return (
+              <ul key={i} className={s.sources}>
+                {b.items.map((it) => (
+                  <li key={it.url}>
+                    <a
+                      className="link"
+                      href={it.url}
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      {it.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            );
           case "calculator": {
             const page = standalone ? undefined : calculatorByKind(c, b.kind);
             return (

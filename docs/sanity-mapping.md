@@ -81,3 +81,5 @@ Map in `src/sanity/articleBlocks.ts`; the model's `type` becomes the Sanity `_ty
 | `calculator` | `articleCalculator` | `labels` record ↔ list of `{id, label}` |
 | `video` | `articleVideo` | |
 | `table` | `articleTable` | `rows[].cells` stored as strings; number columns are converted back to numbers by the loader |
+| `figure` | `articleFigure` | |
+| `sources` | `articleSources` | external links: `items[].label`, `items[].url` |

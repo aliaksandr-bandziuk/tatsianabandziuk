@@ -181,6 +181,11 @@ export type ArticleBlock =
       caption?: string;
     }
   | {
+      /** External sources of the figures on the page, as a list of links. */
+      type: "sources";
+      items: { label: string; url: string }[];
+    }
+  | {
       type: "table";
       caption?: string;
       columns: {

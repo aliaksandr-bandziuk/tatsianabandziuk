@@ -124,6 +124,7 @@ for (const lang of Object.keys(CONTENT) as Locale[]) {
     const text = page.body.reduce((n, b) => n + (b.type === "p" || b.type === "h2" ? words(b.text) : b.type === "list" ? words(b.items.join(" ")) : 0), words(page.lead));
     if (text < 300) err(`${lang} calculator ${plan.key}: ${text} words of explanation, needs at least 300`);
     for (const b of page.body) {
+      if (b.type === "sources") for (const it of b.items) if (!it.label.trim() || !/^https:\/\//.test(it.url)) err(`${lang} calculator ${plan.key}: bad source "${it.label}" ${it.url}`);
       if (b.type !== "calculator") continue;
       const spec = CALCULATOR_FIELDS[b.kind];
       for (const f of [...spec.inputs, ...spec.results]) if (!b.labels[f.id]?.trim()) err(`${lang} calculator ${plan.key}: no label for "${f.id}"`);

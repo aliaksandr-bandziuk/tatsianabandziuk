@@ -506,3 +506,13 @@ timestamp,endpoint,cache_name,tasks,cost_usd
 2026-09-19T08:52:16.642Z,/v3/serp/google/organic/live/advanced,terms_serp-ru-эксперт,1,0.00215
 2026-09-19T08:52:20.054Z,/v3/serp/google/organic/live/advanced,terms_serp-ru-консультант-по-аналитике,1,0.00215
 2026-09-19T08:52:22.472Z,/v3/serp/google/organic/live/advanced,terms_serp-ru-эксперт-по-аналитике,1,0.00215
+2026-12-24T16:53:16.148Z,/v3/dataforseo_labs/google/ranked_keywords/live,ranked-uk-2026-12-24,1,0.01236
+2026-12-24T16:53:17.186Z,/v3/dataforseo_labs/google/ranked_keywords/live,ranked-us-2026-12-24,1,0.01296
+2026-12-24T16:53:18.906Z,/v3/dataforseo_labs/google/ranked_keywords/live,ranked-pl-2026-12-24,1,0.01212
+2026-12-24T16:53:19.715Z,/v3/dataforseo_labs/google/ranked_keywords/live,ranked-kz-2026-12-24,1,0.012
+2026-12-24T16:54:08.386Z,/v3/keywords_data/google_ads/search_volume/live,gapvol-uk-2026-12-24,1,0.09
+2026-12-24T16:54:10.757Z,/v3/keywords_data/google_ads/search_volume/live,gapvol-us-2026-12-24,1,0.09
+2026-12-24T16:54:13.413Z,/v3/keywords_data/google_ads/search_volume/live,gapvol-pl-2026-12-24,1,0.09
+2026-12-24T17:25:59.635Z,/v3/serp/google/organic/live/advanced,serp-us-gmroi-2026-12-24,1,0.00615
+2026-12-24T17:26:19.014Z,/v3/serp/google/organic/live/advanced,serp-us-gmroi-formula-2026-12-24,1,0.00615
+2026-12-24T17:26:22.807Z,/v3/serp/google/organic/live/advanced,serp-us-calculating-gmroi-2026-12-24,1,0.00615
