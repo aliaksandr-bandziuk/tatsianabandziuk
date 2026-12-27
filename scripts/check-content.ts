@@ -102,6 +102,8 @@ for (const lang of Object.keys(CONTENT) as Locale[]) {
       else if (b.type === "calculator") {
         const spec = CALCULATOR_FIELDS[b.kind];
         for (const f of [...spec.inputs, ...spec.results]) if (!b.labels[f.id]?.trim()) err(`${lang} post ${p.key}: calculator ${b.kind} has no label for "${f.id}"`);
+      } else if (b.type === "sources") {
+        for (const it of b.items) if (!it.label.trim() || !/^https:\/\//.test(it.url)) err(`${lang} post ${p.key}: bad source "${it.label}" ${it.url}`);
       } else if (b.type === "video" && !/^[\w-]{11}$/.test(b.youtubeId)) err(`${lang} post ${p.key}: invalid YouTube id "${b.youtubeId}"`);
     }
     if (p.placeholder) warn(`${lang} post ${p.key}: body is a stand-in (placeholder: true)`);

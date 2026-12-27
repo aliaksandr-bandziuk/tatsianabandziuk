@@ -20,6 +20,8 @@ export const SHEET_EVENT = "sheet-selection";
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const GREEN: [number, number, number] = [15, 89, 67];
 const LIGHT: [number, number, number] = [247, 249, 247];
+/** A text column with a cell longer than this wraps, so a table of descriptions fits the page. */
+const LONG_TEXT = 24;
 
 function scaleColor(t: number) {
   const k = t * 0.85;
@@ -113,6 +115,8 @@ export default function DataSheet({
     };
   }, []);
 
+  const longText = columns.map((col, c) => col.kind === "text" && rows.some((row) => String(row.cells[c]).length > LONG_TEXT));
+
   const locale = lang === "en" ? "en-GB" : lang;
   // A column that holds hundredths shows them in every row: 1.25 must not read as 1.3.
   const fmts = columns.map((_, c) => {
@@ -120,7 +124,10 @@ export default function DataSheet({
       const v = row.cells[c];
       return typeof v === "number" && Math.abs(v * 10 - Math.round(v * 10)) > 1e-6;
     });
-    return new Intl.NumberFormat(locale, hundredths ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 1 });
+    // The same for tenths: 20 next to 8.6 reads as 20.0.
+    const tenths = rows.some((row) => typeof row.cells[c] === "number" && !Number.isInteger(row.cells[c]));
+    const digits = hundredths ? 2 : tenths ? 1 : 0;
+    return new Intl.NumberFormat(locale, { minimumFractionDigits: digits, maximumFractionDigits: Math.max(1, digits) });
   });
 
   return (
@@ -169,7 +176,7 @@ export default function DataSheet({
                     <Cell
                       key={c}
                       scope={Cell === "th" ? "row" : undefined}
-                      className={`${col.kind === "text" ? s.left : ""} ${inBox(r, c) && !isAnchor ? s.inRange : ""} ${isAnchor ? s.active : ""}`}
+                      className={`${col.kind === "text" ? s.left : ""} ${longText[c] ? s.long : ""} ${inBox(r, c) && !isAnchor ? s.inRange : ""} ${isAnchor ? s.active : ""}`}
                       style={style}
                       onMouseDown={(e) => {
                         e.preventDefault();

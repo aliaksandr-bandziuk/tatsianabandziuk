@@ -74,6 +74,14 @@
   text-align: left !important;
 }
 
+// A sentence rather than a value: wraps, in the text face.
+.sheet .long {
+  min-width: 150px;
+  padding-block: 8px;
+  white-space: normal;
+  font: 400 13px/1.35 var(--font-body), sans-serif;
+}
+
 // Row and column headers of the selected range, as in Excel.
 .hl {
   background: var(--tint-3) !important;
