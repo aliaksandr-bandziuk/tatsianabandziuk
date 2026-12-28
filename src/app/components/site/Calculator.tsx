@@ -5,10 +5,10 @@ import type { CalculatorKind } from "@/content/types";
 import { CALCULATOR_FIELDS, type Result } from "@/content/calculators";
 import s from "./calculator.module.scss";
 
-const LOCALE: Record<string, string> = { en: "en-GB", pl: "pl-PL", ru: "ru-RU" };
+export const LOCALE: Record<string, string> = { en: "en-GB", pl: "pl-PL", ru: "ru-RU" };
 
 /** EN: "1,234.5" (comma = thousands). PL/RU: "1 234,5" (comma = decimal; a dot is also read as decimal). */
-function parse(raw: string, lang: string): number {
+export function parse(raw: string, lang: string): number {
   // \s also matches the no-break spaces Intl uses as thousands separators.
   let t = raw.replace(/[\s%×]/g, "");
   if (lang === "en") t = t.replace(/,/g, "");
@@ -35,7 +35,7 @@ export default function Calculator({ kind, title, labels, note, hint, lang }: Pr
     if (n === null || !Number.isFinite(n)) return "—";
     switch (r.format) {
       case "percent":
-        return `${nf.format(n * 100)} %`;
+        return `${nf.format(n * 100)}%`;
       case "ratio":
         return `${nf.format(n)}×`;
       default:

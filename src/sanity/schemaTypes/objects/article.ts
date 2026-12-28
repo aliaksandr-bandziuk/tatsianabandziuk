@@ -95,7 +95,8 @@ export const articleCalculator = block(
     }),
     str("title"),
     objects("labels", [str("id", { title: "Field id" }), str("label")], {
-      description: "One label per input and result of this kind",
+      description:
+        "One label per input and result of this kind. Leave empty for marginMarkup: its texts are in the code",
       preview: { title: "label", subtitle: "id" },
     }),
     txt("note"),

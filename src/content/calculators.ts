@@ -7,19 +7,8 @@ const div = (a: number, b: number) => (b ? a / b : null);
 
 /** Inputs and formulas per kind. Labels come from the content block, keyed by id. */
 export const CALCULATOR_FIELDS: Record<CalculatorKind, { inputs: Field[]; results: Result[] }> = {
-  marginMarkup: {
-    inputs: [
-      { id: "cost", initial: 20 },
-      { id: "price", initial: 50 },
-      { id: "targetMargin", initial: 60, suffix: "%" },
-    ],
-    results: [
-      { id: "margin", format: "percent", compute: (v) => div(v.price - v.cost, v.price) },
-      { id: "markup", format: "percent", compute: (v) => div(v.price - v.cost, v.cost) },
-      { id: "profit", format: "number", compute: (v) => v.price - v.cost },
-      { id: "targetPrice", format: "number", compute: (v) => (v.targetMargin < 100 ? div(v.cost, 1 - v.targetMargin / 100) : null) },
-    ],
-  },
+  // Own component (MarginCalculator.tsx): formulas are in solveMargin below, field names in marginCalculatorText.ts.
+  marginMarkup: { inputs: [], results: [] },
   sellThrough: {
     inputs: [
       { id: "opening", initial: 200 },
@@ -64,3 +53,81 @@ export const CALCULATOR_FIELDS: Record<CalculatorKind, { inputs: Field[]; result
     results: [{ id: "otb", format: "number", compute: (v) => v.sales + v.markdowns + v.endStock - v.openingStock - v.onOrder }],
   },
 };
+
+/* ---------- margin calculator ---------- */
+
+/** What is unknown: the margin, the price (two ways) or the highest cost that still gives the margin. */
+export const MARGIN_MODES = ["margin", "priceFromMargin", "priceFromMarkup", "maxCost"] as const;
+export type MarginMode = (typeof MARGIN_MODES)[number];
+
+/** Percentages as typed (60 = 60%). `price` includes VAT when `priceInclVat` is true; cost never does. */
+export type MarginInput = {
+  mode: MarginMode;
+  cost: number;
+  price: number;
+  priceInclVat: boolean;
+  targetMargin: number;
+  markup: number;
+  vat: number;
+  discount: number;
+};
+
+export type MarginResult = {
+  cost: number;
+  priceNet: number;
+  priceGross: number;
+  profit: number;
+  /** Shares: 0.6 = 60%. Null when the base is zero. */
+  margin: number | null;
+  markup: number | null;
+  /** The discount applies to the shelf price, so to the price without VAT in the same proportion. */
+  discounted: {
+    priceNet: number;
+    priceGross: number;
+    profit: number;
+    margin: number | null;
+    /** Extra units for the same total gross profit (0.5 = 50% more). Null when no volume can recover it. */
+    extraUnits: number | null;
+  };
+};
+
+/** Null when an input is missing or impossible (margin of 100% or more, negative price, discount above 100%). */
+export function solveMargin(v: MarginInput): MarginResult | null {
+  const used = {
+    margin: [v.cost, v.price],
+    priceFromMargin: [v.cost, v.targetMargin],
+    priceFromMarkup: [v.cost, v.markup],
+    maxCost: [v.price, v.targetMargin],
+  }[v.mode];
+  if (![...used, v.vat, v.discount].every((n) => Number.isFinite(n) && n >= 0)) return null;
+  if (v.discount > 100) return null;
+  if ((v.mode === "priceFromMargin" || v.mode === "maxCost") && v.targetMargin >= 100) return null;
+
+  const vat = 1 + v.vat / 100;
+  const entered = v.priceInclVat ? v.price / vat : v.price;
+  let cost = v.cost;
+  let priceNet = entered;
+  if (v.mode === "priceFromMargin") priceNet = cost / (1 - v.targetMargin / 100);
+  if (v.mode === "priceFromMarkup") priceNet = cost * (1 + v.markup / 100);
+  if (v.mode === "maxCost") cost = entered * (1 - v.targetMargin / 100);
+
+  const profit = priceNet - cost;
+  const lowNet = priceNet * (1 - v.discount / 100);
+  const lowProfit = lowNet - cost;
+  return {
+    cost,
+    priceNet,
+    priceGross: priceNet * vat,
+    profit,
+    margin: div(profit, priceNet),
+    markup: div(profit, cost),
+    discounted: {
+      priceNet: lowNet,
+      priceGross: lowNet * vat,
+      profit: lowProfit,
+      margin: div(lowProfit, lowNet),
+      // Rounding noise must not turn "sold at cost" into a huge number of units.
+      extraUnits: profit > 0 && lowProfit > priceNet * 1e-9 ? profit / lowProfit - 1 : null,
+    },
+  };
+}

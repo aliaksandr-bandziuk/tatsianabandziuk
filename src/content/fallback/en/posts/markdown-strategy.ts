@@ -115,22 +115,13 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "Use the calculator to test your own product: enter the reduced price as the selling price to see what margin is left.",
+      text: "Use the calculator to test your own product: enter the cost, the full price and the discount to see what margin is left and how many more units you have to sell to earn the same gross profit.",
     },
     {
       type: "calculator",
       kind: "marginMarkup",
       title: "Margin and markup calculator",
-      labels: {
-        cost: "Cost per unit (excl. VAT)",
-        price: "Selling price (excl. VAT)",
-        targetMargin: "Target margin",
-        margin: "Gross margin",
-        markup: "Markup",
-        profit: "Gross profit per unit",
-        targetPrice: "Price for target margin",
-      },
-      note: "Margin = (price − cost) ÷ price. Markup = (price − cost) ÷ cost. Price for a target margin = cost ÷ (1 − target margin).",
+      note: "Margin = (price − cost) ÷ price. Markup = (price − cost) ÷ cost. Both use the price excluding VAT.",
     },
     { type: "h2", id: "markdown-optimisation", text: "Markdown Optimisation Without Software" },
     {

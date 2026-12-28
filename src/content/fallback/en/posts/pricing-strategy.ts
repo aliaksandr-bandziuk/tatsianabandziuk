@@ -25,22 +25,13 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "Here is the basic arithmetic with illustrative numbers. A knitted jumper has a landed cost of 15, and the category targets a 65% margin. The price before VAT is 15 ÷ (1 − 0.65) = 42.86, or 51.43 with 20% UK VAT. Nobody puts 51.43 on a ticket, so the buyer picks 49.99. That leaves 41.66 before VAT and a margin of about 64%, a point below target but on a price point customers recognise. Try the numbers for your own products below.",
+      text: "Here is the basic arithmetic with illustrative numbers. A knitted jumper has a landed cost of 15, and the category targets a 65% margin. The price before VAT is 15 ÷ (1 − 0.65) = 42.86, or 51.43 with 20% UK VAT. Nobody puts 51.43 on a ticket, so the buyer picks 49.99. That leaves 41.66 before VAT and a margin of about 64%, a point below target but on a price point customers recognise. To try the numbers for your own products, choose “Price from margin” in the calculator below.",
     },
     {
       type: "calculator",
       kind: "marginMarkup",
       title: "Margin and markup calculator",
-      labels: {
-        cost: "Cost per unit (excl. VAT)",
-        price: "Selling price (excl. VAT)",
-        targetMargin: "Target margin",
-        margin: "Gross margin",
-        markup: "Markup",
-        profit: "Gross profit per unit",
-        targetPrice: "Price for target margin",
-      },
-      note: "Margin = (price − cost) ÷ price. Price for a target margin = cost ÷ (1 − target margin). Enter prices without VAT.",
+      note: "Price for a target margin = cost ÷ (1 − target margin). The calculator shows it with and without VAT.",
     },
     { type: "h2", id: "pricing-strategies-fashion", text: "Retail Pricing Strategies Used by Fashion Brands" },
     {

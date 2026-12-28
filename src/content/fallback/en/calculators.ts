@@ -39,37 +39,31 @@ const marginCalculator: CalculatorPage = {
   ...calculatorPlan("margin-calculator", "en"),
   cardTitle: "Margin Calculator",
   cardText:
-    "Gross margin, markup and gross profit from cost and price, plus the price you need for a target margin.",
+    "Margin, markup, price and maximum cost, with VAT, plus the margin left after a discount.",
   breadcrumb: "Margin calculator",
   h1: {
     before: "Margin Calculator: Gross Margin and",
     accent: "Markup for Retail",
   },
-  lead: "Enter the cost and the selling price to get the gross margin, the markup and the profit per unit; add a target margin to get the price that delivers it. Margin divides profit by the selling price, markup divides it by cost, so the same product always shows two different percentages.",
+  lead: "This margin calculator answers four questions: the gross margin and markup at a given price, the price for a target margin, the price for a given markup, and the highest cost you can accept. It works with prices including or excluding VAT and shows what a discount leaves. A product bought at 20 and sold at 50 before VAT has a 60% margin and a 150% markup.",
   body: [
     {
       type: "calculator",
       kind: "marginMarkup",
       title: "Margin and Markup Calculator",
-      labels: {
-        cost: "Cost per unit (excl. VAT)",
-        price: "Selling price (excl. VAT)",
-        targetMargin: "Target margin",
-        margin: "Gross margin",
-        markup: "Markup",
-        profit: "Gross profit per unit",
-        targetPrice: "Price for target margin",
-      },
-      note: "Margin = (price − cost) ÷ price. Markup = (price − cost) ÷ cost. Price for a target margin = cost ÷ (1 − target margin).",
+      note: "Margin = (price − cost) ÷ price. Markup = (price − cost) ÷ cost. Both use the price excluding VAT.",
     },
     { type: "h2", id: "how-to-use", text: "How to Use the Margin Calculator" },
     {
       type: "list",
       items: [
-        "Enter the cost per unit. For retail I use landed cost: the purchase price plus freight, duty and agent fees.",
-        "Enter the selling price without VAT. A price that includes VAT makes the margin look higher than it is.",
-        "Read the gross margin, the markup and the gross profit per unit.",
-        "To price a new product, enter the target margin and read the price that delivers it, then round it to a price point on your ladder.",
+        "Margin from price: enter the cost and the selling price to get the gross margin, the markup and the gross profit per unit.",
+        "Price from margin: enter the cost and the target margin to get the selling price, with and without VAT.",
+        "Price from markup: enter the cost and the markup you add to it.",
+        "Maximum cost: enter the selling price and the target margin to get the highest cost per unit that still gives that margin. Buyers need this figure before they negotiate with a supplier.",
+        "Cost means landed cost: the purchase price plus freight, duty and agent fees, excluding recoverable VAT.",
+        "Select “incl. VAT” if the price you type is the one on the price tag. The calculator removes the tax at the rate you set.",
+        "Enter a discount to see the margin after it and how many more units have to be sold to earn the same gross profit.",
       ],
     },
     { type: "h2", id: "formulas", text: "Gross Margin and Markup Formulas" },
@@ -82,9 +76,14 @@ const marginCalculator: CalculatorPage = {
       type: "formula",
       text: "price for target margin = cost ÷ (1 − target margin)",
     },
+    { type: "formula", text: "price from markup = cost × (1 + markup)" },
+    {
+      type: "formula",
+      text: "maximum cost = selling price × (1 − target margin)",
+    },
     {
       type: "p",
-      text: "Both percentages use the same gross profit. The only difference is the number you divide by. Markup can be above 100%, gross margin cannot. To convert one into the other without cost or price, use margin = markup ÷ (1 + markup) and markup = margin ÷ (1 − margin), with both written as decimals. I explain the difference in more detail, with a conversion table and intake versus achieved margin, in my article on markup vs margin in fashion retail.",
+      text: "Margin and markup describe the same gross profit. Margin divides it by the selling price, markup divides it by the cost. When a product sells above cost, the markup is the higher of the two. Below cost both are negative. Markup has no upper limit, while gross margin stays below 100% as long as the product costs anything.",
     },
     {
       type: "h2",
@@ -93,22 +92,190 @@ const marginCalculator: CalculatorPage = {
     },
     {
       type: "p",
-      text: "Take an illustrative jacket with a landed cost of 20 and a selling price of 50, both excluding VAT. The gross profit is 30. The gross margin is 30 ÷ 50 = 60% and the markup is 30 ÷ 20 = 150%. If the buyer wants a 65% margin on the same cost, the price has to be 20 ÷ 0.35 = 57.14, which in practice becomes 57 or 59 depending on the price architecture. After rounding, check the margin again with the calculator.",
+      text: "An illustrative jacket has a landed cost of 20 and sells for 50 excluding VAT, which is 60 on the price tag at 20% VAT. The gross profit is 30, the margin is 30 ÷ 50 = 60% and the markup is 30 ÷ 20 = 150%. For a 65% margin at the same cost the price before VAT has to be 20 ÷ 0.35 = 57.14, or 68.57 with VAT. A buyer would round that to 69 and check the margin again: 69 ÷ 1.2 = 57.50, so the margin is 65.2%.",
+    },
+    {
+      type: "h2",
+      id: "price-from-margin",
+      text: "How to Calculate a Price With a 20%, 30%, 50% or 60% Margin",
+    },
+    {
+      type: "p",
+      text: "Multiply the cost by the number in the second column. The result is the price excluding VAT.",
     },
     {
       type: "table",
-      caption: "Illustrative jacket · cost 20, excl. VAT",
+      caption: "Price multipliers for common gross margins",
       columns: [
-        { label: "Selling price", kind: "number" },
-        { label: "Gross margin", kind: "number", format: "bars", suffix: "%" },
-        { label: "Markup", kind: "number", suffix: "%" },
+        { label: "Gross margin", kind: "text" },
+        { label: "Multiply cost by", kind: "number" },
+        { label: "Equal to a markup of", kind: "text" },
+        { label: "Price at a cost of 20", kind: "number" },
       ],
       rows: [
-        { cells: [30, 33.3, 50] },
-        { cells: [40, 50, 100] },
-        { cells: [50, 60, 150] },
-        { cells: [60, 66.7, 200] },
+        { cells: ["20%", 1.25, "25%", 25] },
+        { cells: ["30%", 1.43, "42.9%", 28.57] },
+        { cells: ["40%", 1.67, "66.7%", 33.33] },
+        { cells: ["50%", 2, "100%", 40] },
+        { cells: ["60%", 2.5, "150%", 50] },
+        { cells: ["65%", 2.86, "185.7%", 57.14] },
+        { cells: ["70%", 3.33, "233.3%", 66.67] },
       ],
+    },
+    {
+      type: "h2",
+      id: "vat",
+      text: "How to Calculate Margin When the Price Includes VAT",
+    },
+    {
+      type: "formula",
+      text: "price excl. VAT = price incl. VAT ÷ (1 + VAT rate)",
+    },
+    {
+      type: "p",
+      text: "VAT collected from the customer is not the shop's revenue, so margin is calculated on the price without it. The jacket above costs 60 on the price tag. Calculated on that price, the margin would be (60 − 20) ÷ 60 = 66.7%, which is 6.7 points more than the real 60%.",
+    },
+    {
+      type: "list",
+      items: [
+        "United Kingdom: the standard rate is 20%. Children's clothes that qualify for the zero rate need 0% in the VAT field, so the same price tag gives a higher margin.",
+        "Businesses not registered for VAT: set the rate to 0% and enter the cost including the VAT paid to suppliers, because it cannot be reclaimed.",
+        "United States: prices are normally shown before sales tax. Set the rate to 0%.",
+      ],
+    },
+    {
+      type: "h2",
+      id: "discount",
+      text: "Gross Margin After a Discount and Extra Units to Sell",
+    },
+    {
+      type: "p",
+      text: "A discount reduces the price while the cost stays the same, so the whole discount comes out of the gross profit. With a 60% margin, a 20% discount cuts the gross profit per unit from 30 to 20. The margin falls to 50%, and the shop has to sell 50% more units to earn the same gross profit.",
+    },
+    {
+      type: "formula",
+      text: "extra units needed = discount ÷ (margin before discount − discount)",
+    },
+    {
+      type: "table",
+      caption: "Extra units needed to earn the same gross profit",
+      columns: [
+        { label: "Margin before discount", kind: "text" },
+        { label: "10% off", kind: "text" },
+        { label: "20% off", kind: "text" },
+        { label: "30% off", kind: "text" },
+        { label: "50% off", kind: "text" },
+      ],
+      rows: [
+        { cells: ["70%", "+16.7%", "+40%", "+75%", "+250%"] },
+        { cells: ["60%", "+20%", "+50%", "+100%", "+500%"] },
+        { cells: ["50%", "+25%", "+66.7%", "+150%", "impossible"] },
+        { cells: ["40%", "+33.3%", "+100%", "+300%", "impossible"] },
+      ],
+    },
+    {
+      type: "p",
+      text: "“Impossible” means the reduced price only covers the cost or falls below it. The table suits a promotion on stock you can reorder. For seasonal stock that has to be cleared, compare the discount with what you would get for the leftover units later, not with the full price.",
+    },
+    {
+      type: "h2",
+      id: "good-margin",
+      text: "What Is a Good Gross Margin for a Clothing Store",
+    },
+    {
+      type: "p",
+      text: "Clothing stores in the United States kept 47.7% of sales as gross margin in 2024, down from 50.1% in 2022, according to US Census Bureau data. Large listed fashion companies ranged from 40.8% to 61.5% in financial year 2025. These figures are the result after markdowns, not the margin planned at full price.",
+    },
+    {
+      type: "figure",
+      src: "/images/blog/gross-margin-fashion-companies.svg",
+      alt: "What is left of every 100 of net sales at five fashion companies in financial year 2025. Gross margin: Abercrombie & Fitch 61.5, Inditex 58.3, LPP 55.6, H&M 53.4, Gap 40.8. Operating profit after operating costs: Inditex 20.1, Abercrombie & Fitch 13.3, LPP 10.8, H&M 8.1, Gap 7.3. The company with the highest gross margin does not have the highest operating profit.",
+      width: 960,
+      height: 452,
+      caption:
+        "Financial year 2025. H&M's year ends in November, the other four in January 2026.",
+    },
+    {
+      type: "table",
+      caption: "Gross and operating margin · financial year 2025",
+      columns: [
+        { label: "Company", kind: "text" },
+        { label: "Net sales", kind: "text" },
+        { label: "Gross margin", kind: "number", format: "bars", suffix: "%" },
+        { label: "Operating margin", kind: "number", suffix: "%" },
+      ],
+      rows: [
+        { cells: ["Abercrombie & Fitch", "$5,266m", 61.5, 13.3] },
+        { cells: ["Inditex", "€39,864m", 58.3, 20.1] },
+        { cells: ["LPP", "PLN 23,109m", 55.6, 10.8] },
+        { cells: ["H&M", "SEK 228,285m", 53.4, 8.1] },
+        { cells: ["Gap Inc.", "$15,366m", 40.8, 7.3] },
+      ],
+    },
+    {
+      type: "p",
+      text: "The gross margins are not strictly comparable. Gap includes store occupancy costs in its cost of goods sold, which lowers its figure. Abercrombie & Fitch leaves depreciation out of cost of sales, and I calculated its margin from net sales and cost of sales because it does not report a gross profit line. LPP's operating profit includes a PLN 823m write-off linked to its exit from Russia. Without it the operating margin would be 14.3%.",
+    },
+    {
+      type: "p",
+      text: "A good margin for your own store is the one that pays for its operating costs and target profit. If costs take 45% of net sales and the target profit is 8%, the store needs an achieved gross margin of 53%.",
+    },
+    {
+      type: "h2",
+      id: "keystone-imu",
+      text: "Keystone Pricing and Initial Markup (IMU) Formula",
+    },
+    {
+      type: "p",
+      text: "Keystone pricing means doubling the wholesale cost: a 100% markup, or a 50% margin at full price. Cotton Incorporated's retail math guide notes that it is less common than it used to be. Any markdown takes the achieved margin below 50%.",
+    },
+    {
+      type: "p",
+      text: "Initial markup, or IMU, is the margin on the original price. It has to cover operating costs, profit and the price reductions planned for the season:",
+    },
+    {
+      type: "formula",
+      text: "initial markup % = (operating costs + profit + reductions) ÷ (net sales + reductions) × 100",
+    },
+    {
+      type: "p",
+      text: "With costs of 45, a profit of 8 and reductions of 15 for every 100 of net sales, the initial markup has to be 68 ÷ 115 = 59.1%. Keystone would not be enough for this store. Note that IMU is a share of the price, so 59.1% goes into the “Target gross margin” field, not into “Markup on cost”.",
+    },
+    { type: "h2", id: "excel", text: "Margin Formula in Excel" },
+    {
+      type: "p",
+      text: "Put the cost excluding VAT in column A, the price including VAT in B, the target margin in C, the discount in D and the VAT rate in cell $M$1. Format the rate, the margins and the discount as percentages.",
+    },
+    {
+      type: "code",
+      caption: "Margin, markup, price, maximum cost and discount in Excel.",
+      code: 'E2  =B2/(1+$M$1)                       price excl. VAT\nF2  =(E2-A2)/E2                        gross margin\nG2  =(E2-A2)/A2                        markup\nH2  =A2/(1-C2)*(1+$M$1)                price incl. VAT for the target margin\nI2  =E2*(1-C2)                         maximum cost\nJ2  =(E2*(1-D2)-A2)/(E2*(1-D2))        margin after the discount\nK2  =IF(F2>D2,D2/(F2-D2),"impossible")  extra units needed\n\nMargin of a category (units sold in column L):\n=SUMPRODUCT(E2:E200-A2:A200,L2:L200)/SUMPRODUCT(E2:E200,L2:L200)',
+    },
+    {
+      type: "p",
+      text: "Use the last formula for a category or a season. An average of the percentages in column F gives a product that sold ten units the same weight as one that sold a thousand.",
+    },
+    {
+      type: "h2",
+      id: "difference",
+      text: "How This Margin Calculator Differs From Other Free Calculators",
+    },
+    {
+      type: "p",
+      text: "A comparison made in December 2026 covered seven free margin calculators in English, Polish and Russian. Each function below exists in at least one of them. None of the seven had all of them in one form.",
+    },
+    {
+      type: "list",
+      items: [
+        "Four calculations in one place, including the maximum cost for a target margin.",
+        "Prices can be entered including or excluding VAT, at any rate.",
+        "The discount block shows the new margin and the extra units needed to earn the same gross profit.",
+        "All formulas are on the page, there is no sign-up, and the numbers stay in your browser.",
+      ],
+    },
+    {
+      type: "p",
+      text: "It does not include marketplace commission, payment fees, delivery, returns, advertising or fixed costs, and it does not calculate a break-even point. If you sell mainly through marketplaces, you also need a contribution margin calculator that has those fields.",
     },
     {
       type: "h2",
@@ -118,47 +285,105 @@ const marginCalculator: CalculatorPage = {
     {
       type: "list",
       items: [
-        "Adding the target margin to cost: 20 plus 60% is 32, which is a 37.5% margin, not 60%.",
-        "Calculating margin on prices that include VAT.",
-        "Using the supplier price instead of landed cost, so freight and duty quietly reduce the real margin.",
-        "Quoting “60%” in a pricing file without saying whether it is margin or markup.",
+        "Adding the target margin to the cost: 20 plus 60% is 32, which is a 37.5% margin, not 60%.",
+        "Calculating margin on a price that includes VAT.",
+        "Using the supplier price instead of landed cost, so freight and duty are missing from the calculation.",
+        "Writing “60%” in a pricing file without saying whether it is margin or markup.",
         "Averaging product margins instead of dividing total gross profit by total sales.",
+        "Comparing a planned full-price margin with the published margin of another company, which already includes markdowns.",
+      ],
+    },
+    {
+      type: "h2",
+      id: "sources",
+      text: "Sources for the Margin Figures, VAT Rates and Definitions",
+    },
+    {
+      type: "sources",
+      items: [
+        {
+          label:
+            "US Census Bureau via FRED, clothing stores: gross margin (divided by sales, series AIES4481RCTUS)",
+          url: "https://fred.stlouisfed.org/series/AIES4481GMAUS",
+        },
+        {
+          label:
+            "Abercrombie & Fitch Co., fourth quarter and full year 2025 results",
+          url: "https://www.sec.gov/Archives/edgar/data/1018840/000101884026000006/q42025pressrelease.htm",
+        },
+        {
+          label: "Inditex, FY2025 results",
+          url: "https://www.inditex.com/itxcomweb/api/media/1da2c9d1-dbca-49fb-9563-982a8a27fae6/INDITEXFullYear2025.pdf",
+        },
+        {
+          label: "LPP Group, consolidated annual report 2025 (in Polish)",
+          url: "https://www.lpp.com/wp-content/uploads/2026/03/GK_LPP-Skonsolidowany-roczny-raport-za-2025.pdf",
+        },
+        {
+          label: "H&M Group, full-year report 2025",
+          url: "https://hmgroup.com/wp-content/uploads/2026/01/H-M-Hennes-Mauritz-AB-Full-year-report-2025.pdf",
+        },
+        {
+          label: "Gap Inc., fourth quarter and fiscal 2025 results",
+          url: "https://www.sec.gov/Archives/edgar/data/39911/000162828026015208/q42025eprexhibit991.htm",
+        },
+        { label: "GOV.UK, VAT rates", url: "https://www.gov.uk/vat-rates" },
+        {
+          label:
+            "Cotton Incorporated, Retail Math for Profit: keystone and initial markup",
+          url: "https://cottonworks.com/wp-content/uploads/2024/10/CottonInc_RetailMath_FullBooklet.pdf",
+        },
+        {
+          label:
+            "Illinois State Board of Education, Business Math lesson: initial markup formula",
+          url: "https://www.isbe.net/CTEDocuments/FCS-L720030.pdf",
+        },
       ],
     },
   ],
   faqTitle: "Margin Calculator FAQ",
   faq: [
     {
-      question: "How do I calculate gross margin?",
+      question: "How do I calculate a 30% margin?",
       answer:
-        "Subtract the cost from the selling price and divide the result by the selling price. A product bought at 20 and sold at 50 has a gross margin of 30 ÷ 50 = 60%. Use prices without VAT.",
+        "Divide the cost by 0.7. A product with a cost of 20 needs a price of 20 ÷ 0.7 = 28.57 before VAT. Adding 30% to the cost gives 26, and that is a margin of only 23.1%.",
     },
     {
-      question: "How do I calculate markup?",
+      question: "Is a 20% margin the same as a 25% markup?",
       answer:
-        "Subtract the cost from the selling price and divide the result by the cost. The same product bought at 20 and sold at 50 has a markup of 30 ÷ 20 = 150%. Markup is what buyers add to cost when they set a price.",
+        "Yes. A product with a cost of 20 and a price of 25 has a gross profit of 5: 5 ÷ 25 = 20% margin and 5 ÷ 20 = 25% markup. In the same way a 50% margin equals a 100% markup, and a 60% margin equals a 150% markup.",
     },
     {
-      question: "What price do I need for a 60% margin?",
+      question: "What is a good margin for a retail clothing store?",
       answer:
-        "Divide the cost by one minus the margin: cost ÷ 0.4. For a cost of 20 the price is 50 before VAT. Round it to a price point that fits your range and check the margin again.",
+        "One that covers the store's operating costs and target profit. For reference, US clothing stores had a gross margin of 47.7% in 2024, and five large fashion companies ranged from 40.8% to 61.5% in financial year 2025. All of these are results after markdowns.",
+    },
+    {
+      question: "What is a typical markup on clothing?",
+      answer:
+        "The traditional rule is keystone: double the wholesale cost, a 100% markup at full price. After markdowns the average is lower. The 47.7% gross margin of US clothing stores in 2024 equals a markup of about 91% on cost.",
+    },
+    {
+      question: "Is a 50% profit margin too much?",
+      answer:
+        "Not if it is gross margin. It still has to pay for rent, staff, marketing and markdowns. H&M had a gross margin of 53.4% in 2025 and an operating margin of 8.1%. A 50% operating margin would be unusual in fashion retail.",
     },
     {
       question: "Why is my markup higher than my margin?",
       answer:
-        "Markup divides the profit by cost, which is always smaller than the selling price, so the percentage is higher. A 100% markup equals a 50% margin. The two only look similar at low markups.",
+        "Both divide the same profit, but markup divides it by the cost and margin by the selling price. When a product sells above cost, the cost is the smaller number, so the markup percentage is higher. If the price is below cost, both percentages are negative.",
     },
     {
-      question: "Is this a retail margin calculator or a general one?",
+      question: "Should I calculate margin with or without VAT?",
       answer:
-        "The maths is the same for any product, but the labels and advice are written for retail. In fashion I recommend landed cost and prices net of VAT, and a separate check of the margin achieved after markdowns.",
+        "Without VAT, because the tax is passed on to the tax authority. Choose “incl. VAT” in the calculator if you only know the price on the tag. If your business is not registered for VAT, set the rate to 0% and enter the cost including the VAT you paid.",
     },
   ],
   relatedPostKey: "markup-vs-margin",
   seo: {
-    title: "Margin Calculator: Gross Margin and Markup for Retail",
+    title: "Margin Calculator for Retail: Markup, VAT and Discounts",
     description:
-      "Free margin calculator: gross margin, markup and profit from cost and price, and the price for a target margin. Formulas and a worked retail example.",
+      "Free margin calculator: margin, markup, price and maximum cost with VAT, and the margin after a discount. Formulas, Excel and 2025 fashion margins.",
   },
 };
 

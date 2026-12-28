@@ -3,8 +3,8 @@ import { postPlan } from "../../registry";
 
 export const post: Post = {
   ...postPlan("markup-vs-margin", "pl"),
-  title: "Marża a narzut w handlu: wzory, różnice i kalkulator marży",
-  h1: { before: "Marża a narzut w handlu: wzory, różnice i", accent: "kalkulator marży" },
+  title: "Marża a narzut w handlu: wzory, różnice i tabela przeliczeń",
+  h1: { before: "Marża a narzut w handlu: wzory, różnice i", accent: "tabela przeliczeń" },
   excerpt: "Jak obliczyć marżę i narzut, jak przeliczyć jedno na drugie i dlaczego w handlu modowym liczy się marża po obniżkach.",
   lead:
     "Marża to zysk liczony jako procent ceny sprzedaży, a narzut to ten sam zysk liczony jako procent kosztu zakupu. Przy zakupie za 80 zł i sprzedaży za 200 zł netto marża wynosi 60%, a narzut 150% – obie liczby opisują tę samą transakcję, ale z innej podstawy.",
@@ -15,7 +15,7 @@ export const post: Post = {
     { type: "h2", id: "roznica", text: "Czym różni się marża od narzutu" },
     {
       type: "p",
-      text: "Marża i narzut zaczynają się od tej samej kwoty: różnicy między ceną sprzedaży a kosztem zakupu. W handlu nazywa się ją marżą kwotową albo zyskiem na sztuce. Różnica pojawia się dopiero przy liczeniu procentu. Marża procentowa dzieli zysk przez cenę sprzedaży, narzut dzieli go przez koszt zakupu. Ponieważ koszt jest zawsze niższy od ceny, narzut jest zawsze wyższy od marży.",
+      text: "Marża i narzut zaczynają się od tej samej kwoty: różnicy między ceną sprzedaży a kosztem zakupu. W handlu nazywa się ją marżą kwotową albo zyskiem na sztuce. Różnica pojawia się dopiero przy liczeniu procentu. Marża procentowa dzieli zysk przez cenę sprzedaży, narzut dzieli go przez koszt zakupu. Gdy towar sprzedaje się powyżej kosztu, narzut jest wyższy od marży, bo ten sam zysk dzieli się przez mniejszą liczbę.",
     },
     {
       type: "p",
@@ -36,22 +36,13 @@ export const post: Post = {
     { type: "h2", id: "kalkulator", text: "Kalkulator marży i narzutu" },
     {
       type: "p",
-      text: "Kalkulator poniżej liczy marżę procentową, narzut i zysk na sztuce z kosztu zakupu i ceny sprzedaży. Pole „Docelowa marża” pokazuje, jaką cenę netto trzeba ustawić, żeby przy danym koszcie osiągnąć wybraną marżę. Wszystkie kwoty wpisuje się netto, bez VAT.",
+      text: "Kalkulator poniżej liczy marżę procentową, narzut i marżę kwotową z kosztu zakupu i ceny sprzedaży. Zakładka „Cena z marży” pokazuje, jaką cenę trzeba ustawić, żeby osiągnąć docelową marżę, a „Maksymalny koszt” – ile najwyżej można zapłacić dostawcy. Koszt wpisuje się netto, a cenę netto albo brutto.",
     },
     {
       type: "calculator",
       kind: "marginMarkup",
       title: "Kalkulator marży i narzutu",
-      labels: {
-        cost: "Koszt zakupu netto (zł)",
-        price: "Cena sprzedaży netto (zł)",
-        targetMargin: "Docelowa marża (%)",
-        margin: "Marża procentowa",
-        markup: "Narzut procentowy",
-        profit: "Zysk na sztuce – marża kwotowa (zł)",
-        targetPrice: "Cena netto dla docelowej marży (zł)",
-      },
-      note: "Wzory: marża = (cena − koszt) ÷ cena × 100%; narzut = (cena − koszt) ÷ koszt × 100%; cena dla docelowej marży = koszt ÷ (1 − marża).",
+      note: "Wzory: marża = (cena − koszt) ÷ cena × 100%; narzut = (cena − koszt) ÷ koszt × 100%. W obu wzorach cena jest ceną netto.",
     },
     { type: "h2", id: "jak-obliczyc-marze", text: "Jak obliczyć marżę: wzór i przykład" },
     { type: "formula", text: "Marża % = (cena sprzedaży netto − koszt zakupu netto) ÷ cena sprzedaży netto × 100%" },
@@ -173,12 +164,12 @@ export const post: Post = {
     {
       question: "Czym różni się marża od narzutu?",
       answer:
-        "Oba wskaźniki mierzą ten sam zysk na sztuce, ale marża odnosi go do ceny sprzedaży, a narzut do kosztu zakupu. Dlatego narzut jest zawsze wyższy od marży, a marża nie może przekroczyć 100%. Marży używają zwykle finanse, narzutu – zakupy przy kalkulacji ceny.",
+        "Oba wskaźniki mierzą ten sam zysk na sztuce, ale marża odnosi go do ceny sprzedaży, a narzut do kosztu zakupu. Dlatego przy sprzedaży z zyskiem narzut jest wyższy od marży, a marża nie może przekroczyć 100%. Marży używają zwykle finanse, narzutu – zakupy przy kalkulacji ceny.",
     },
   ],
   seo: {
-    title: "Marża a narzut: wzory, różnice i kalkulator marży",
+    title: "Marża a narzut: wzory, różnice i tabela przeliczeń",
     description:
-      "Jak obliczyć marżę i narzut: wzory, przykłady, tabela przeliczeń i kalkulator marży. Marża w handlu modowym, netto czy brutto i częste błędy.",
+      "Jak obliczyć marżę i narzut: wzory, przykłady i tabela przeliczeń. Marża w handlu modowym, netto czy brutto i częste błędy.",
   },
 };

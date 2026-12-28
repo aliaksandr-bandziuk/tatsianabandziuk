@@ -13,6 +13,7 @@ import {
 } from "@/content";
 import { ArticleCurve } from "./Charts";
 import Calculator from "./Calculator";
+import MarginCalculator from "./MarginCalculator";
 import VideoEmbed from "./VideoEmbed";
 import s from "./article.module.scss";
 
@@ -146,14 +147,23 @@ export async function ArticleBody({
             const page = standalone ? undefined : calculatorByKind(c, b.kind);
             return (
               <div key={i}>
-                <Calculator
-                  kind={b.kind}
-                  title={b.title}
-                  labels={b.labels}
-                  note={b.note}
-                  hint={ui.calculatorHint}
-                  lang={lang}
-                />
+                {b.kind === "marginMarkup" ? (
+                  <MarginCalculator
+                    title={b.title}
+                    note={b.note}
+                    hint={ui.calculatorHint}
+                    lang={lang}
+                  />
+                ) : (
+                  <Calculator
+                    kind={b.kind}
+                    title={b.title}
+                    labels={b.labels ?? {}}
+                    note={b.note}
+                    hint={ui.calculatorHint}
+                    lang={lang}
+                  />
+                )}
                 {page && (
                   <p style={{ margin: "-14px 0 26px" }}>
                     <Link

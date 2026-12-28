@@ -38,54 +38,207 @@ export const calculators: CalculatorPage[] = [
   {
     ...calculatorPlan("margin-calculator", "pl"),
     cardTitle: "Kalkulator marży i narzutu",
-    cardText: "Marża procentowa, narzut, zysk na sztuce i cena dla docelowej marży z kosztu zakupu i ceny netto.",
+    cardText: "Marża, narzut, cena sprzedaży i maksymalny koszt zakupu, netto i brutto, oraz marża po rabacie.",
     breadcrumb: "Kalkulator marży",
     h1: { before: "Kalkulator marży i narzutu online —", accent: "marża brutto i cena sprzedaży" },
     lead:
-      "Kalkulator marży liczy marżę procentową, narzut i zysk na sztuce na podstawie kosztu zakupu i ceny sprzedaży netto. Podaje też cenę, przy której produkt osiągnie docelową marżę.",
+      "Kalkulator marży liczy cztery rzeczy: marżę i narzut przy podanej cenie, cenę dla docelowej marży, cenę z narzutu oraz najwyższy koszt zakupu, przy którym marża jest jeszcze zachowana. Przyjmuje ceny netto i brutto, a osobno pokazuje marżę po rabacie. Towar kupiony za 20 zł i sprzedany za 50 zł netto daje marżę 60% i narzut 150%.",
     body: [
       {
         type: "calculator",
         kind: "marginMarkup",
         title: "Kalkulator marży i narzutu",
-        labels: {
-          cost: "Koszt zakupu netto (zł)",
-          price: "Cena sprzedaży netto (zł)",
-          targetMargin: "Docelowa marża (%)",
-          margin: "Marża procentowa",
-          markup: "Narzut procentowy",
-          profit: "Zysk na sztuce – marża kwotowa (zł)",
-          targetPrice: "Cena netto dla docelowej marży (zł)",
-        },
-        note: "Wzory: marża = (cena − koszt) ÷ cena × 100%; narzut = (cena − koszt) ÷ koszt × 100%; cena dla docelowej marży = koszt ÷ (1 − marża).",
+        note: "Wzory: marża = (cena − koszt) ÷ cena × 100%; narzut = (cena − koszt) ÷ koszt × 100%. W obu wzorach cena jest ceną netto.",
       },
       { type: "h2", id: "jak-korzystac", text: "Jak korzystać z kalkulatora marży i narzutu" },
       {
         type: "list",
         items: [
-          "W polu kosztu zakupu wpisuje się cenę zakupu jednej sztuki netto, razem z transportem i cłem, jeśli firma wlicza je do kosztu towaru.",
-          "W polu ceny sprzedaży wpisuje się cenę netto, czyli bez VAT. Cenę brutto z metki dzieli się najpierw przez 1,23 (przy stawce 23%).",
-          "Kalkulator od razu pokazuje marżę procentową, narzut procentowy i marżę kwotową na sztuce.",
-          "Pole docelowej marży służy do wyceny: po wpisaniu np. 60% kalkulator podaje cenę netto, przy której produkt osiągnie tę marżę.",
+          "Marża z ceny: po wpisaniu kosztu zakupu i ceny sprzedaży widać marżę procentową, narzut i marżę kwotową na sztuce.",
+          "Cena z marży: z kosztu zakupu i docelowej marży kalkulator wylicza cenę netto i brutto.",
+          "Cena z narzutu: z kosztu zakupu i narzutu powstaje cena sprzedaży.",
+          "Maksymalny koszt: z ceny sprzedaży i docelowej marży wynika najwyższa cena zakupu, jaką można zaakceptować w rozmowie z dostawcą.",
+          "Koszt zakupu wpisuje się netto, razem z transportem i cłem, jeśli firma wlicza je do kosztu towaru.",
+          "Opcja „brutto” służy do wpisania ceny z metki. Kalkulator sam odejmuje VAT według podanej stawki.",
+          "Po wpisaniu rabatu widać marżę po obniżce i liczbę dodatkowych sztuk potrzebnych do zarobienia tej samej kwoty.",
         ],
       },
       { type: "h2", id: "wzory-marza-narzut", text: "Wzory na marżę, narzut i cenę sprzedaży" },
       { type: "formula", text: "Marża % = (cena sprzedaży netto − koszt zakupu netto) ÷ cena sprzedaży netto × 100%" },
       { type: "formula", text: "Narzut % = (cena sprzedaży netto − koszt zakupu netto) ÷ koszt zakupu netto × 100%" },
       { type: "formula", text: "Cena netto dla docelowej marży = koszt zakupu netto ÷ (1 − docelowa marża)" },
+      { type: "formula", text: "Cena netto z narzutu = koszt zakupu netto × (1 + narzut)" },
+      { type: "formula", text: "Maksymalny koszt zakupu netto = cena sprzedaży netto × (1 − docelowa marża)" },
       {
         type: "p",
-        text: "Marża i narzut opisują tę samą kwotę zysku, ale odnoszą ją do innej podstawy: marża do ceny, narzut do kosztu. Dlatego narzut jest zawsze wyższy od marży, a marża nigdy nie przekroczy 100%. Szczegółowe porównanie obu pojęć i tabelę przeliczeń zawiera artykuł o marży i narzucie.",
+        text: "Marża i narzut opisują tę samą kwotę, ale odnoszą ją do innej podstawy: marża do ceny, narzut do kosztu. Gdy towar sprzedaje się powyżej kosztu, narzut jest wyższy od marży. Przy sprzedaży poniżej kosztu oba wskaźniki są ujemne. Narzut nie ma górnej granicy, a marża pozostaje niższa niż 100%, dopóki towar cokolwiek kosztuje.",
+      },
+      { type: "h2", id: "marza-w-stu-od-stu", text: "Marża w stu i marża od stu: czym różnią się te metody" },
+      {
+        type: "p",
+        text: "W programach magazynowych marżę można liczyć dwiema metodami. Marża w stu odnosi zysk do ceny sprzedaży, czyli jest marżą w ścisłym znaczeniu. Marża od stu odnosi zysk do ceny zakupu, czyli jest narzutem. Tak opisuje obie metody pomoc programu Comarch ERP Optima, w którym wybiera się jedną z nich w konfiguracji.",
+      },
+      {
+        type: "table",
+        caption: "Marża w stu i od stu · zakup 20 zł, sprzedaż 50 zł netto",
+        columns: [
+          { label: "Metoda", kind: "text" },
+          { label: "Wzór", kind: "text" },
+          { label: "Wynik", kind: "text" },
+          { label: "Inna nazwa", kind: "text" },
+        ],
+        rows: [
+          { cells: ["W stu", "(cena − koszt) ÷ cena", "60%", "Marża"] },
+          { cells: ["Od stu", "(cena − koszt) ÷ koszt", "150%", "Narzut"] },
+        ],
+      },
+      {
+        type: "p",
+        text: "Przed porównaniem marż z dwóch programów trzeba sprawdzić, którą metodę ma ustawioną każdy z nich. Określenie „metoda w stu” ma też drugie znaczenie: na fakturach oznacza obliczenie VAT z kwoty brutto według wzoru z art. 106e ust. 7 ustawy o VAT. Dla ceny 61,50 zł i stawki 23% podatek wynosi 61,50 × 23 ÷ 123 = 11,50 zł.",
+      },
+      { type: "h2", id: "cena-z-marza", text: "Jak obliczyć cenę z marżą 20%, 30%, 50% lub 60%" },
+      {
+        type: "p",
+        text: "Koszt zakupu netto mnoży się przez liczbę z drugiej kolumny. Wynik to cena netto. Cenę brutto przy stawce 23% daje kolejne mnożenie przez 1,23.",
+      },
+      {
+        type: "table",
+        caption: "Mnożniki ceny dla najczęstszych marż",
+        columns: [
+          { label: "Marża", kind: "text" },
+          { label: "Mnożnik kosztu", kind: "number" },
+          { label: "Odpowiada narzutowi", kind: "text" },
+          { label: "Cena netto przy koszcie 20 zł", kind: "number" },
+        ],
+        rows: [
+          { cells: ["20%", 1.25, "25%", 25] },
+          { cells: ["30%", 1.43, "42,9%", 28.57] },
+          { cells: ["40%", 1.67, "66,7%", 33.33] },
+          { cells: ["50%", 2, "100%", 40] },
+          { cells: ["60%", 2.5, "150%", 50] },
+          { cells: ["65%", 2.86, "185,7%", 57.14] },
+          { cells: ["70%", 3.33, "233,3%", 66.67] },
+        ],
       },
       { type: "h2", id: "marza-brutto-netto-vat", text: "Marża brutto a ceny netto i brutto z VAT" },
       {
         type: "p",
-        text: "Określenie „marża brutto” w handlu oznacza marżę przed kosztami działalności, czyli różnicę między ceną sprzedaży a kosztem zakupu towaru. Nie ma ono związku z ceną brutto zawierającą VAT. Marżę liczy się z cen netto, ponieważ VAT nie jest przychodem sklepu. Wpisanie ceny brutto zawyża wynik: przy koszcie 20 zł i cenie 61,50 zł brutto kalkulator pokazałby marżę 67,5% zamiast rzeczywistych 60%.",
+        text: "Marża brutto w handlu to marża przed odjęciem kosztów działalności: różnica między ceną sprzedaży a kosztem zakupu towaru. Słowo „brutto” nie oznacza tu ceny z VAT. Marżę liczy się z cen netto, ponieważ VAT nie jest przychodem sklepu. Przy koszcie 20 zł i cenie na metce 61,50 zł marża wynosi 60%. Liczona od ceny z VAT wyszłaby 67,5%, czyli o 7,5 punktu za dużo.",
+      },
+      {
+        type: "list",
+        items: [
+          "Odzież, także dziecięca, jest w Polsce opodatkowana stawką podstawową 23%, dlatego cenę z metki dzieli się przez 1,23.",
+          "Sprzedawca zwolniony z VAT wpisuje stawkę 0%, a koszt zakupu podaje razem z VAT od dostawcy, bo nie może go odliczyć.",
+          "Procedura VAT marża, stosowana m.in. przy towarach używanych, działa inaczej: podatek nalicza się od samej marży. Kalkulator jej nie obsługuje.",
+        ],
+      },
+      { type: "h2", id: "marza-po-rabacie", text: "Marża po rabacie: ile sztuk więcej trzeba sprzedać" },
+      {
+        type: "p",
+        text: "Rabat obniża cenę, a koszt zakupu się nie zmienia, więc cała obniżka zmniejsza marżę kwotową. Przy marży 60% rabat 20% obniża marżę kwotową z 30 zł do 20 zł na sztuce. Marża procentowa spada do 50%, a sklep musi sprzedać o 50% więcej sztuk, żeby zarobić tyle samo.",
+      },
+      { type: "formula", text: "Dodatkowe sztuki = rabat ÷ (marża przed rabatem − rabat)" },
+      {
+        type: "table",
+        caption: "O ile więcej sztuk trzeba sprzedać, żeby zachować tę samą marżę kwotową",
+        columns: [
+          { label: "Marża przed rabatem", kind: "text" },
+          { label: "Rabat 10%", kind: "text" },
+          { label: "Rabat 20%", kind: "text" },
+          { label: "Rabat 30%", kind: "text" },
+          { label: "Rabat 50%", kind: "text" },
+        ],
+        rows: [
+          { cells: ["70%", "+16,7%", "+40%", "+75%", "+250%"] },
+          { cells: ["60%", "+20%", "+50%", "+100%", "+500%"] },
+          { cells: ["50%", "+25%", "+66,7%", "+150%", "niemożliwe"] },
+          { cells: ["40%", "+33,3%", "+100%", "+300%", "niemożliwe"] },
+        ],
+      },
+      {
+        type: "p",
+        text: "„Niemożliwe” oznacza, że cena po rabacie najwyżej pokrywa koszt zakupu. Tabela dotyczy promocji na towar, który można domówić. Wyprzedaż końcówki sezonu porównuje się nie z pełną ceną, lecz z kwotą, którą da się później uzyskać za niesprzedane sztuki.",
+      },
+      { type: "h2", id: "dobra-marza", text: "Jaka marża jest dobra w sklepie odzieżowym: dane za 2025 rok" },
+      {
+        type: "p",
+        text: "Grupa LPP, właściciel marek Reserved, Sinsay, Cropp, House i Mohito, miała w 2025 roku marżę brutto 55,6%, a po odjęciu kosztów działalności zostało jej 10,8% przychodów. Marże brutto pięciu dużych firm odzieżowych mieściły się między 40,8% a 61,5%. To wyniki po obniżkach, a nie marże planowane przy pełnej cenie.",
+      },
+      {
+        type: "figure",
+        src: "/images/blog/gross-margin-fashion-companies-pl.svg",
+        alt: "Co zostaje z każdych 100 jednostek przychodu w pięciu firmach odzieżowych, rok finansowy 2025. Marża brutto: Abercrombie & Fitch 61,5, Inditex 58,3, LPP 55,6, H&M 53,4, Gap 40,8. Zysk operacyjny po kosztach działalności: Inditex 20,1, Abercrombie & Fitch 13,3, LPP 10,8, H&M 8,1, Gap 7,3. Firma z najwyższą marżą brutto nie ma najwyższego zysku operacyjnego.",
+        width: 960,
+        height: 452,
+        caption: "Rok finansowy 2025. Rok H&M kończy się w listopadzie, pozostałych firm w styczniu 2026.",
+      },
+      {
+        type: "table",
+        caption: "Marża brutto i marża operacyjna · rok finansowy 2025",
+        columns: [
+          { label: "Firma", kind: "text" },
+          { label: "Przychody ze sprzedaży", kind: "text" },
+          { label: "Marża brutto", kind: "number", format: "bars", suffix: "%" },
+          { label: "Marża operacyjna", kind: "number", suffix: "%" },
+        ],
+        rows: [
+          { cells: ["Abercrombie & Fitch", "5266 mln USD", 61.5, 13.3] },
+          { cells: ["Inditex", "39 864 mln EUR", 58.3, 20.1] },
+          { cells: ["LPP", "23 109 mln PLN", 55.6, 10.8] },
+          { cells: ["H&M", "228 285 mln SEK", 53.4, 8.1] },
+          { cells: ["Gap", "15 366 mln USD", 40.8, 7.3] },
+        ],
+      },
+      {
+        type: "p",
+        text: "Marże brutto tych firm nie są w pełni porównywalne. Gap wlicza do kosztu sprzedaży koszty najmu sklepów, co obniża jego wynik. Abercrombie & Fitch nie wlicza amortyzacji i nie podaje zysku brutto, więc jego marża jest obliczona z przychodów i kosztu sprzedaży. Wynik operacyjny LPP obciążył odpis 823 mln zł po wyjściu z Rosji. Bez niego marża operacyjna wyniosłaby 14,3%.",
+      },
+      {
+        type: "p",
+        text: "Dla własnego sklepu dobra jest marża, która pokrywa koszty działalności i planowany zysk. Jeśli koszty zajmują 45% przychodów netto, a zysk ma wynieść 8%, po wszystkich obniżkach musi zostać 53% marży. Marża przy pełnej cenie musi być wyższa, bo ma też pokryć obniżki:",
+      },
+      { type: "formula", text: "Marża początkowa % = (koszty + zysk + obniżki) ÷ (przychody netto + obniżki) × 100%" },
+      {
+        type: "p",
+        text: "Przy obniżkach równych 15% przychodów netto marża początkowa wynosi (45 + 8 + 15) ÷ (100 + 15) = 59,1%. Taką wartość wpisuje się w kalkulatorze jako docelową marżę.",
       },
       { type: "h2", id: "przyklad-marzy", text: "Przykład obliczenia marży i narzutu dla koszulki" },
       {
         type: "p",
-        text: "Koszulka kosztuje w zakupie 20 zł netto i sprzedaje się za 50 zł netto (61,50 zł brutto). Marża kwotowa wynosi 30 zł, marża procentowa 30 ÷ 50 = 60%, a narzut 30 ÷ 20 = 150%. Jeśli ta sama koszulka ma osiągnąć marżę 65%, cena netto musi wynosić 20 ÷ 0,35 ≈ 57,14 zł, czyli około 70,29 zł brutto przed zaokrągleniem do progu cenowego.",
+        text: "Koszulka kosztuje w zakupie 20 zł netto i sprzedaje się za 50 zł netto, czyli 61,50 zł brutto. Marża kwotowa wynosi 30 zł, marża procentowa 30 ÷ 50 = 60%, a narzut 30 ÷ 20 = 150%. Przy marży 65% cena netto musiałaby wynosić 20 ÷ 0,35 = 57,14 zł, czyli 70,29 zł brutto. Po zaokrągleniu metki do 69,99 zł marża wynosi 64,9%.",
+      },
+      { type: "h2", id: "marza-excel", text: "Wzór na marżę i narzut w Excelu" },
+      {
+        type: "p",
+        text: "W kolumnie A jest koszt zakupu netto, w B cena brutto, w C docelowa marża, w D rabat, a w komórce $M$1 stawka VAT. Stawka, marże i rabat mają format procentowy.",
+      },
+      {
+        type: "code",
+        caption: "Formuły dla polskiej wersji Excela.",
+        code: "E2  =B2/(1+$M$1)                        cena netto\nF2  =(E2-A2)/E2                         marża\nG2  =(E2-A2)/A2                         narzut\nH2  =A2/(1-C2)*(1+$M$1)                 cena brutto dla docelowej marży\nI2  =E2*(1-C2)                          maksymalny koszt zakupu\nJ2  =(E2*(1-D2)-A2)/(E2*(1-D2))         marża po rabacie\nK2  =JEŻELI(F2>D2;D2/(F2-D2);\"niemożliwe\")  dodatkowe sztuki\n\nMarża całej kategorii (liczba sprzedanych sztuk w kolumnie L):\n=SUMA.ILOCZYNÓW(E2:E200-A2:A200;L2:L200)/SUMA.ILOCZYNÓW(E2:E200;L2:L200)",
+      },
+      {
+        type: "p",
+        text: "Marżę kategorii lub sezonu liczy ostatnia formuła. Zwykła średnia z kolumny F traktuje jednakowo model sprzedany w dziesięciu sztukach i model sprzedany w tysiącu.",
+      },
+      { type: "h2", id: "czym-sie-rozni", text: "Czym ten kalkulator marży różni się od innych kalkulatorów online" },
+      {
+        type: "p",
+        text: "Porównanie z grudnia 2026 objęło siedem darmowych kalkulatorów marży po polsku, angielsku i rosyjsku. Każdą z opisanych niżej funkcji ma co najmniej jeden z nich. Żaden nie miał ich wszystkich w jednym formularzu.",
+      },
+      {
+        type: "list",
+        items: [
+          "Cztery obliczenia w jednym miejscu, w tym maksymalny koszt zakupu dla docelowej marży.",
+          "Cena wpisywana netto lub brutto, przy dowolnej stawce VAT.",
+          "Po wpisaniu rabatu od razu widać nową marżę i liczbę dodatkowych sztuk potrzebnych do zarobienia tej samej kwoty.",
+          "Wszystkie wzory są podane na stronie, rejestracja nie jest potrzebna, a wpisane liczby zostają w przeglądarce.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Kalkulator nie uwzględnia prowizji platform sprzedażowych, opłat za płatności, wysyłki, zwrotów, reklamy ani kosztów stałych i nie liczy progu rentowności. Przy sprzedaży głównie na platformach potrzebny jest dodatkowo kalkulator z takimi polami.",
       },
       { type: "h2", id: "bledy-kalkulator-marzy", text: "Najczęstsze błędy przy liczeniu marży i narzutu" },
       {
@@ -94,43 +247,70 @@ export const calculators: CalculatorPage[] = [
           "Dodanie docelowej marży do kosztu jak narzutu: koszt 20 zł plus 60% daje 32 zł, a to tylko 37,5% marży.",
           "Mieszanie cen brutto i netto w jednym obliczeniu.",
           "Pomijanie transportu, cła i rabatów od dostawcy w koszcie zakupu.",
+          "Porównywanie marż z dwóch programów, z których jeden liczy metodą w stu, a drugi od stu.",
           "Liczenie marży z ceny katalogowej zamiast z ceny po obniżce, gdy produkt sprzedaje się w promocji.",
+        ],
+      },
+      { type: "h2", id: "zrodla", text: "Źródła danych o marżach, metodach liczenia i stawkach VAT" },
+      {
+        type: "sources",
+        items: [
+          { label: "Grupa LPP, skonsolidowany raport roczny za 2025", url: "https://www.lpp.com/wp-content/uploads/2026/03/GK_LPP-Skonsolidowany-roczny-raport-za-2025.pdf" },
+          { label: "Inditex, wyniki za rok 2025 (EN)", url: "https://www.inditex.com/itxcomweb/api/media/1da2c9d1-dbca-49fb-9563-982a8a27fae6/INDITEXFullYear2025.pdf" },
+          { label: "H&M Group, raport za cały rok 2025 (EN)", url: "https://hmgroup.com/wp-content/uploads/2026/01/H-M-Hennes-Mauritz-AB-Full-year-report-2025.pdf" },
+          { label: "Gap Inc., wyniki za rok 2025 (EN)", url: "https://www.sec.gov/Archives/edgar/data/39911/000162828026015208/q42025eprexhibit991.htm" },
+          { label: "Abercrombie & Fitch Co., wyniki za rok 2025 (EN)", url: "https://www.sec.gov/Archives/edgar/data/1018840/000101884026000006/q42025pressrelease.htm" },
+          { label: "Comarch ERP Optima, marża liczona metodą w stu i od stu", url: "https://pomoc.comarch.pl/optima/pl/2018/?p=8178" },
+          { label: "Fakturownia, VAT liczony metodą w stu według art. 106e ust. 7 ustawy o VAT", url: "https://fakturownia.pl/prowadzeniefirmy/metody-przeliczania-kwot-na-fakturach-vat" },
+          { label: "LexLege, art. 146ef ustawy o VAT: stawki 23% i 8%", url: "https://lexlege.pl/ustawa-o-podatku-od-towarow-i-uslug/art-146ef/" },
+          { label: "Firmainfo, stawka VAT na odzież i obuwie dziecięce w 2026 roku", url: "https://firmainfo.pl/2026/01/28/stawka-vat-na-odziez-i-obuwie-dzieciece-ile-wynosi-podatek-i-jak-placic-mniej-za-ubranka/" },
+          { label: "Illinois State Board of Education, wzór na marżę początkową (EN)", url: "https://www.isbe.net/CTEDocuments/FCS-L720030.pdf" },
         ],
       },
     ],
     faqTitle: "Kalkulator marży i narzutu — najczęstsze pytania",
     faq: [
       {
-        question: "Jak działa kalkulator marży?",
+        question: "Jak obliczyć marżę 30%?",
         answer:
-          "Kalkulator odejmuje koszt zakupu od ceny sprzedaży netto i dzieli tę różnicę przez cenę, co daje marżę procentową. Tę samą różnicę dzieli też przez koszt, co daje narzut. Wszystkie obliczenia odbywają się w przeglądarce.",
+          "Koszt zakupu netto dzieli się przez 0,7. Przy koszcie 20 zł cena netto wynosi 20 ÷ 0,7 = 28,57 zł, a brutto przy stawce 23% to 35,14 zł. Dodanie 30% do kosztu daje 26 zł, a to tylko 23,1% marży.",
+      },
+      {
+        question: "Jak obliczyć marżę 20%?",
+        answer:
+          "Koszt zakupu netto dzieli się przez 0,8 albo mnoży przez 1,25. Przy koszcie 20 zł cena netto wynosi 25 zł. Marża 20% odpowiada narzutowi 25%.",
+      },
+      {
+        question: "Ile to jest 100% marży?",
+        answer:
+          "Marża 100% oznaczałaby, że towar nic nie kosztował, dlatego w praktyce się nie zdarza. Kto mówi o 100% marży, zwykle ma na myśli narzut 100%, czyli cenę dwa razy wyższą od kosztu. To odpowiada marży 50%.",
       },
       {
         question: "Czym różni się marża od narzutu?",
         answer:
-          "Marża to zysk liczony jako procent ceny sprzedaży, a narzut to zysk liczony jako procent kosztu zakupu. Przy koszcie 20 zł i cenie 50 zł marża wynosi 60%, a narzut 150%. To ta sama kwota zysku, tylko odniesiona do innej podstawy.",
+          "Marża to zysk liczony jako procent ceny sprzedaży, a narzut to ten sam zysk liczony jako procent kosztu zakupu. Przy koszcie 20 zł i cenie 50 zł netto marża wynosi 60%, a narzut 150%.",
       },
       {
         question: "Czy marżę liczy się od ceny netto czy brutto?",
         answer:
-          "Marżę liczy się od ceny netto, bez VAT, i od kosztu zakupu netto. VAT jest odprowadzany do urzędu skarbowego i nie stanowi przychodu sklepu. Cenę brutto przy stawce 23% zamienia się na netto, dzieląc ją przez 1,23.",
+          "Od ceny netto i kosztu netto, bo VAT nie jest przychodem sklepu. Jeśli znana jest tylko cena z metki, w kalkulatorze wybiera się opcję „brutto”. Wyjątkiem jest sprzedawca zwolniony z VAT: wpisuje stawkę 0% i koszt razem z VAT od dostawcy.",
       },
       {
-        question: "Co to jest marża brutto w handlu?",
+        question: "Jaka marża jest dobra w sklepie odzieżowym?",
         answer:
-          "Marża brutto, nazywana też marżą handlową, to różnica między przychodem ze sprzedaży a kosztem zakupu sprzedanego towaru. Nie uwzględnia kosztów sklepu, wynagrodzeń ani marketingu. Nazwa „brutto” odnosi się do kosztów, a nie do podatku VAT.",
+          "Taka, która pokrywa koszty działalności i planowany zysk. Dla porównania: w 2025 roku marża brutto LPP wyniosła 55,6%, H&M 53,4%, a Inditex 58,3%. To wyniki po obniżkach, więc marża przy pełnej cenie musi być wyższa.",
       },
       {
-        question: "Jak obliczyć cenę sprzedaży z docelowej marży?",
+        question: "Czym różni się marża brutto od marży netto?",
         answer:
-          "Koszt zakupu netto dzieli się przez (1 − docelowa marża). Przy koszcie 20 zł i marży 60% cena netto wynosi 20 ÷ 0,4 = 50 zł. Kalkulator liczy tę cenę automatycznie po wpisaniu docelowej marży.",
+          "Marża brutto to przychód minus koszt zakupu towaru. Marża netto to zysk po odjęciu wszystkich kosztów i podatku dochodowego. LPP miało w 2025 roku marżę brutto 55,6%, a samą marżę operacyjną 10,8%, jeszcze przed podatkiem i kosztami finansowymi.",
       },
     ],
     relatedPostKey: "markup-vs-margin",
     seo: {
-      title: "Kalkulator marży i narzutu online — marża brutto",
+      title: "Kalkulator marży i narzutu: VAT, rabat, cena sprzedaży",
       description:
-        "Darmowy kalkulator marży i narzutu: marża procentowa, narzut, zysk na sztuce i cena dla docelowej marży. Wzory, ceny netto i brutto, przykład.",
+        "Kalkulator marży i narzutu: cena netto i brutto, maksymalny koszt zakupu, marża po rabacie. Wzory, marża w stu i od stu, Excel, dane za 2025 rok.",
     },
   },
   {

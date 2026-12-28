@@ -78,7 +78,7 @@ Map in `src/sanity/articleBlocks.ts`; the model's `type` becomes the Sanity `_ty
 | `code` | `articleCode` | |
 | `chart` | `articleChart` | |
 | `list` | `articleList` | |
-| `calculator` | `articleCalculator` | `labels` record ↔ list of `{id, label}` |
+| `calculator` | `articleCalculator` | `labels` record ↔ list of `{id, label}`; `marginMarkup` has no labels, its texts are in `src/content/marginCalculatorText.ts` |
 | `video` | `articleVideo` | |
 | `table` | `articleTable` | `rows[].cells` stored as strings; number columns are converted back to numbers by the loader |
 | `figure` | `articleFigure` | |

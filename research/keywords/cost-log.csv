@@ -539,3 +539,17 @@ timestamp,endpoint,cache_name,tasks,cost_usd
 2026-12-27T14:52:51.621Z,/v3/serp/google/organic/live/advanced,stserp-kz-sell-through-формула-2026-12-27,1,0.00615
 2026-12-27T14:52:56.456Z,/v3/serp/google/organic/live/advanced,stserp-kz-процент-реализации-товара-формула-2026-12-27,1,0.00615
 2026-12-27T14:52:56.810Z,/v3/dataforseo_labs/google/keyword_suggestions/live,stsug-kz-2026-12-27,1,0.012
+2026-12-27T15:55:34.064Z,/v3/keywords_data/google_ads/search_volume/live,mgvol-pl-2026-12-28,1,0.09
+2026-12-27T15:55:37.160Z,/v3/keywords_data/google_ads/search_volume/live,mgvol-kz-2026-12-28,1,0.09
+2026-12-27T15:55:39.869Z,/v3/keywords_data/google_ads/search_volume/live,mgvol-ua-2026-12-28,1,0.09
+2026-12-27T15:55:42.733Z,/v3/keywords_data/google_ads/search_volume/live,mgvol-us-2026-12-28,1,0.09
+2026-12-27T15:55:45.092Z,/v3/keywords_data/google_ads/search_volume/live,mgvol-uk-2026-12-28,1,0.09
+2026-12-27T15:55:50.422Z,/v3/serp/google/organic/live/advanced,mgserp-pl-kalkulator-marży-2026-12-28,1,0.00615
+2026-12-27T15:56:03.066Z,/v3/serp/google/organic/live/advanced,mgserp-pl-kalkulator-marży-i-narzutu-2026-12-28,1,0.006
+2026-12-27T15:56:18.202Z,/v3/serp/google/organic/live/advanced,mgserp-pl-jak-obliczyć-marżę-2026-12-28,1,0.00615
+2026-12-27T15:56:21.784Z,/v3/serp/google/organic/live/advanced,mgserp-kz-калькулятор-маржи-2026-12-28,1,0.00615
+2026-12-27T15:56:24.585Z,/v3/serp/google/organic/live/advanced,mgserp-kz-калькулятор-маржинальности-товара-2026-12-28,1,0.00615
+2026-12-27T15:56:30.083Z,/v3/serp/google/organic/live/advanced,mgserp-uk-retail-margin-calculator-2026-12-28,1,0.00615
+2026-12-27T15:56:36.076Z,/v3/serp/google/organic/live/advanced,mgserp-uk-margin-calculator-2026-12-28,1,0.006
+2026-12-27T15:56:45.305Z,/v3/serp/google/organic/live/advanced,mgserp-us-retail-margin-calculator-2026-12-28,1,0.00615
+2026-12-27T15:56:50.991Z,/v3/serp/google/organic/live/advanced,mgserp-us-clothing-markup-2026-12-28,1,0.00615

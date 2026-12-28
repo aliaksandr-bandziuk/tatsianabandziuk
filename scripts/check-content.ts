@@ -7,13 +7,14 @@
  * - no empty headings (h1/h2/title fields), no empty FAQ answers
  * - article structure: h2 ids unique, calculator labels complete, full articles ≥ 800 words
  * - every service/case/post/category key has the same slug as the registry
+ * - the margin calculator returns the figures the articles quote
  * Exit code 1 on any error. Warnings (placeholders) are listed but do not fail.
  */
 import { en } from "../src/content/fallback/en";
 import { pl } from "../src/content/fallback/pl";
 import { ru } from "../src/content/fallback/ru";
 import { CALCULATORS, CASE_SLUGS, CATEGORY_SLUGS, POSTS, SERVICE_SLUGS } from "../src/content/fallback/registry";
-import { CALCULATOR_FIELDS } from "../src/content/calculators";
+import { CALCULATOR_FIELDS, solveMargin, type MarginInput } from "../src/content/calculators";
 import type { AccentHeading, Locale, SiteContent } from "../src/content/types";
 
 const errors: string[] = [];
@@ -71,6 +72,29 @@ function headingCheck(value: unknown, where: string, lang: Locale) {
   }
 }
 
+/** Known answers for the margin calculator: [input, field, expected]. */
+const M: MarginInput = { mode: "margin", cost: 20, price: 50, priceInclVat: false, targetMargin: 60, markup: 150, vat: 23, discount: 20 };
+const MARGIN_CASES: [Partial<MarginInput>, (r: NonNullable<ReturnType<typeof solveMargin>>) => number | null, number | null][] = [
+  [{}, (r) => r.margin, 0.6],
+  [{}, (r) => r.markup, 1.5],
+  [{}, (r) => r.priceGross, 61.5],
+  [{ price: 61.5, priceInclVat: true }, (r) => r.margin, 0.6],
+  [{ mode: "priceFromMargin", targetMargin: 65 }, (r) => r.priceNet, 57.142857],
+  [{ mode: "priceFromMarkup" }, (r) => r.priceNet, 50],
+  [{ mode: "maxCost", price: 61.5, priceInclVat: true }, (r) => r.cost, 20],
+  [{}, (r) => r.discounted.margin, 0.5],
+  [{}, (r) => r.discounted.extraUnits, 0.5],
+  [{ discount: 60 }, (r) => r.discounted.extraUnits, null],
+  [{ cost: 0 }, (r) => r.markup, null],
+];
+for (const [patch, pick, expected] of MARGIN_CASES) {
+  const r = solveMargin({ ...M, ...patch });
+  const got = r && pick(r);
+  if (expected === null ? got !== null : got === null || Math.abs(got - expected) > 1e-6) err(`margin calculator ${JSON.stringify(patch)}: ${got}, expected ${expected}`);
+}
+for (const patch of [{ mode: "priceFromMargin", targetMargin: 100 }, { cost: NaN }, { price: -1 }, { discount: 101 }] as Partial<MarginInput>[])
+  if (solveMargin({ ...M, ...patch })) err(`margin calculator accepts impossible input ${JSON.stringify(patch)}`);
+
 for (const lang of Object.keys(CONTENT) as Locale[]) {
   const c = CONTENT[lang];
   walk(c, "", lang);
@@ -101,7 +125,7 @@ for (const lang of Object.keys(CONTENT) as Locale[]) {
       else if (b.type === "list") count += b.items.reduce((n, it) => n + words(it), 0);
       else if (b.type === "calculator") {
         const spec = CALCULATOR_FIELDS[b.kind];
-        for (const f of [...spec.inputs, ...spec.results]) if (!b.labels[f.id]?.trim()) err(`${lang} post ${p.key}: calculator ${b.kind} has no label for "${f.id}"`);
+        for (const f of [...spec.inputs, ...spec.results]) if (!b.labels?.[f.id]?.trim()) err(`${lang} post ${p.key}: calculator ${b.kind} has no label for "${f.id}"`);
       } else if (b.type === "sources") {
         for (const it of b.items) if (!it.label.trim() || !/^https:\/\//.test(it.url)) err(`${lang} post ${p.key}: bad source "${it.label}" ${it.url}`);
       } else if (b.type === "video" && !/^[\w-]{11}$/.test(b.youtubeId)) err(`${lang} post ${p.key}: invalid YouTube id "${b.youtubeId}"`);
@@ -129,7 +153,7 @@ for (const lang of Object.keys(CONTENT) as Locale[]) {
       if (b.type === "sources") for (const it of b.items) if (!it.label.trim() || !/^https:\/\//.test(it.url)) err(`${lang} calculator ${plan.key}: bad source "${it.label}" ${it.url}`);
       if (b.type !== "calculator") continue;
       const spec = CALCULATOR_FIELDS[b.kind];
-      for (const f of [...spec.inputs, ...spec.results]) if (!b.labels[f.id]?.trim()) err(`${lang} calculator ${plan.key}: no label for "${f.id}"`);
+      for (const f of [...spec.inputs, ...spec.results]) if (!b.labels?.[f.id]?.trim()) err(`${lang} calculator ${plan.key}: no label for "${f.id}"`);
     }
   }
 

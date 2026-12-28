@@ -130,7 +130,7 @@ export type CaseStudy = {
 
 /**
  * Interactive calculators embedded in articles. Field ids per kind:
- * - marginMarkup: inputs cost, price, targetMargin · results margin, markup, profit, targetPrice
+ * - marginMarkup: no labels here; MarginCalculator.tsx takes its texts from marginCalculatorText.ts
  * - sellThrough: inputs opening, received, sold, returned · results rate, rateReceived
  * - gmroi: inputs grossMargin, avgInventory · results gmroi
  * - stockTurn: inputs cogs, avgInventory, periodDays, stock, weeklySales · results turns, days, weeksCover
@@ -150,8 +150,8 @@ export type ArticleBlock =
       type: "calculator";
       kind: CalculatorKind;
       title: string;
-      /** Labels for the inputs and results of this kind, keyed by field id (see CALCULATOR_FIELDS in ./calculators). */
-      labels: Record<string, string>;
+      /** Labels for the inputs and results of this kind, keyed by field id (see CALCULATOR_FIELDS in ./calculators). Not used by marginMarkup. */
+      labels?: Record<string, string>;
       note?: string;
     }
   | {
