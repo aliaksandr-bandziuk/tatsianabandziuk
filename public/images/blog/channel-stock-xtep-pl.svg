@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 388" width="760" height="388" role="img" aria-label="Xtep: gdy klienci kupują mniej, zapas w kanale starcza na dłużej. gru 2022: spadek o 7–9%, 5,5; gru 2023: wzrost o ponad 30%, 4–4,5; gru 2024: wzrost o 7–9%, 4; gru 2025: bez zmian, 4,5; wrz 2026: spadek o 4–6%, 4,5–5.">
+<rect width="760" height="388" fill="#faf8f4"/>
+<text x="28.0" y="38" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#17181c">Xtep: gdy klienci kupują mniej, zapas w kanale starcza na dłużej</text>
+<text x="28.0" y="76" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" fill="#5f6b63">Data</text>
+<text x="128.0" y="76" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" fill="#5f6b63">Sell-out rok do roku</text>
+<text x="330.0" y="76" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" fill="#5f6b63">Zapas w kanale, miesiące sprzedaży</text>
+<line x1="28" y1="88" x2="732" y2="88" stroke="#e6e1d8"/>
+<text x="28.0" y="113" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" text-anchor="start" fill="#17181c">gru 2022</text>
+<text x="128.0" y="113" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" text-anchor="start" fill="#a04c22">spadek o 7–9%</text>
+<path d="M330.0,96 H634.0 a4,4 0 0 1 4,4 V116 a4,4 0 0 1 -4,4 H330.0 Z" fill="#17957a"/>
+<text x="650.0" y="114" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600" text-anchor="start" fill="#17181c">5,5</text>
+<line x1="28" y1="136" x2="732" y2="136" stroke="#e6e1d8"/>
+<text x="28.0" y="161" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" text-anchor="start" fill="#17181c">gru 2023</text>
+<text x="128.0" y="161" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" text-anchor="start" fill="#123c31">wzrost o ponad 30%</text>
+<rect x="330.0" y="144" width="224.0" height="24" fill="#17957a"/>
+<path d="M556.0,144 H578.0 a4,4 0 0 1 4,4 V164 a4,4 0 0 1 -4,4 H556.0 Z" fill="#8fc4b4"/>
+<text x="594.0" y="162" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600" text-anchor="start" fill="#17181c">4–4,5</text>
+<line x1="28" y1="184" x2="732" y2="184" stroke="#e6e1d8"/>
+<text x="28.0" y="209" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" text-anchor="start" fill="#17181c">gru 2024</text>
+<text x="128.0" y="209" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" text-anchor="start" fill="#123c31">wzrost o 7–9%</text>
+<path d="M330.0,192 H550.0 a4,4 0 0 1 4,4 V212 a4,4 0 0 1 -4,4 H330.0 Z" fill="#17957a"/>
+<text x="566.0" y="210" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600" text-anchor="start" fill="#17181c">4</text>
+<line x1="28" y1="232" x2="732" y2="232" stroke="#e6e1d8"/>
+<text x="28.0" y="257" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" text-anchor="start" fill="#17181c">gru 2025</text>
+<text x="128.0" y="257" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" text-anchor="start" fill="#123c31">bez zmian</text>
+<path d="M330.0,240 H578.0 a4,4 0 0 1 4,4 V260 a4,4 0 0 1 -4,4 H330.0 Z" fill="#17957a"/>
+<text x="594.0" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600" text-anchor="start" fill="#17181c">4,5</text>
+<line x1="28" y1="280" x2="732" y2="280" stroke="#e6e1d8"/>
+<text x="28.0" y="305" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" text-anchor="start" fill="#17181c">wrz 2026</text>
+<text x="128.0" y="305" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" text-anchor="start" fill="#a04c22">spadek o 4–6%</text>
+<rect x="330.0" y="288" width="252.0" height="24" fill="#17957a"/>
+<path d="M584.0,288 H606.0 a4,4 0 0 1 4,4 V308 a4,4 0 0 1 -4,4 H584.0 Z" fill="#8fc4b4"/>
+<text x="622.0" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600" text-anchor="start" fill="#17181c">4,5–5</text>
+<text x="28.0" y="352" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#5f6b63">Sell-out dotyczy ostatniego kwartału. Xtep podaje zmiany słownie: „high single digit” to tutaj 7–9%, a „mid-single digit”</text>
+<text x="28.0" y="370" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#5f6b63">to 4–6%. Jasna część słupka to przedział podany przez firmę. Źródło: kwartalne komunikaty Xtep.</text>
+</svg>

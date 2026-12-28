@@ -5,6 +5,11 @@ export type Result = { id: string; format: "percent" | "number" | "ratio" | "day
 
 const div = (a: number, b: number) => (b ? a / b : null);
 
+const channelStock = (v: Record<string, number>) => {
+  const left = v.opening + v.sellIn - v.sellOut;
+  return left < 0 ? null : left;
+};
+
 /** Inputs and formulas per kind. Labels come from the content block, keyed by id. */
 export const CALCULATOR_FIELDS: Record<CalculatorKind, { inputs: Field[]; results: Result[] }> = {
   // Own component (MarginCalculator.tsx): formulas are in solveMargin below, field names in marginCalculatorText.ts.
@@ -40,6 +45,21 @@ export const CALCULATOR_FIELDS: Record<CalculatorKind, { inputs: Field[]; result
       { id: "turns", format: "ratio", compute: (v) => div(v.cogs, v.avgInventory) },
       { id: "days", format: "days", compute: (v) => { const t = div(v.cogs, v.avgInventory); return t ? v.periodDays / t : null; } },
       { id: "weeksCover", format: "weeks", compute: (v) => div(v.stock, v.weeklySales) },
+    ],
+  },
+  // Stock left with a partner or in stores. A negative stock means the entered figures cannot be right, so it shows "—".
+  channelStock: {
+    inputs: [
+      { id: "opening", initial: 200 },
+      { id: "sellIn", initial: 1000 },
+      { id: "sellOut", initial: 720 },
+      { id: "weeks", initial: 12 },
+    ],
+    results: [
+      { id: "stock", format: "number", compute: (v) => channelStock(v) },
+      { id: "cover", format: "weeks", compute: (v) => { const s = channelStock(v); return s === null || v.weeks <= 0 ? null : div(s, v.sellOut / v.weeks); } },
+      { id: "sellThrough", format: "percent", compute: (v) => (channelStock(v) === null ? null : div(v.sellOut, v.opening + v.sellIn)) },
+      { id: "ratio", format: "ratio", compute: (v) => div(v.sellOut, v.sellIn) },
     ],
   },
   openToBuy: {

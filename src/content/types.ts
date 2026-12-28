@@ -134,10 +134,11 @@ export type CaseStudy = {
  * - sellThrough: inputs opening, received, sold, returned · results rate, rateReceived
  * - gmroi: inputs grossMargin, avgInventory · results gmroi
  * - stockTurn: inputs cogs, avgInventory, periodDays, stock, weeklySales · results turns, days, weeksCover
+ * - channelStock: inputs opening, sellIn, sellOut, weeks · results stock, cover, sellThrough, ratio (articles only, no page)
  * - openToBuy: inputs sales, markdowns, endStock, openingStock, onOrder · results otb
  */
 export type CalculatorKind =
-  "marginMarkup" | "sellThrough" | "gmroi" | "stockTurn" | "openToBuy";
+  "marginMarkup" | "sellThrough" | "gmroi" | "stockTurn" | "openToBuy" | "channelStock";
 
 export type ArticleBlock =
   | { type: "p"; text: string }

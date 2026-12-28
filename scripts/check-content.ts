@@ -95,6 +95,13 @@ for (const [patch, pick, expected] of MARGIN_CASES) {
 for (const patch of [{ mode: "priceFromMargin", targetMargin: 100 }, { cost: NaN }, { price: -1 }, { discount: 101 }] as Partial<MarginInput>[])
   if (solveMargin({ ...M, ...patch })) err(`margin calculator accepts impossible input ${JSON.stringify(patch)}`);
 
+/** Known answers for the channel stock calculator: 200 + 1000 − 720 over 12 weeks. */
+{
+  const at = (over: Record<string, number>) => CALCULATOR_FIELDS.channelStock.results.map((r) => r.compute({ opening: 200, sellIn: 1000, sellOut: 720, weeks: 12, ...over }));
+  if (at({}).join() !== "480,8,0.6,0.72") err(`channel stock calculator: ${at({}).join()}`);
+  if (at({ sellOut: 1300 }).slice(0, 3).some((n) => n !== null)) err("channel stock calculator accepts sell-out above the available stock");
+}
+
 for (const lang of Object.keys(CONTENT) as Locale[]) {
   const c = CONTENT[lang];
   walk(c, "", lang);

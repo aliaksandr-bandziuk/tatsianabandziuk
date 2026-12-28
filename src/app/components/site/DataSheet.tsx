@@ -133,7 +133,7 @@ export default function DataSheet({
   return (
     <figure className={s.figure}>
       <div className={`${s.wrap} ${on ? s.on : ""}`} ref={wrap}>
-        <table className={s.sheet}>
+        <table className={s.sheet} style={columns.length < 3 ? { minWidth: 0 } : undefined}>
           <thead>
             <tr>
               <th className={s.corner} aria-hidden="true" />

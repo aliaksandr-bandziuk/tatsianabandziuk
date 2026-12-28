@@ -12,6 +12,7 @@ const CALCULATOR_KINDS = [
   "gmroi",
   "stockTurn",
   "openToBuy",
+  "channelStock",
 ];
 
 const block = (

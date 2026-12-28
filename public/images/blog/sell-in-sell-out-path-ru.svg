@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" width="760" height="452" role="img" aria-label="От бренда к покупателю: где возникают sell-in и sell-out">
+<rect width="760" height="452" fill="#faf8f4"/>
+<text x="28" y="38" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#17181c">От бренда к покупателю: где возникают sell-in и sell-out</text>
+<text x="28" y="78" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" fill="#4f5a53">Напрямую в магазин</text>
+<rect x="28" y="106" width="120" height="52" rx="8" fill="#ffffff" stroke="#cfc8ba" stroke-width="1.5"/><text x="88.0" y="138" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#17181c">Бренд</text>
+<rect x="320" y="106" width="120" height="52" rx="8" fill="#dfeee9" stroke="#8fc4b4" stroke-width="1.5"/><text x="380.0" y="138" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#123c31">Магазин</text>
+<rect x="612" y="106" width="120" height="52" rx="8" fill="#ffffff" stroke="#cfc8ba" stroke-width="1.5"/><text x="672.0" y="138" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#17181c">Покупатель</text>
+<path d="M152,132 H307" stroke="#0f5c4a" stroke-width="2.5" fill="none"/><path d="M305,126 L315,132 L305,138 Z" fill="#0f5c4a"/>
+<text x="234" y="118" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#0f5c4a">sell-in</text>
+<path d="M444,132 H599" stroke="#b85c2e" stroke-width="2.5" fill="none"/><path d="M597,126 L607,132 L597,138 Z" fill="#b85c2e"/>
+<text x="526" y="118" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#b85c2e">sell-out</text>
+<path d="M320,168 v6 h120 v-6" stroke="#8fc4b4" stroke-width="2" fill="none"/>
+<text x="380" y="192" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#123c31">остаток в канале</text>
+<line x1="28" y1="222" x2="732" y2="222" stroke="#e6e1d8"/>
+<text x="28" y="254" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" fill="#4f5a53">Через дистрибьютора</text>
+<rect x="28" y="300" width="76" height="52" rx="8" fill="#ffffff" stroke="#cfc8ba" stroke-width="1.5"/><text x="66.0" y="332" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#17181c">Бренд</text>
+<rect x="188" y="300" width="146" height="52" rx="8" fill="#dfeee9" stroke="#8fc4b4" stroke-width="1.5"/><text x="261.0" y="332" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#123c31">Дистрибьютор</text>
+<rect x="462" y="300" width="92" height="52" rx="8" fill="#dfeee9" stroke="#8fc4b4" stroke-width="1.5"/><text x="508.0" y="332" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#123c31">Магазин</text>
+<rect x="624" y="300" width="112" height="52" rx="8" fill="#ffffff" stroke="#cfc8ba" stroke-width="1.5"/><text x="680.0" y="332" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#17181c">Покупатель</text>
+<path d="M108,326 H175" stroke="#0f5c4a" stroke-width="2.5" fill="none"/><path d="M173,320 L183,326 L173,332 Z" fill="#0f5c4a"/>
+<text x="146.0" y="288" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#0f5c4a">sell-in</text>
+<text x="146.0" y="374" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#4f5a53">первичные</text>
+<path d="M338,326 H449" stroke="#5f6b63" stroke-width="2.5" fill="none"/><path d="M447,320 L457,326 L447,332 Z" fill="#5f6b63"/>
+<text x="398.0" y="288" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#5f6b63">вторичные</text>
+<text x="398.0" y="374" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#4f5a53">их тоже зовут sell-out</text>
+<path d="M558,326 H611" stroke="#b85c2e" stroke-width="2.5" fill="none"/><path d="M609,320 L619,326 L609,332 Z" fill="#b85c2e"/>
+<text x="589.0" y="288" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#b85c2e">sell-out</text>
+<text x="589.0" y="374" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#4f5a53">третичные, offtake</text>
+<path d="M188,392 v6 h366 v-6" stroke="#8fc4b4" stroke-width="2" fill="none"/>
+<text x="371" y="418" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#123c31">остаток в канале</text>
+</svg>

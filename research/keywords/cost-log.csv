@@ -553,3 +553,15 @@ timestamp,endpoint,cache_name,tasks,cost_usd
 2026-12-27T15:56:36.076Z,/v3/serp/google/organic/live/advanced,mgserp-uk-margin-calculator-2026-12-28,1,0.006
 2026-12-27T15:56:45.305Z,/v3/serp/google/organic/live/advanced,mgserp-us-retail-margin-calculator-2026-12-28,1,0.00615
 2026-12-27T15:56:50.991Z,/v3/serp/google/organic/live/advanced,mgserp-us-clothing-markup-2026-12-28,1,0.00615
+2026-12-28T08:56:41.530Z,/v3/keywords_data/google_ads/search_volume/live,sivol-kz-2026-12-28,1,0.09
+2026-12-28T08:56:43.545Z,/v3/keywords_data/google_ads/search_volume/live,sivol-ua-2026-12-28,1,0.09
+2026-12-28T08:56:46.757Z,/v3/keywords_data/google_ads/search_volume/live,sivol-pl-2026-12-28,1,0.09
+2026-12-28T08:56:48.913Z,/v3/keywords_data/google_ads/search_volume/live,sivol-us-2026-12-28,1,0.09
+2026-12-28T08:56:52.251Z,/v3/keywords_data/google_ads/search_volume/live,sivol-uk-2026-12-28,1,0.09
+2026-12-28T08:56:56.012Z,/v3/serp/google/organic/live/advanced,siserp-kz-sell-in-и-sell-out-это-2026-12-28,1,0.00615
+2026-12-28T08:57:06.074Z,/v3/serp/google/organic/live/advanced,siserp-kz-sell-out-в-продажах-2026-12-28,1,0.00615
+2026-12-28T08:57:22.244Z,/v3/serp/google/organic/live/advanced,siserp-kz-селл-ин-и-селл-аут-2026-12-28,1,0.006
+2026-12-28T08:57:39.460Z,/v3/serp/google/organic/live/advanced,siserp-kz-sell-through-это-2026-12-28,1,0.00615
+2026-12-28T08:57:43.221Z,/v3/serp/google/organic/live/advanced,siserp-ua-sell-in-sell-out-это-2026-12-28,1,0.00615
+2026-12-28T08:57:48.176Z,/v3/serp/google/organic/live/advanced,siserp-pl-sell-in-sell-out-2026-12-28,1,0.00615
+2026-12-28T08:58:06.454Z,/v3/serp/google/organic/live/advanced,siserp-pl-sell-out-co-to-2026-12-28,1,0.00615
