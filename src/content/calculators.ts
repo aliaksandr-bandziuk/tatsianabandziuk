@@ -151,3 +151,22 @@ export function solveMargin(v: MarginInput): MarginResult | null {
     },
   };
 }
+
+/* ---------- stock turn calculator ---------- */
+
+/**
+ * Average stock from balances taken at equal intervals: the first and the last count half,
+ * because each of them borders only one interval. Null when there are fewer than two balances
+ * or one is missing in the middle. Empty cells at the end are ignored (a period shorter than a year).
+ */
+export function averageStock(balances: number[]): number | null {
+  let end = balances.length;
+  while (end > 0 && Number.isNaN(balances[end - 1])) end--;
+  const b = balances.slice(0, end);
+  if (b.length < 2 || !b.every((n) => Number.isFinite(n) && n >= 0)) return null;
+  const sum = b.reduce((s, n) => s + n, 0);
+  return (sum - (b[0] + b[b.length - 1]) / 2) / (b.length - 1);
+}
+
+/** Days of stock of US clothing and accessories stores by year, 1993–2025 (Census Bureau via FRED), without 2020. */
+export const STOCK_DAYS_RANGE: [number, number] = [118, 143];

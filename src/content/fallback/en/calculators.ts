@@ -530,7 +530,7 @@ const stockTurnCalculator: CalculatorPage = {
       type: "list",
       items: [
         "Enter the cost of goods sold for the period, for example the last 12 months.",
-        "Enter the average inventory at cost for the same period: the average of the month-end stock values works well.",
+        "Enter the average inventory at cost for the same period. If you do not have it, open the “Average from monthly stock” tab and enter the opening balance and each month-end balance.",
         "Enter the number of days in the period (365 for a year, 91 for a quarter).",
         "For weeks of cover, enter the current stock in units and the average weekly units sold over the last four to six weeks.",
       ],
@@ -565,6 +565,15 @@ const stockTurnCalculator: CalculatorPage = {
       type: "p",
       text: "An illustrative accessories category sold goods costing 600,000 over a year, with an average inventory of 150,000 at cost. The stock turn is 600,000 ÷ 150,000 = 4, so the stock was sold four times, and 365 ÷ 4 gives about 91 days of stock. Today the category holds 1,200 units and sells about 150 units a week, so it has 1,200 ÷ 150 = 8 weeks of cover. If the season ends in five weeks, three weeks of stock are at risk of markdown.",
     },
+    { type: "h2", id: "good-stock-turn", text: "What Is a Good Stock Turn for a Clothing Store?" },
+    {
+      type: "p",
+      text: "US clothing and accessories stores sold their average stock in 118 to 143 days between 1993 and 2025, a stock turn of 2.6 to 3.1 a year. The one exception was 2020, at 153 days. Annual reports for financial year 2025 give 72 days for Inditex (Zara), 130 for H&M and 165 for LPP (Reserved, Sinsay).",
+    },
+    {
+      type: "p",
+      text: "All of these figures use cost of goods sold, as the calculator does. Many guides quote four to six turns for apparel, which is what you get by dividing sales, not cost, by inventory. The same US stores show 58 to 88 days on that basis. Check which method a benchmark uses before comparing.",
+    },
     {
       type: "h2",
       id: "mistakes",
@@ -578,6 +587,18 @@ const stockTurnCalculator: CalculatorPage = {
         "Comparing a quarterly stock turn with an annual one without converting the period.",
         "Calculating weeks of cover from one unusual week, such as a promotion week.",
         "Reading one high total turn while slow categories hide behind fast basics.",
+      ],
+    },
+    { type: "h2", id: "sources", text: "Sources for the Stock Turn Benchmarks" },
+    {
+      type: "sources",
+      items: [
+        { label: "FRED, monthly inventories of US clothing and accessories stores", url: "https://fred.stlouisfed.org/data/MRTSIM448USN" },
+        { label: "FRED, monthly sales of US clothing and accessories stores", url: "https://fred.stlouisfed.org/data/MRTSSM448USN" },
+        { label: "FRED, gross margin of US clothing and accessories stores", url: "https://fred.stlouisfed.org/series/AIES448GMAUS" },
+        { label: "LPP Group, consolidated annual report 2025", url: "https://www.lpp.com/wp-content/uploads/2026/03/Consolidated-annual-report-of-LPP-SA-Group-for-2025.pdf" },
+        { label: "Inditex, FY2025 results", url: "https://www.inditex.com/itxcomweb/api/media/1da2c9d1-dbca-49fb-9563-982a8a27fae6/INDITEXFullYear2025.pdf" },
+        { label: "H&M Group, full-year report 2025", url: "https://hmgroup.com/wp-content/uploads/2026/01/H-M-Hennes-Mauritz-AB-Full-year-report-2025.pdf" },
       ],
     },
   ],
@@ -601,14 +622,14 @@ const stockTurnCalculator: CalculatorPage = {
     {
       question: "What is a good stock turn for a fashion retailer?",
       answer:
-        "It varies with the business model and category: basics and continuous lines turn faster than seasonal collections with deep size runs. Compare each category with its own history and plan rather than with a general benchmark. A falling turn is an early sign that the buy is ahead of demand.",
+        "US clothing stores turned their stock 2.6 to 3.1 times a year between 1993 and 2025, measured at cost, except in 2020. Fast fashion is quicker: Inditex reached about 5. Basics turn faster than seasonal lines, so also compare each category with its own history.",
     },
   ],
   relatedPostKey: "retail-kpis",
   seo: {
     title: "Stock Turn Calculator: Turns, Days and Weeks of Cover",
     description:
-      "Work out stock turn, days of inventory and weeks of cover in one step. Formulas, a worked fashion example and the ranges each figure usually sits in.",
+      "Work out stock turn, days of stock and weeks of cover, with average inventory from monthly balances. Includes benchmarks for clothing stores since 1993.",
   },
 };
 

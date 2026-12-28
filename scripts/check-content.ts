@@ -14,7 +14,7 @@ import { en } from "../src/content/fallback/en";
 import { pl } from "../src/content/fallback/pl";
 import { ru } from "../src/content/fallback/ru";
 import { CALCULATORS, CASE_SLUGS, CATEGORY_SLUGS, POSTS, SERVICE_SLUGS } from "../src/content/fallback/registry";
-import { CALCULATOR_FIELDS, solveMargin, type MarginInput } from "../src/content/calculators";
+import { averageStock, CALCULATOR_FIELDS, solveMargin, type MarginInput } from "../src/content/calculators";
 import type { AccentHeading, Locale, SiteContent } from "../src/content/types";
 
 const errors: string[] = [];
@@ -94,6 +94,15 @@ for (const [patch, pick, expected] of MARGIN_CASES) {
 }
 for (const patch of [{ mode: "priceFromMargin", targetMargin: 100 }, { cost: NaN }, { price: -1 }, { discount: 101 }] as Partial<MarginInput>[])
   if (solveMargin({ ...M, ...patch })) err(`margin calculator accepts impossible input ${JSON.stringify(patch)}`);
+
+/** Known answers for the average stock: first and last balance count half, trailing empty cells are ignored. */
+{
+  const b = [110, 120, 155, 170, 160, 145, 135, 140, 165, 180, 170, 145, 120];
+  if (averageStock(b) !== 150) err(`average stock: ${averageStock(b)}, expected 150`);
+  if (averageStock([400, 520, 460, 600, 420]) !== 497.5) err("average stock: quarterly example should be 497.5");
+  if (averageStock([100, 200, NaN, NaN]) !== 150) err("average stock should ignore empty cells at the end");
+  if (averageStock([100, NaN, 200]) !== null || averageStock([100]) !== null || averageStock([100, -1]) !== null) err("average stock accepts impossible balances");
+}
 
 /** Known answers for the channel stock calculator: 200 + 1000 − 720 over 12 weeks. */
 {

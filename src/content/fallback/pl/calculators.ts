@@ -437,7 +437,7 @@ export const calculators: CalculatorPage[] = [
         type: "list",
         items: [
           "Koszt sprzedanych towarów i przeciętny zapas wpisuje się w tych samych cenach, najczęściej w cenach zakupu.",
-          "Przeciętny zapas to zwykle średnia z zapasu na początek i koniec okresu albo średnia ze stanów miesięcznych.",
+          "Przeciętny zapas wpisuje się w cenach zakupu. Jeśli nie jest znany, zakładka „Policz ze stanów miesięcznych” obliczy go ze stanu początkowego i stanów na koniec każdego miesiąca.",
           "Liczba dni okresu to 365 dla roku, 90 dla kwartału lub długość sezonu.",
           "Pokrycie zapasu liczy się osobno, w sztukach: obecny zapas i średnia sprzedaż z ostatnich tygodni.",
         ],
@@ -455,6 +455,15 @@ export const calculators: CalculatorPage[] = [
         type: "p",
         text: "Sklep sprzedał w ciągu roku towar o koszcie zakupu 600 000 zł, a przeciętny zapas wynosił 150 000 zł. Rotacja w razach to 600 000 ÷ 150 000 = 4, czyli zapas sprzedaje się cztery razy w roku. Rotacja w dniach to 365 ÷ 4 ≈ 91 dni. Jeśli w danej kategorii zostało 1200 sztuk, a sprzedaż wynosi średnio 150 sztuk tygodniowo, pokrycie zapasu to 8 tygodni.",
       },
+      { type: "h2", id: "norma-rotacji", text: "Typowa rotacja zapasów w odzieży: z czym porównać wynik" },
+      {
+        type: "p",
+        text: "W sklepach z odzieżą i dodatkami w USA zapas sprzedawał się w latach 1993–2025 przeciętnie przez 118–143 dni, czyli 2,6–3,1 raza w roku. Wyjątkiem był 2020 rok ze 153 dniami. Z raportów za rok obrotowy 2025 wychodzi 165 dni w LPP, 130 w H&M i 72 w Inditex (Zara).",
+      },
+      {
+        type: "p",
+        text: "Wszystkie te wyniki liczono od kosztu, tak jak w kalkulatorze. Normy 60–90 dni z poradników odpowiadają zwykle dzieleniu przez przychód, więc nie należy z nimi porównywać tego wyniku.",
+      },
       { type: "h2", id: "bledy-rotacja-zapasow", text: "Najczęstsze błędy przy liczeniu rotacji zapasów" },
       {
         type: "list",
@@ -467,7 +476,19 @@ export const calculators: CalculatorPage[] = [
       },
       {
         type: "p",
-        text: "Rotację zapasów najlepiej śledzić osobno dla każdej kategorii i porównywać z tym samym okresem poprzedniego roku. Spadek rotacji w dniach przy stałej sprzedaży zwykle oznacza, że zakupy rosną szybciej niż popyt, i jest sygnałem do przeglądu budżetu zakupowego przed kolejnym sezonem.",
+        text: "Rotację zapasów najlepiej śledzić osobno dla każdej kategorii i porównywać z tym samym okresem poprzedniego roku. Wzrost liczby dni przy stałej sprzedaży zwykle oznacza, że zakupy rosną szybciej niż popyt, i jest sygnałem do przeglądu budżetu zakupowego przed kolejnym sezonem.",
+      },
+      { type: "h2", id: "zrodla-rotacja", text: "Źródła danych o rotacji zapasów" },
+      {
+        type: "sources",
+        items: [
+          { label: "FRED, miesięczne zapasy sklepów z odzieżą i dodatkami w USA (EN)", url: "https://fred.stlouisfed.org/data/MRTSIM448USN" },
+          { label: "FRED, miesięczna sprzedaż sklepów z odzieżą i dodatkami w USA (EN)", url: "https://fred.stlouisfed.org/data/MRTSSM448USN" },
+          { label: "FRED, marża brutto sklepów z odzieżą i dodatkami w USA (EN)", url: "https://fred.stlouisfed.org/series/AIES448GMAUS" },
+          { label: "Grupa LPP, raport roczny za 2025 (EN)", url: "https://www.lpp.com/wp-content/uploads/2026/03/Consolidated-annual-report-of-LPP-SA-Group-for-2025.pdf" },
+          { label: "Inditex, wyniki za rok 2025 (EN)", url: "https://www.inditex.com/itxcomweb/api/media/1da2c9d1-dbca-49fb-9563-982a8a27fae6/INDITEXFullYear2025.pdf" },
+          { label: "H&M Group, raport za cały rok 2025 (EN)", url: "https://hmgroup.com/wp-content/uploads/2026/01/H-M-Hennes-Mauritz-AB-Full-year-report-2025.pdf" },
+        ],
       },
     ],
     faqTitle: "Kalkulator rotacji zapasów — najczęstsze pytania",
@@ -490,14 +511,14 @@ export const calculators: CalculatorPage[] = [
       {
         question: "Jak obliczyć przeciętny zapas?",
         answer:
-          "Najprostsza metoda to średnia z zapasu na początek i na koniec okresu. Dokładniejsza jest średnia ze stanów na koniec każdego miesiąca lub tygodnia, co w sezonowym handlu daje bardziej wiarygodny wynik. Zapas i koszt sprzedaży muszą być wyrażone w tych samych cenach.",
+          "Najprostsza metoda to średnia z początku i końca okresu, ale pomija ona szczyt sezonu. Dokładniej: połowa pierwszego stanu, wszystkie pośrednie i połowa ostatniego, podzielone przez liczbę stanów minus jeden. Tak liczy zakładka „Policz ze stanów miesięcznych”.",
       },
     ],
     relatedPostKey: "inventory-turnover",
     seo: {
       title: "Kalkulator rotacji zapasów — w razach i w dniach",
       description:
-        "Darmowy kalkulator rotacji zapasów: wskaźnik rotacji w razach i w dniach oraz pokrycie zapasu w tygodniach. Wzór, przykład i najczęstsze błędy.",
+        "Kalkulator liczy rotację zapasów w dniach i w razach, przeciętny zapas ze stanów miesięcznych i porównuje wynik ze sklepami odzieżowymi.",
     },
   },
   {

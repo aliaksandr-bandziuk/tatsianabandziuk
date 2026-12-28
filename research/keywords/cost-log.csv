@@ -565,3 +565,11 @@ timestamp,endpoint,cache_name,tasks,cost_usd
 2026-12-28T08:57:43.221Z,/v3/serp/google/organic/live/advanced,siserp-ua-sell-in-sell-out-это-2026-12-28,1,0.00615
 2026-12-28T08:57:48.176Z,/v3/serp/google/organic/live/advanced,siserp-pl-sell-in-sell-out-2026-12-28,1,0.00615
 2026-12-28T08:58:06.454Z,/v3/serp/google/organic/live/advanced,siserp-pl-sell-out-co-to-2026-12-28,1,0.00615
+2026-12-28T11:30:01.503Z,/v3/keywords_data/google_ads/search_volume/live,invvol-kz-2026-12-28,1,0.09
+2026-12-28T11:30:03.916Z,/v3/keywords_data/google_ads/search_volume/live,invvol-ua-2026-12-28,1,0.09
+2026-12-28T11:30:06.609Z,/v3/keywords_data/google_ads/search_volume/live,invvol-pl-2026-12-28,1,0.09
+2026-12-28T11:30:29.945Z,/v3/serp/google/organic/live/advanced,invserp-kz-оборачиваемость-товара-формула-в-днях-2026-12-28,1,0.00615
+2026-12-28T11:30:44.965Z,/v3/serp/google/organic/live/advanced,invserp-kz-коэффициент-оборачиваемости-запасов-2026-12-28,1,0.00615
+2026-12-28T11:30:49.087Z,/v3/serp/google/organic/live/advanced,invserp-kz-норма-оборачиваемости-товара-2026-12-28,1,0.00615
+2026-12-28T11:30:57.624Z,/v3/serp/google/organic/live/advanced,invserp-pl-wskaźnik-rotacji-zapasów-2026-12-28,1,0.00615
+2026-12-28T11:31:11.134Z,/v3/serp/google/organic/live/advanced,invserp-pl-rotacja-zapasów-w-dniach-2026-12-28,1,0.00615

@@ -14,6 +14,7 @@ import {
 import { ArticleCurve } from "./Charts";
 import Calculator from "./Calculator";
 import MarginCalculator from "./MarginCalculator";
+import StockTurnCalculator from "./StockTurnCalculator";
 import VideoEmbed from "./VideoEmbed";
 import s from "./article.module.scss";
 
@@ -150,6 +151,14 @@ export async function ArticleBody({
                 {b.kind === "marginMarkup" ? (
                   <MarginCalculator
                     title={b.title}
+                    note={b.note}
+                    hint={ui.calculatorHint}
+                    lang={lang}
+                  />
+                ) : b.kind === "stockTurn" ? (
+                  <StockTurnCalculator
+                    title={b.title}
+                    labels={b.labels ?? {}}
                     note={b.note}
                     hint={ui.calculatorHint}
                     lang={lang}
