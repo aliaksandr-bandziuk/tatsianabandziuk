@@ -21,9 +21,11 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/"],
       },
       {
+        // Addresses with utm stay open: ChatGPT adds ?utm_source=chatgpt.com to its links,
+        // and a crawler has to open such a page to see its canonical.
         userAgent: "*",
         allow: ["/"],
-        disallow: ["/admin", "/api", "/*?utm", "/*?gclid", "/*?gbraid"],
+        disallow: ["/admin", "/api", "/*?gclid", "/*?gbraid"],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
