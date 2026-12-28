@@ -148,11 +148,11 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "The minus-52 shortcut breaks, and it is worth knowing when. A 52-week year is 364 days, so the retail calendar adds a 53rd week roughly every five or six years. NRF's rule is to add one when four or more days are left in January after week 52, and it names 2006, 2012, 2017 and 2023 as 53-week years. Across such a boundary, week index minus 52 lands on the wrong week and every year-on-year number in the report is quietly wrong by one week. NRF's own answer is to restate: shift each week back by one and ignore the first week of the 53-week year.",
+      text: "Subtracting 52 follows NRF's method. A 52-week year is 364 days, so the retail calendar gets a 53rd week every five or six years, most recently in fiscal 2023 and next in fiscal 2028. In the year after it, NRF compares each week with the one 52 weeks earlier: week 1 of fiscal 2024 with week 2 of fiscal 2023. Comparing by week number gives a different result in that year.",
     },
     {
       type: "p",
-      text: "The robust build does the same thing in the model rather than in the measure. Put an explicit LY Week Index column in the calendar table with the restatement already applied, and have the measure read that column instead of subtracting 52. The arithmetic then survives the boundary year without anybody remembering to fix it.",
+      text: "Week 53 needs its own rule. It has no matching week in the previous year, and subtracting 52 compares it with week 1 of the same year. Put an LY Week Index column in the calendar table, equal to Week Index minus 52 and blank in week 53, and have the measure read that column. The choice of method then sits in one place and every report uses the same one.",
     },
     {
       type: "h2",

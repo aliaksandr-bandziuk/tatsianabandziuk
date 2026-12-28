@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450" width="720" height="450" role="img" aria-label="Two ways to compare fiscal 2024 with the 53-week fiscal 2023. Counting 52 weeks back pairs week 47 with week 48, so Christmas meets Christmas, but Thanksgiving in week 43 is compared with week 44. Keeping the week number pairs both Thanksgiving weeks, but not the Christmas weeks.">
+<rect width="720" height="450" fill="#faf8f4"/>
+<text x="28" y="38" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#17181c" text-anchor="start">NRF method: 52 weeks back</text>
+<text x="28" y="59" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#4f5a53" text-anchor="start">Christmas meets Christmas, Thanksgiving does not</text>
+<text x="28" y="107" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#17181c" text-anchor="start">2023</text>
+<rect x="112" y="76" width="92" height="54" rx="6" fill="#b85c2e"/>
+<text x="158.0" y="98" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">Week 43</text>
+<text x="158.0" y="118" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#ffffff" text-anchor="middle">Thanksgiving</text>
+<rect x="210" y="76" width="92" height="54" rx="6" fill="#e9f0eb"/>
+<text x="256.0" y="109" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="middle">Week 44</text>
+<rect x="308" y="76" width="92" height="54" rx="6" fill="#e9f0eb"/>
+<text x="354.0" y="109" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="middle">Week 45</text>
+<rect x="406" y="76" width="92" height="54" rx="6" fill="#e9f0eb"/>
+<text x="452.0" y="109" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="middle">Week 46</text>
+<rect x="504" y="76" width="92" height="54" rx="6" fill="#e9f0eb"/>
+<text x="550.0" y="109" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="middle">Week 47</text>
+<rect x="602" y="76" width="92" height="54" rx="6" fill="#0f5c4a"/>
+<text x="648.0" y="98" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">Week 48</text>
+<text x="648.0" y="118" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#ffffff" text-anchor="middle">Christmas</text>
+<text x="28" y="169" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#17181c" text-anchor="start">2024</text>
+<rect x="112" y="138" width="92" height="54" rx="6" fill="#e9f0eb"/>
+<text x="158.0" y="171" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="middle">Week 42</text>
+<rect x="210" y="138" width="92" height="54" rx="6" fill="#b85c2e"/>
+<text x="256.0" y="160" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">Week 43</text>
+<text x="256.0" y="180" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#ffffff" text-anchor="middle">Thanksgiving</text>
+<rect x="308" y="138" width="92" height="54" rx="6" fill="#e9f0eb"/>
+<text x="354.0" y="171" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="middle">Week 44</text>
+<rect x="406" y="138" width="92" height="54" rx="6" fill="#e9f0eb"/>
+<text x="452.0" y="171" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="middle">Week 45</text>
+<rect x="504" y="138" width="92" height="54" rx="6" fill="#e9f0eb"/>
+<text x="550.0" y="171" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="middle">Week 46</text>
+<rect x="602" y="138" width="92" height="54" rx="6" fill="#0f5c4a"/>
+<text x="648.0" y="160" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">Week 47</text>
+<text x="648.0" y="180" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#ffffff" text-anchor="middle">Christmas</text>
+<text x="28" y="262" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#17181c" text-anchor="start">Same week number</text>
+<text x="28" y="283" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#4f5a53" text-anchor="start">Thanksgiving meets Thanksgiving, Christmas does not</text>
+<text x="28" y="331" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#17181c" text-anchor="start">2023</text>
+<rect x="112" y="300" width="92" height="54" rx="6" fill="#b85c2e"/>
+<text x="158.0" y="322" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">Week 43</text>
+<text x="158.0" y="342" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#ffffff" text-anchor="middle">Thanksgiving</text>
+<rect x="210" y="300" width="92" height="54" rx="6" fill="#e9f0eb"/>
+<text x="256.0" y="333" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="middle">Week 44</text>
+<rect x="308" y="300" width="92" height="54" rx="6" fill="#e9f0eb"/>
+<text x="354.0" y="333" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="middle">Week 45</text>
+<rect x="406" y="300" width="92" height="54" rx="6" fill="#e9f0eb"/>
+<text x="452.0" y="333" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="middle">Week 46</text>
+<rect x="504" y="300" width="92" height="54" rx="6" fill="#e9f0eb"/>
+<text x="550.0" y="333" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="middle">Week 47</text>
+<rect x="602" y="300" width="92" height="54" rx="6" fill="#0f5c4a"/>
+<text x="648.0" y="322" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">Week 48</text>
+<text x="648.0" y="342" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#ffffff" text-anchor="middle">Christmas</text>
+<text x="28" y="393" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#17181c" text-anchor="start">2024</text>
+<rect x="112" y="362" width="92" height="54" rx="6" fill="#b85c2e"/>
+<text x="158.0" y="384" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">Week 43</text>
+<text x="158.0" y="404" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#ffffff" text-anchor="middle">Thanksgiving</text>
+<rect x="210" y="362" width="92" height="54" rx="6" fill="#e9f0eb"/>
+<text x="256.0" y="395" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="middle">Week 44</text>
+<rect x="308" y="362" width="92" height="54" rx="6" fill="#e9f0eb"/>
+<text x="354.0" y="395" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="middle">Week 45</text>
+<rect x="406" y="362" width="92" height="54" rx="6" fill="#e9f0eb"/>
+<text x="452.0" y="395" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="middle">Week 46</text>
+<rect x="504" y="362" width="92" height="54" rx="6" fill="#0f5c4a"/>
+<text x="550.0" y="384" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">Week 47</text>
+<text x="550.0" y="404" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#ffffff" text-anchor="middle">Christmas</text>
+<rect x="602" y="362" width="92" height="54" rx="6" fill="#e9f0eb"/>
+<text x="648.0" y="395" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="middle">Week 48</text>
+</svg>

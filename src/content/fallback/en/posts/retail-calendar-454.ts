@@ -3,287 +3,291 @@ import { postPlan } from "../../registry";
 
 export const post: Post = {
   ...postPlan("retail-calendar-454", "en"),
-  title: "4-5-4 Retail Calendar in Power BI: How to Build It",
-  h1: {
-    before: "4-5-4 Retail Calendar in Power BI:",
-    accent: "How to Build It",
-  },
-  excerpt:
-    "The columns a 4-5-4 retail calendar needs, DAX that builds the table, why Power BI time intelligence breaks on it, and what the 53rd week does.",
-  lead: "A 4-5-4 retail calendar divides the year into four quarters of thirteen weeks, each split into months of four, five and four weeks. Weeks run Sunday to Saturday and the year ends on the Saturday closest to 31 January, so retail 2026 runs from 1 February 2026 to 30 January 2027.",
+  title: "4-5-4 Retail Calendar 2026, 2027 and 2028: Dates and Weeks",
+  h1: { before: "4-5-4 Retail Calendar 2026, 2027 and 2028:", accent: "Dates and Weeks" },
+  excerpt: "Start and end dates of every retail month for fiscal 2026–2028, a week finder, free Excel, PDF and CSV files, the 53-week year and a calendar table for Power BI.",
+  lead: "The 4-5-4 retail calendar divides the year into 52 weeks, with months of four, five and four weeks in each quarter. Fiscal 2026 runs from 1 February 2026 to 30 January 2027. Fiscal 2027 runs from 31 January 2027 to 29 January 2028. Fiscal 2028 has 53 weeks and ends on 3 February 2029.",
   date: "2026-10-16",
-  readingMinutes: 8,
+  readingMinutes: 13,
   body: [
-    {
-      type: "p",
-      text: "In Power BI a retail calendar replaces the ordinary date table. That has one consequence most teams discover late: the built-in time intelligence functions stop being correct, and every year-on-year measure has to be written by hand.",
-    },
-    {
-      type: "h2",
-      id: "what-it-is",
-      text: "What a 4-5-4 Retail Calendar Is",
-    },
-    {
-      type: "p",
-      text: "The National Retail Federation publishes the calendar as a voluntary industry guide, derived in the 1930s. The point of it is comparability: four-week and five-week months hold the same number of Saturdays and Sundays from one year to the next, and holidays stay in the same week. Weekends carry a disproportionate share of retail sales, so under an ordinary calendar a month with five Saturdays looks like growth that never happened.",
-    },
+    { type: "h2", id: "dates", text: "4-5-4 Retail Calendar Dates for Fiscal 2026, 2027 and 2028" },
     {
       type: "table",
-      caption:
-        "The structure is fixed: thirteen weeks a quarter, split four, five and four.",
+      caption: "Start and end of each retail month. Every month begins on a Sunday and ends on a Saturday.",
       columns: [
-        {
-          label: "Quarter",
-          kind: "text",
-        },
-        {
-          label: "Months",
-          kind: "text",
-        },
-        {
-          label: "Weeks",
-          kind: "text",
-        },
+        { label: "Retail month", kind: "text" },
+        { label: "Fiscal 2026", kind: "text" },
+        { label: "Fiscal 2027", kind: "text" },
+        { label: "Fiscal 2028", kind: "text" },
       ],
       rows: [
-        {
-          cells: ["Q1", "February, March, April", "4 + 5 + 4 = 13"],
-        },
-        {
-          cells: ["Q2", "May, June, July", "4 + 5 + 4 = 13"],
-        },
-        {
-          cells: ["Q3", "August, September, October", "4 + 5 + 4 = 13"],
-        },
-        {
-          cells: ["Q4", "November, December, January", "4 + 5 + 4 = 13"],
-        },
+        { cells: ["February, 4 weeks", "1 Feb – 28 Feb 2026", "31 Jan – 27 Feb 2027", "30 Jan – 26 Feb 2028"] },
+        { cells: ["March, 5 weeks", "1 Mar – 4 Apr 2026", "28 Feb – 3 Apr 2027", "27 Feb – 1 Apr 2028"] },
+        { cells: ["April, 4 weeks", "5 Apr – 2 May 2026", "4 Apr – 1 May 2027", "2 Apr – 29 Apr 2028"] },
+        { cells: ["May, 4 weeks", "3 May – 30 May 2026", "2 May – 29 May 2027", "30 Apr – 27 May 2028"] },
+        { cells: ["June, 5 weeks", "31 May – 4 Jul 2026", "30 May – 3 Jul 2027", "28 May – 1 Jul 2028"] },
+        { cells: ["July, 4 weeks", "5 Jul – 1 Aug 2026", "4 Jul – 31 Jul 2027", "2 Jul – 29 Jul 2028"] },
+        { cells: ["August, 4 weeks", "2 Aug – 29 Aug 2026", "1 Aug – 28 Aug 2027", "30 Jul – 26 Aug 2028"] },
+        { cells: ["September, 5 weeks", "30 Aug – 3 Oct 2026", "29 Aug – 2 Oct 2027", "27 Aug – 30 Sep 2028"] },
+        { cells: ["October, 4 weeks", "4 Oct – 31 Oct 2026", "3 Oct – 30 Oct 2027", "1 Oct – 28 Oct 2028"] },
+        { cells: ["November, 4 weeks", "1 Nov – 28 Nov 2026", "31 Oct – 27 Nov 2027", "29 Oct – 25 Nov 2028"] },
+        { cells: ["December, 5 weeks", "29 Nov – 2 Jan 2027", "28 Nov – 1 Jan 2028", "26 Nov – 30 Dec 2028"] },
+        { cells: ["January, 4 weeks (5 in fiscal 2028)", "3 Jan – 30 Jan 2027", "2 Jan – 29 Jan 2028", "31 Dec – 3 Feb 2029"] },
       ],
     },
+    { type: "p", text: "A fiscal year is named after the calendar year in which it starts. Quarters have 13 weeks, except the fourth quarter of fiscal 2028, which has 14." },
+    {
+      type: "table",
+      caption: "Start and end of each fiscal quarter",
+      columns: [
+        { label: "Quarter", kind: "text" },
+        { label: "Fiscal 2026", kind: "text" },
+        { label: "Fiscal 2027", kind: "text" },
+        { label: "Fiscal 2028", kind: "text" },
+      ],
+      rows: [
+        { cells: ["Q1, February–April", "1 Feb – 2 May 2026", "31 Jan – 1 May 2027", "30 Jan – 29 Apr 2028"] },
+        { cells: ["Q2, May–July", "3 May – 1 Aug 2026", "2 May – 31 Jul 2027", "30 Apr – 29 Jul 2028"] },
+        { cells: ["Q3, August–October", "2 Aug – 31 Oct 2026", "1 Aug – 30 Oct 2027", "30 Jul – 28 Oct 2028"] },
+        { cells: ["Q4, November–January", "1 Nov – 30 Jan 2027", "31 Oct – 29 Jan 2028", "29 Oct – 3 Feb 2029"] },
+      ],
+    },
+    { type: "h2", id: "find-retail-week", text: "Find the Retail Week for Any Date and Download the 4-5-4 Calendar" },
+    { type: "p", text: "Enter a date to see its retail week, month and quarter, and the week to compare it with. The files need no registration. The Excel file has three printable calendars, a list of weeks with US holidays, a list of days and a sheet with formulas." },
+    {
+      type: "calculator",
+      kind: "retailCalendar",
+      title: "Retail week finder",
+      note: "Fiscal years follow the NRF rule. The 4-4-5 and 5-4-4 tabs keep the same weeks and move only the month boundaries.",
+    },
+    { type: "h2", id: "what-it-is", text: "What a 4-5-4 Retail Calendar Is and Why Retailers Use It" },
+    { type: "p", text: "A 4-5-4 calendar is built from whole weeks. Each quarter has 13 weeks, split into months of four, five and four weeks. The National Retail Federation (NRF) publishes it as a voluntary guide for US retailers and dates it to the 1930s." },
     {
       type: "figure",
       src: "/images/blog/retail-calendar-454.svg",
       alt: "The 52 weeks of a retail year in four rows, one per quarter. Each quarter holds thirteen weeks split into months of four, five and four, so the five-week month always falls in the middle. A 53rd week is shown with a dashed outline after week 52.",
       width: 960,
       height: 494,
-      caption:
-        "One retail year. The five-week month sits in the middle of every quarter.",
+      caption: "One retail year. The five-week month is in the middle of every quarter.",
     },
+    { type: "p", text: "The reason is weekends. November 2025 had five Saturdays and November 2026 has four, so a store that trades equally well shows a decline. Retail November has four Saturdays in both years, and the comparison shows trading instead of the calendar." },
+    { type: "h2", id: "year-start", text: "How to Calculate the Start of a Retail Year in Excel" },
+    { type: "p", text: "The retail year ends on the Saturday closest to 31 January. This gives a shorter rule: the year starts on the Sunday between 29 January and 4 February. With the year in cell A1, one formula returns that Sunday:" },
     {
-      type: "p",
-      text: "Retail months are defined by weeks rather than by dates, so a retail month starts and ends partway through a Gregorian one: retail March 2026 runs from 1 March to 4 April. This is what confuses everyone outside the planning team for their first season, and it is why the calendar table has to carry a readable period label and not only a number.",
+      type: "code",
+      caption: "First day of a retail year. For 2027 it returns 31 January 2027.",
+      code: "=DATE(A1,2,4)-WEEKDAY(DATE(A1,2,4))+1",
     },
+    { type: "p", text: "With a date in cell A2, these formulas return the retail year, week, quarter and month number, where 1 is February and 12 is January:" },
     {
-      type: "h2",
-      id: "columns",
-      text: "The Columns a Retail Calendar Table Needs",
+      type: "code",
+      caption: "Retail year, week, quarter and month. Depending on regional settings, Excel may need semicolons instead of commas.",
+      code: "B2  =YEAR(A2)-(A2<DATE(YEAR(A2),2,4)-WEEKDAY(DATE(YEAR(A2),2,4))+1)\nC2  =INT((A2-(DATE(B2,2,4)-WEEKDAY(DATE(B2,2,4))+1))/7)+1\nD2  =MIN(4,INT((C2-1)/13)+1)\nE2  =3*(D2-1)+IF(C2-13*(D2-1)<=4,1,IF(C2-13*(D2-1)<=9,2,3))",
+    },
+    { type: "p", text: "For 26 November 2027 the result is fiscal 2027, week 43, quarter 4, month 10, which is retail November." },
+    { type: "h2", id: "53rd-week", text: "53-Week Retail Years: Why Fiscal 2028 Has an Extra Week" },
+    { type: "p", text: "Fifty-two weeks are 364 days, one or two days short of a calendar year. The difference builds up, and every five or six years the calendar gets a 53rd week. NRF adds it when four or more days of January are left after week 52. The extra week belongs to retail January." },
+    {
+      type: "table",
+      caption: "Retail years by the NRF rule. Years after 2028 are calculated.",
+      columns: [
+        { label: "Fiscal year", kind: "text" },
+        { label: "Starts", kind: "text" },
+        { label: "Ends", kind: "text" },
+        { label: "Weeks", kind: "text" },
+      ],
+      rows: [
+        { cells: ["2023", "29 Jan 2023", "3 Feb 2024", "53"] },
+        { cells: ["2024", "4 Feb 2024", "1 Feb 2025", "52"] },
+        { cells: ["2025", "2 Feb 2025", "31 Jan 2026", "52"] },
+        { cells: ["2026", "1 Feb 2026", "30 Jan 2027", "52"] },
+        { cells: ["2027", "31 Jan 2027", "29 Jan 2028", "52"] },
+        { cells: ["2028", "30 Jan 2028", "3 Feb 2029", "53"] },
+        { cells: ["2029", "4 Feb 2029", "2 Feb 2030", "52"] },
+        { cells: ["2030", "3 Feb 2030", "1 Feb 2031", "52"] },
+      ],
+    },
+    { type: "p", text: "Earlier 53-week years were 2006, 2012 and 2017. After 2028 the next one is 2034." },
+    { type: "h2", id: "53rd-week-growth", text: "How the 53rd Week Changes Sales Growth: Target, Gap, Macy’s and NEXT" },
+    { type: "p", text: "A year with an extra week of sales looks better than it was. In the fourth quarter of fiscal 2023 Gap and Target reported growth. Without the extra week, both had a decline." },
+    {
+      type: "figure",
+      src: "/images/blog/week-53-sales-growth.svg",
+      alt: "Fourth-quarter fiscal 2023 net sales growth as reported and without the 53rd week. Gap: plus 1 percent, about minus 3 without it. Target: plus 1.7 and minus 3.7. Macy’s: minus 1.7 and minus 4.8.",
+      width: 640,
+      height: 414,
+      caption: "Growth without week 53 is our calculation from company reports.",
     },
     {
       type: "table",
-      caption:
-        "The minimum set. Week Index and LY Week Index are the two most often missing.",
+      caption: "What the extra week added",
       columns: [
-        {
-          label: "Column",
-          kind: "text",
-        },
-        {
-          label: "What it is for",
-          kind: "text",
-        },
+        { label: "Company and period", kind: "text" },
+        { label: "Sales in the extra week", kind: "text" },
+        { label: "Growth as reported", kind: "text" },
+        { label: "Growth without it", kind: "text" },
       ],
       rows: [
-        {
-          cells: [
-            "Date",
-            "One row per day, contiguous. Power BI requires it before the table can be marked as a date table",
-          ],
-        },
-        {
-          cells: [
-            "Week Index",
-            "A continuous integer across the whole calendar, not restarting each year. Every year-on-year measure is an offset on this column",
-          ],
-        },
-        {
-          cells: [
-            "Retail Year",
-            "The year the week belongs to, which is not the Gregorian year of the date",
-          ],
-        },
-        {
-          cells: ["Week of Year", "1 to 52, or 53"],
-        },
-        {
-          cells: [
-            "Period and Period Name",
-            "1 to 12, plus a label such as Mar 26. Numbers sort, labels get read",
-          ],
-        },
-        {
-          cells: ["Quarter", "1 to 4"],
-        },
-        {
-          cells: [
-            "Week of Quarter",
-            "1 to 13, the column the 4-5-4 split is derived from",
-          ],
-        },
-        {
-          cells: [
-            "LY Week Index",
-            "The week index this week compares with. Usually Week Index minus 52, but not across a 53-week year",
-          ],
-        },
-        {
-          cells: [
-            "Is Current Week",
-            "A flag, so the report opens on the right week without a slicer",
-          ],
-        },
+        { cells: ["Target, Q4 fiscal 2023", "$1.7 billion", "+1.7%", "−3.7%"] },
+        { cells: ["Gap, Q4 fiscal 2023", "about 4 percentage points", "+1%", "about −3%"] },
+        { cells: ["Macy’s, Q4 fiscal 2023", "$252 million", "−1.7%", "−4.8%"] },
+        { cells: ["NEXT, year to January 2026", "£111 million", "+12.8%", "+11.0%"] },
       ],
     },
-    {
-      type: "p",
-      text: "Without those two index columns every comparison measure has to work out the alignment for itself, and each one ends up doing it slightly differently.",
-    },
-    {
-      type: "h2",
-      id: "build-in-dax",
-      text: "Building the 4-5-4 Calendar Table in DAX",
-    },
-    {
-      type: "p",
-      text: "The arithmetic is integer division on the week index, which is why the table is worth generating rather than maintaining by hand.",
-    },
-    {
-      type: "code",
-      caption:
-        "A calculated table. Change the two dates to the range the model needs.",
-      code: 'Retail Calendar =\nVAR FirstDay = DATE ( 2021, 1, 31 )   -- the Sunday the earliest retail year starts\nVAR LastDay = DATE ( 2028, 1, 29 )    -- the Saturday the latest one ends\nVAR Base =\n    ADDCOLUMNS (\n        CALENDAR ( FirstDay, LastDay ),\n        "Week Index", QUOTIENT ( DATEDIFF ( FirstDay, [Date], DAY ), 7 )\n    )\nVAR WithYear =\n    ADDCOLUMNS (\n        Base,\n        "Retail Year", YEAR ( FirstDay ) + QUOTIENT ( [Week Index], 52 ),\n        "Week of Year", MOD ( [Week Index], 52 ) + 1\n    )\nVAR WithQuarter =\n    ADDCOLUMNS (\n        WithYear,\n        "Quarter", QUOTIENT ( [Week of Year] - 1, 13 ) + 1,\n        "Week of Quarter", MOD ( [Week of Year] - 1, 13 ) + 1\n    )\nRETURN\n    ADDCOLUMNS (\n        WithQuarter,\n        "Period",\n            ( [Quarter] - 1 ) * 3\n                + IF ( [Week of Quarter] <= 4, 1, IF ( [Week of Quarter] <= 9, 2, 3 ) ),\n        "LY Week Index", [Week Index] - 52\n    )',
-    },
-    {
-      type: "p",
-      text: "The 4-5-4 split is the one line in the middle: weeks 1 to 4 of a quarter belong to its first month, 5 to 9 to the second, 10 to 13 to the third.",
-    },
-    {
-      type: "p",
-      text: "Then mark it as the date table in the model. Power BI requires contiguous dates with no gaps, which CALENDAR guarantees; without the marking, the relationship behaves as an ordinary integer join and some visuals quietly drop the dates with no sales.",
-    },
-    {
-      type: "p",
-      text: "This version assumes every retail year has 52 weeks. That holds for a run of years and then does not. When the range crosses a 53-week year, the year boundaries have to come from data rather than from division: a two-column table of retail year and its first day, with the same arithmetic running per year. Build it in Power Query or keep it as a small maintained table. It is a dozen rows and it is worth owning.",
-    },
-    {
-      type: "h2",
-      id: "time-intelligence",
-      text: "Why Power BI Time Intelligence Does Not Work on a Retail Calendar",
-    },
-    {
-      type: "p",
-      text: "DATESYTD, SAMEPERIODLASTYEAR, TOTALYTD and the rest assume a Gregorian structure: that every day of a month belongs to the same quarter in every year, and that the same day and month last year is the comparable period. On a week-based calendar neither assumption holds. SQLBI's analysis of week-based time intelligence gives the clean example, that 1 and 2 January 2011 belong to week 52 of 2010, and notes that the optional year-end argument of DATESYTD cannot repair it, because the period boundaries themselves move between years.",
-    },
-    {
-      type: "p",
-      text: "So the measures are written against the calendar's own columns instead: filter on Retail Year, Period or Week of Year, plus a cap on the week index.",
-    },
-    {
-      type: "code",
-      caption: "Year to date on a retail calendar, without time intelligence.",
-      code: "Sales RYTD =\nVAR LastWeek = MAX ( 'Retail Calendar'[Week Index] )\nVAR ThisYear = SELECTEDVALUE ( 'Retail Calendar'[Retail Year] )\nRETURN\n    IF (\n        NOT ISBLANK ( ThisYear ),\n        CALCULATE (\n            [Sales Value],\n            REMOVEFILTERS ( 'Retail Calendar' ),\n            'Retail Calendar'[Retail Year] = ThisYear,\n            'Retail Calendar'[Week Index] <= LastWeek\n        )\n    )",
-    },
-    {
-      type: "p",
-      text: "The IF around it is deliberate. On a total row where several retail years are in context there is no single year to run to date, and a blank is a more honest answer than a number nobody can reconstruct.",
-    },
-    {
-      type: "h2",
-      id: "last-year",
-      text: "Comparing With Last Year on a Retail Calendar",
-    },
-    {
-      type: "p",
-      text: "With LY Week Index in the table, last year is a lookup rather than a date calculation.",
-    },
-    {
-      type: "code",
-      caption:
-        "The measure reads the mapping from the calendar instead of subtracting 52 itself.",
-      code: "Sales LY =\nVAR LastYearWeeks =\n    TREATAS (\n        SELECTCOLUMNS (\n            VALUES ( 'Retail Calendar'[Week Index] ),\n            \"@Week\", 'Retail Calendar'[LY Week Index]\n        ),\n        'Retail Calendar'[Week Index]\n    )\nRETURN\n    CALCULATE (\n        [Sales Value],\n        REMOVEFILTERS ( 'Retail Calendar' ),\n        LastYearWeeks\n    )",
-    },
-    {
-      type: "p",
-      text: "Reading the column rather than subtracting 52 inside the measure is the whole point: the correction for a 53-week year then lives in one place, and every measure built on it inherits the fix.",
-    },
-    {
-      type: "h2",
-      id: "53rd-week",
-      text: "What the 53rd Week Does to a Retail Calendar",
-    },
-    {
-      type: "p",
-      text: "A 52-week year is 364 days, so a day accumulates every year and, with leap years, the calendar drifts. The fix is a 53rd week added roughly every five or six years. NRF's rule is to add one when four or more days remain in January after week 52, and it lists 2006, 2012, 2017 and 2023 as 53-week years.",
-    },
-    {
-      type: "p",
-      text: "Two things break at that boundary, both quietly. Week alignment goes first: week index minus 52 lands a week off, so every year-on-year figure is wrong by one week for a full year. Nothing errors, the numbers simply stop meaning what the label says. Then the totals: a 53-week year holds an extra week of trade, so comparing it with a 52-week year shows growth that is a week of calendar rather than a week of demand.",
-    },
-    {
-      type: "p",
-      text: "NRF's answer to the first is restatement: shift each week back by one and ignore the first week of the 53-week year, which keeps the holidays aligned. In the model that is exactly what the LY Week Index column is for. Write the restated mapping into it once, for the two years either side of the boundary, and no measure needs a special case.",
-    },
-    {
-      type: "p",
-      text: "For the second there is no arithmetic fix, only disclosure: a 53-week year gets reported both ways, 53 against 52 for the statutory numbers and 52 against 52 for the trading read, and each page says which one it is showing.",
-    },
-    {
-      type: "h2",
-      id: "mistakes",
-      text: "Mistakes in Retail Calendar Tables",
-    },
+    { type: "p", text: "The calculation: subtract the sales of the extra week from the longer period and divide by last year. For Target it is ($31,919 million − $1,700 million) ÷ $31,395 million − 1 = −3.7%." },
+    { type: "p", text: "In the following year the effect reverses: 52 weeks are compared with 53, and growth looks weaker than it is. Show both versions and label them." },
+    { type: "h2", id: "compare-after-53-weeks", text: "How to Compare With Last Year After a 53-Week Year" },
+    { type: "p", text: "In an ordinary year, week 10 is compared with week 10. After a 53-week year there are two ways, and they give different results." },
     {
       type: "list",
       items: [
-        "Restarting the week number each year and comparing on it. Week 1 of one year and week 1 of the next sit a different distance from the season start when a 53rd week falls between them. Compare on a continuous index.",
-        "Using the built-in time intelligence anyway. It returns numbers, which is worse than returning errors.",
-        "Leaving the table unmarked as a date table. Relationships still work, so nothing looks broken until a visual drops the weeks with no sales.",
-        "Deriving the retail year by division when the range crosses a 53-week year. The arithmetic has no way to know, so the boundary has to come from data.",
-        "Showing the period label without the period number. Mar 26 then sorts between Jul 26 and May 26; sort the label by the number.",
+        "NRF method, or restated calendar: take the week 52 weeks earlier. Week 1 of fiscal 2024 is compared with week 2 of fiscal 2023, and week 1 of 2023 is left out.",
+        "Same week number: week 1 is compared with week 1, and week 53 is left out.",
+      ],
+    },
+    { type: "p", text: "NRF writes that its method keeps holidays aligned. For most dates this is true, but not for all. We compared 18 US holidays and shopping days in fiscal 2024 with fiscal 2023: the NRF method aligned 11 of them, the same week number aligned six, and Easter matched in neither." },
+    {
+      type: "figure",
+      src: "/images/blog/retail-calendar-53-week-comparison.svg",
+      alt: "Two ways to compare fiscal 2024 with the 53-week fiscal 2023. Counting 52 weeks back pairs week 47 with week 48, so Christmas meets Christmas, but Thanksgiving in week 43 is compared with week 44. Keeping the week number pairs both Thanksgiving weeks, but not the Christmas weeks.",
+      width: 720,
+      height: 450,
+      caption: "The end of fiscal 2024 against fiscal 2023, compared in two ways.",
+    },
+    { type: "p", text: "So use the NRF method for the year as a whole, and compare Thanksgiving, Black Friday and Cyber Monday by the holiday itself. In fiscal 2029, the next year of this kind, the NRF method aligns both Thanksgiving and Christmas." },
+    { type: "p", text: "Easter needs a separate comparison every year. It falls in week 12 in fiscal 2025, week 10 in 2026, week 9 in 2027 and week 12 in 2028." },
+    { type: "h2", id: "454-vs-445-vs-544", text: "4-5-4 vs 4-4-5 vs 5-4-4 Calendar: What Is the Difference" },
+    { type: "p", text: "All three calendars have the same weeks and quarters. The difference is which month of the quarter has five weeks." },
+    {
+      type: "table",
+      caption: "First quarter of fiscal 2027 in three calendars",
+      columns: [
+        { label: "Calendar", kind: "text" },
+        { label: "First month", kind: "text" },
+        { label: "Second month", kind: "text" },
+        { label: "Third month", kind: "text" },
+      ],
+      rows: [
+        { cells: ["4-5-4", "31 Jan – 27 Feb", "28 Feb – 3 Apr", "4 Apr – 1 May"] },
+        { cells: ["4-4-5", "31 Jan – 27 Feb", "28 Feb – 27 Mar", "28 Mar – 1 May"] },
+        { cells: ["5-4-4", "31 Jan – 6 Mar", "7 Mar – 3 Apr", "4 Apr – 1 May"] },
+      ],
+    },
+    { type: "p", text: "Weekly and quarterly reports are the same in all three. Monthly reports are not, so check the pattern before you compare monthly sales with a partner or a benchmark." },
+    { type: "h2", id: "who-uses-it", text: "Which Retail Calendars Walmart, Target, NEXT, M&S, Inditex and H&M Use" },
+    { type: "p", text: "The 4-5-4 calendar is a US standard. In Europe, companies choose their own year end, and some use ordinary months. The 53rd week therefore falls in different years." },
+    {
+      type: "table",
+      caption: "Year end and 53rd week by company",
+      columns: [
+        { label: "Company", kind: "text" },
+        { label: "Year end", kind: "text" },
+        { label: "53-week year", kind: "text" },
+      ],
+      rows: [
+        { cells: ["Target, Macy’s, Gap", "Saturday closest to 31 January, as in the NRF calendar", "Fiscal 2023, next by the rule 2028"] },
+        { cells: ["Walmart, supplier weeks", "Weeks run Saturday to Friday; the year is named after the year in which it ends", "Fiscal 2025"] },
+        { cells: ["NEXT", "End of January, 31 January 2026", "Year to January 2026"] },
+        { cells: ["Marks & Spencer", "Around the end of March, 28 March 2026", "Year to 3 April 2027"] },
+        { cells: ["Primark (ABF)", "Mid-September, 12 September 2026", "Financial year 2027"] },
+        { cells: ["Inditex, LPP", "31 January, ordinary months", "None"] },
+        { cells: ["H&M", "30 November, ordinary months", "None"] },
+      ],
+    },
+    { type: "p", text: "Two consequences. Before comparing companies, check whether one of them has an extra week. And do not send a supplier or partner only a week number: Walmart’s week 1 of fiscal 2028 starts on 30 January 2027, a day before week 1 of NRF fiscal 2027. Send dates." },
+    { type: "h2", id: "build-in-dax", text: "How to Build a 4-5-4 Calendar Table in Power BI With DAX" },
+    { type: "p", text: "Create a calculated table in Power BI and set the first and last year. The code finds the start of each year by the rule above, so 53-week years need no manual correction. You can also load the CSV file from this page: it has the same columns and US holidays." },
+    {
+      type: "code",
+      caption: "4-5-4 calendar table. Tested on fiscal 2022–2028, including the 53-week years 2023 and 2028.",
+      code: "Retail Calendar =\nVAR FirstYear = 2022\nVAR LastYear = 2028\nVAR Years =\n    SELECTCOLUMNS (\n        GENERATESERIES ( FirstYear, LastYear ),\n        \"@Year\", [Value],\n        \"@PrevStart\", DATE ( [Value] - 1, 2, 4 ) - WEEKDAY ( DATE ( [Value] - 1, 2, 4 ), 1 ) + 1,\n        \"@Start\", DATE ( [Value], 2, 4 ) - WEEKDAY ( DATE ( [Value], 2, 4 ), 1 ) + 1,\n        \"@NextStart\", DATE ( [Value] + 1, 2, 4 ) - WEEKDAY ( DATE ( [Value] + 1, 2, 4 ), 1 ) + 1\n    )\nVAR CalendarStart = MINX ( Years, [@Start] )\nVAR Days =\n    GENERATE (\n        Years,\n        SELECTCOLUMNS ( CALENDAR ( [@Start], [@NextStart] - 1 ), \"@Date\", [Date] )\n    )\nVAR Weeks =\n    ADDCOLUMNS (\n        Days,\n        \"@Week\", INT ( ( [@Date] - [@Start] ) / 7 ) + 1,\n        \"@Index\", INT ( ( [@Date] - CalendarStart ) / 7 ) + 1\n    )\nVAR Quarters =\n    ADDCOLUMNS ( Weeks, \"@Quarter\", MIN ( 4, INT ( ( [@Week] - 1 ) / 13 ) + 1 ) )\nVAR Periods =\n    ADDCOLUMNS (\n        Quarters,\n        \"@Period\",\n            VAR WeekOfQuarter = [@Week] - 13 * ( [@Quarter] - 1 )\n            RETURN\n                3 * ( [@Quarter] - 1 )\n                    + IF ( WeekOfQuarter <= 4, 1, IF ( WeekOfQuarter <= 9, 2, 3 ) )\n    )\nRETURN\n    SELECTCOLUMNS (\n        Periods,\n        \"Date\", [@Date],\n        \"Retail Year\", [@Year],\n        \"Quarter\", [@Quarter],\n        \"Period\", [@Period],\n        \"Period Name\", FORMAT ( DATE ( 2000, [@Period] + 1, 1 ), \"mmm\" ),\n        \"Week of Year\", [@Week],\n        \"Week Index\", [@Index],\n        \"LY Date\", IF ( [@Week] <= 52, [@Date] - 364 ),\n        \"LY Date Same Week\", IF ( [@Week] <= 52, [@Date] - ( [@Start] - [@PrevStart] ) ),\n        \"LY Week Index\", IF ( [@Week] <= 52, [@Index] - 52 )\n    )",
+    },
+    { type: "p", text: "LY Date is the same day last year by the NRF method, 364 days earlier. LY Date Same Week keeps the week number. Both are blank in week 53, because it has no pair. Sort Period Name by Period, or the months appear in alphabetical order. Connect the table to sales by date and mark it as a date table." },
+    { type: "h2", id: "last-year", text: "Power BI Measures for Last Year and Year to Date on a Retail Calendar" },
+    { type: "p", text: "The measure reads the matching dates from the calendar. It works for a day, a week, a month and a year. LastSaleDate cuts the comparison at the last day with sales: without it, an unfinished week is compared with a full one." },
+    {
+      type: "code",
+      caption: "Sales last year by the NRF method. For the same week number, replace LY Date with LY Date Same Week.",
+      code: "Sales LY =\nVAR LastSaleDate =\n    CALCULATE ( MAX ( Sales[Date] ), REMOVEFILTERS () )\nVAR LastYearDates =\n    CALCULATETABLE (\n        VALUES ( 'Retail Calendar'[LY Date] ),\n        KEEPFILTERS ( 'Retail Calendar'[Date] <= LastSaleDate )\n    )\nRETURN\n    CALCULATE (\n        [Sales Value],\n        REMOVEFILTERS ( 'Retail Calendar' ),\n        TREATAS ( LastYearDates, 'Retail Calendar'[Date] )\n    )",
+    },
+    {
+      type: "code",
+      caption: "Retail year to date, this year and last year.",
+      code: "Sales RYTD =\nVAR LastDay = MAX ( 'Retail Calendar'[Date] )\nVAR ThisYear = SELECTEDVALUE ( 'Retail Calendar'[Retail Year] )\nRETURN\n    IF (\n        NOT ISBLANK ( ThisYear ),\n        CALCULATE (\n            [Sales Value],\n            REMOVEFILTERS ( 'Retail Calendar' ),\n            'Retail Calendar'[Retail Year] = ThisYear,\n            'Retail Calendar'[Date] <= LastDay\n        )\n    )\n\nSales RYTD LY =\nVAR LastSaleDate =\n    CALCULATE ( MAX ( Sales[Date] ), REMOVEFILTERS () )\nVAR LastDay = MIN ( MAX ( 'Retail Calendar'[Date] ), LastSaleDate )\nVAR ThisYear = SELECTEDVALUE ( 'Retail Calendar'[Retail Year] )\nVAR LastYearDates =\n    CALCULATETABLE (\n        VALUES ( 'Retail Calendar'[LY Date] ),\n        REMOVEFILTERS ( 'Retail Calendar' ),\n        'Retail Calendar'[Retail Year] = ThisYear,\n        'Retail Calendar'[Date] <= LastDay\n    )\nRETURN\n    CALCULATE (\n        [Sales Value],\n        REMOVEFILTERS ( 'Retail Calendar' ),\n        TREATAS ( LastYearDates, 'Retail Calendar'[Date] )\n    )",
+    },
+    { type: "h2", id: "time-intelligence", text: "Time Intelligence in Power BI for a 4-5-4 Calendar" },
+    { type: "p", text: "The classic functions TOTALYTD, DATESYTD and SAMEPERIODLASTYEAR with a date column expect ordinary months and years. On a 4-5-4 calendar they return numbers for the wrong dates." },
+    { type: "p", text: "Since September 2025 Power BI also has calendar-based time intelligence, which supports 4-4-5, 4-5-4 and 5-4-4 calendars and week-to-date calculations. In Microsoft’s documentation it is still marked as a preview. To try it, turn on Enhanced DAX Time Intelligence in the preview features, open the calendar options of the table and assign the columns: Retail Year to year, Quarter to quarter of year, Period to month of year, Week of Year to week of year, Date to day." },
+    { type: "p", text: "After that TOTALYTD and TOTALWTD take the name of the calendar instead of a date column and return the retail year to date and the week to date." },
+    { type: "p", text: "Check last year separately. Microsoft describes a shift by a year as keeping the position inside the year. After a 53-week year this means the same week number, not the NRF method. If you need the NRF method, keep the LY Date column." },
+    { type: "h2", id: "mistakes", text: "Common Mistakes With a 4-5-4 Retail Calendar" },
+    {
+      type: "list",
+      items: [
+        "Treating every year as 52 weeks. After the first 53-week year all dates move by a week.",
+        "Comparing 53 weeks with 52 without a note. The growth includes a week of extra sales.",
+        "Mixing the two methods after a 53-week year: one report by week number, another 52 weeks back.",
+        "Comparing an unfinished week with a full week last year.",
+        "Comparing Easter weeks by number. Easter moves by up to three weeks between 2025 and 2028.",
+        "Using retail months for tax or statutory reports that require calendar months.",
+      ],
+    },
+    { type: "h2", id: "sources", text: "Sources for the 4-5-4 Calendar Dates and Company Figures" },
+    {
+      type: "sources",
+      items: [
+        { label: "NRF, 4-5-4 Calendar: rules, 53-week years and PDF calendars", url: "https://nrf.com/resources/4-5-4-calendar" },
+        { label: "Target, fourth-quarter and full-year 2023 results", url: "https://sec.gov/Archives/edgar/data/27419/000002741924000008/a2023q4ex-99.htm" },
+        { label: "Target, 2025 Form 10-K: the extra week in 2023 added $1.7 billion", url: "https://corporate.target.com/investors/annual/2025-annual-report/10-k-report/10-k-part-i/item-1-business" },
+        { label: "Gap Inc., fourth-quarter and fiscal 2023 results", url: "https://investors.gapinc.com/press-releases/news-details/2024/Gap-Inc.-Reports-Fourth-Quarter-and-Fiscal-2023-Results-Provides-Fiscal-2024-Outlook/default.aspx" },
+        { label: "Macy’s, fourth-quarter and full-year 2023 results", url: "https://sec.gov/Archives/edgar/data/794367/000162828024007023/m-20240307xexx991.htm" },
+        { label: "Macy’s, 2024 Form 10-K: the 53rd week added $252 million", url: "https://s202.q4cdn.com/285121676/files/doc_financials/2024/q4/v2/macys-2024-10-k-final.pdf" },
+        { label: "NEXT, results for the year ending January 2026", url: "https://www.nextplc.co.uk/~/media/Files/N/next-plc-v4/documents/2026/year-end-results-january2026.pdf" },
+        { label: "Marks & Spencer, Annual Report 2026", url: "https://corporate.marksandspencer.com/sites/marksandspencer/files/marksandspencer/annual-report/m-and-s-annual-report-and-financial-statements-2026.pdf" },
+        { label: "Associated British Foods, 2026 annual results", url: "https://www.abf.co.uk/media/news/2026/2026-annual-results-announcement" },
+        { label: "8th & Walton, Walmart fiscal year calendar", url: "https://www.8thandwalton.com/blog/walmart-fiscal-year-calendar" },
+        { label: "Retail Reason, Walmart fiscal calendar 2026–2028", url: "https://retailreason.com/tools/walmart-fiscal-calendar/" },
+        { label: "H&M Group, financial reports", url: "https://hmgroup.com/investors/reports/" },
+        { label: "Inditex, annual accounts, 1 February to 31 January", url: "https://internet.cnmv.es/AUDITA/2020/18378_en.pdf" },
+        { label: "LPP, annual report, 1 February to 31 January", url: "https://lpp.com/wp-content/uploads/2021/04/LPP-SA-GROUP-2020-21.pdf" },
+        { label: "Microsoft Learn, time-based calculations in Power BI", url: "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-time-intelligence" },
+        { label: "Microsoft Learn, DATEADD", url: "https://learn.microsoft.com/en-us/dax/dateadd-function-dax" },
       ],
     },
   ],
-  faqTitle: "Retail Calendar FAQ",
+  faqTitle: "4-5-4 Retail Calendar FAQ",
   faq: [
     {
       question: "What is a 4-5-4 retail calendar?",
-      answer:
-        "A reporting calendar that divides the year into four quarters of thirteen weeks, each split into months of four, five and four weeks. Weeks run Sunday to Saturday and the year ends on the Saturday closest to 31 January. Because the months are built from whole weeks, comparable months hold the same number of weekends from one year to the next, which is what makes year-on-year sales comparable.",
+      answer: "A calendar that divides the year into 52 weeks and four quarters of 13 weeks. Each quarter has months of four, five and four weeks. Weeks run Sunday to Saturday, so the same retail month has the same number of weekends every year.",
     },
     {
-      question: "When does the retail year start?",
-      answer:
-        "On the Sunday after the Saturday closest to 31 January. Retail 2026 runs from Sunday 1 February 2026 to Saturday 30 January 2027. Retail months are defined by weeks rather than dates, so retail March 2026 covers 1 March to 4 April.",
+      question: "When does fiscal 2027 start in the retail calendar?",
+      answer: "On Sunday, 31 January 2027. It ends on Saturday, 29 January 2028 and has 52 weeks. Fiscal 2026 ends the day before, on 30 January 2027.",
     },
     {
-      question:
-        "Can I use DATESYTD and SAMEPERIODLASTYEAR with a retail calendar?",
-      answer:
-        "No. Those functions assume every day of a month belongs to the same quarter in every year and that the comparable period last year is the same day and month, and neither is true on a week-based calendar. The year-end argument of DATESYTD does not fix it, because the period boundaries move between years. Write the measures against the calendar's own year, period and week-index columns instead.",
+      question: "Is 2028 a 53-week year in the retail calendar?",
+      answer: "Yes. Fiscal 2028 runs from 30 January 2028 to 3 February 2029. Week 53 is 28 January to 3 February 2029 and belongs to retail January. The previous 53-week year was fiscal 2023, the next one is 2034.",
     },
     {
-      question: "How do I handle the 53rd week in Power BI?",
-      answer:
-        "Put the comparison mapping in the calendar table as an LY Week Index column rather than subtracting 52 inside each measure. Apply NRF's restatement in that column for the years either side of the boundary: shift each week back by one and ignore the first week of the 53-week year. Totals are a separate problem with no arithmetic answer, so report a 53-week year both ways and label which view a page shows.",
+      question: "What does a 4-4-5 calendar mean?",
+      answer: "A quarter with months of four, four and five weeks. The weeks and quarters are the same as in a 4-5-4 calendar, but the five-week month is the last one in the quarter instead of the middle one.",
     },
     {
-      question: "What is the difference between a 4-5-4 and a 4-4-5 calendar?",
-      answer:
-        "Only where the five-week month sits in the quarter. 4-5-4 puts it in the middle, which is the NRF convention in retail; 4-4-5 puts it last and is more common in manufacturing and finance. The quarter is thirteen weeks either way, and everything in the model below the month label is identical.",
+      question: "Does Walmart use the 4-5-4 calendar?",
+      answer: "Walmart’s supplier calendar has 4-5-4 months, but its weeks run Saturday to Friday and the year is named after the year in which it ends. Walmart’s fiscal 2028 starts on 30 January 2027, and NRF fiscal 2027 starts on 31 January 2027.",
+    },
+    {
+      question: "Can I download the 4-5-4 calendar in Excel or PDF?",
+      answer: "Yes, both are on this page and need no registration. The PDF has fiscal 2026, 2027 and 2028 on one page each. The Excel file also lists all weeks and days of fiscal 2022–2030 and has formulas that find the week for a date.",
+    },
+    {
+      question: "Does Power BI time intelligence work with a 4-5-4 calendar?",
+      answer: "The classic functions with a date column do not. The newer calendar-based time intelligence supports 4-5-4 calendars, but Microsoft’s documentation still marks it as a preview. Measures that read last year’s dates from a calendar table work in any version.",
     },
   ],
   seo: {
-    title: "4-5-4 Retail Calendar in Power BI: How to Build It",
-    description:
-      "The columns a 4-5-4 retail calendar needs, DAX that builds the table, and why Power BI time intelligence does not work on it.",
+    title: "4-5-4 Retail Calendar 2026, 2027 and 2028: Dates and Weeks",
+    description: "4-5-4 retail calendar dates for fiscal 2026, 2027 and 2028 by month and week. Week finder, free Excel, PDF and CSV files, 53-week year explained.",
   },
 };

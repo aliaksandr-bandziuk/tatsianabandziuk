@@ -14,6 +14,8 @@ const channelStock = (v: Record<string, number>) => {
 export const CALCULATOR_FIELDS: Record<CalculatorKind, { inputs: Field[]; results: Result[] }> = {
   // Own component (MarginCalculator.tsx): formulas are in solveMargin below, field names in marginCalculatorText.ts.
   marginMarkup: { inputs: [], results: [] },
+  // Own component (RetailCalendar.tsx): the dates come from retailCalendar.ts.
+  retailCalendar: { inputs: [], results: [] },
   sellThrough: {
     inputs: [
       { id: "opening", initial: 200 },

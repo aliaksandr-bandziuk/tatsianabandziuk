@@ -14,6 +14,7 @@ import { en } from "../src/content/fallback/en";
 import { pl } from "../src/content/fallback/pl";
 import { ru } from "../src/content/fallback/ru";
 import { CALCULATORS, CASE_SLUGS, CATEGORY_SLUGS, POSTS, SERVICE_SLUGS } from "../src/content/fallback/registry";
+import { dayToIso, lastYear, retailWeek, weeksInYear, yearStart } from "../src/content/retailCalendar";
 import { averageStock, CALCULATOR_FIELDS, solveMargin, type MarginInput } from "../src/content/calculators";
 import type { AccentHeading, Locale, SiteContent } from "../src/content/types";
 
@@ -109,6 +110,19 @@ for (const patch of [{ mode: "priceFromMargin", targetMargin: 100 }, { cost: NaN
   const at = (over: Record<string, number>) => CALCULATOR_FIELDS.channelStock.results.map((r) => r.compute({ opening: 200, sellIn: 1000, sellOut: 720, weeks: 12, ...over }));
   if (at({}).join() !== "480,8,0.6,0.72") err(`channel stock calculator: ${at({}).join()}`);
   if (at({ sellOut: 1300 }).slice(0, 3).some((n) => n !== null)) err("channel stock calculator accepts sell-out above the available stock");
+}
+
+/** The 4-5-4 calendar: dates printed in the article, 53-week years, and both ways to pick last year's week. */
+{
+  const span = (y: number) => `${dayToIso(yearStart(y))} ${dayToIso(yearStart(y + 1) - 1)} ${weeksInYear(y)}`;
+  if (span(2026) !== "2026-02-01 2027-01-30 52") err(`retail calendar 2026: ${span(2026)}`);
+  if (span(2027) !== "2027-01-31 2028-01-29 52") err(`retail calendar 2027: ${span(2027)}`);
+  if (span(2028) !== "2028-01-30 2029-02-03 53") err(`retail calendar 2028: ${span(2028)}`);
+  const long = Array.from({ length: 40 }, (_, i) => 2000 + i).filter((y) => weeksInYear(y) === 53).join();
+  if (long !== "2000,2006,2012,2017,2023,2028,2034") err(`retail calendar 53-week years: ${long}`);
+  const w = lastYear(retailWeek(2024, 43));
+  if (w?.restated.week !== 44 || w.sameNumber.week !== 43) err("retail calendar: week 43 of 2024 should pair with week 44 (NRF) or 43");
+  if (lastYear(retailWeek(2023, 53)) !== null) err("retail calendar: week 53 has no pair last year");
 }
 
 for (const lang of Object.keys(CONTENT) as Locale[]) {

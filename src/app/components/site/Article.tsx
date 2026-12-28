@@ -3,6 +3,7 @@ import DataSheet from "./DataSheet";
 import { ConsultationButton } from "@/app/components/site/ConsultationModal";
 import type { ReactNode } from "react";
 import type { ArticleBlock, Post } from "@/content/types";
+import { todayIso } from "@/content/retailCalendar";
 import {
   calculatorByKind,
   calculatorHref,
@@ -14,6 +15,7 @@ import {
 import { ArticleCurve } from "./Charts";
 import Calculator from "./Calculator";
 import MarginCalculator from "./MarginCalculator";
+import RetailCalendar from "./RetailCalendar";
 import StockTurnCalculator from "./StockTurnCalculator";
 import VideoEmbed from "./VideoEmbed";
 import s from "./article.module.scss";
@@ -155,6 +157,8 @@ export async function ArticleBody({
                     hint={ui.calculatorHint}
                     lang={lang}
                   />
+                ) : b.kind === "retailCalendar" ? (
+                  <RetailCalendar title={b.title} note={b.note} today={todayIso()} />
                 ) : b.kind === "stockTurn" ? (
                   <StockTurnCalculator
                     title={b.title}

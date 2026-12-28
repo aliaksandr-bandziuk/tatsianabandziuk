@@ -247,6 +247,100 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Retail calendar: second line of a result, year switch, table of weeks, files. */
+.detail {
+  grid-column: 2 / 3;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--grey);
+}
+
+.years {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px 4px;
+  font-size: 13px;
+  color: var(--grey);
+
+  select {
+    min-height: 36px;
+    padding: 4px 10px;
+    border: 1px solid var(--line, rgba(20, 38, 31, 0.2));
+    border-radius: 8px;
+    background: #fff;
+    font:
+      500 16px/1.3 var(--font-mono),
+      monospace;
+    color: var(--text-primary);
+  }
+}
+
+.weeks {
+  summary {
+    padding: 12px 20px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    cursor: pointer;
+  }
+
+  table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  th,
+  td {
+    padding: 8px 12px;
+    border-top: 1px solid var(--line, rgba(20, 38, 31, 0.1));
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-primary);
+  }
+
+  th:first-child,
+  td:first-child {
+    padding-left: 20px;
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    background: var(--tint);
+    font-weight: 600;
+  }
+
+  tr[aria-current] > * {
+    background: var(--sand);
+    font-weight: 600;
+  }
+}
+
+.weeksScroll {
+  max-height: 420px;
+  overflow: auto;
+}
+
+.files {
+  margin: 0;
+  padding: 12px 20px 16px;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.last {
+  padding-bottom: 16px;
+}
+
 .balances {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
@@ -299,15 +393,15 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .tabs {
+  .tabs:not(.three) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .tab:nth-of-type(odd) span {
+  .tabs:not(.three) .tab:nth-of-type(odd) span {
     border-left: 0;
   }
 
-  .tab:nth-of-type(n + 3) span {
+  .tabs:not(.three) .tab:nth-of-type(n + 3) span {
     border-top: 1px solid var(--line, rgba(20, 38, 31, 0.1));
   }
 }
