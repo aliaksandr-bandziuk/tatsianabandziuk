@@ -13,6 +13,7 @@ import {
   serviceHref,
 } from "@/content";
 import { ArticleCurve } from "./Charts";
+import AbcXyzTool from "./AbcXyzTool";
 import Calculator from "./Calculator";
 import MarginCalculator from "./MarginCalculator";
 import LikeForLikeCalculator from "./LikeForLikeCalculator";
@@ -165,6 +166,8 @@ export async function ArticleBody({
                     hint={ui.calculatorHint}
                     lang={lang}
                   />
+                ) : b.kind === "abcXyz" ? (
+                  <AbcXyzTool title={b.title} note={b.note} hint={ui.calculatorHint} lang={lang} />
                 ) : b.kind === "retailCalendar" ? (
                   <RetailCalendar title={b.title} note={b.note} today={todayIso()} />
                 ) : b.kind === "stockTurn" ? (

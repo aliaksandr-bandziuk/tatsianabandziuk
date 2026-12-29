@@ -137,10 +137,11 @@ export type CaseStudy = {
  * - channelStock: inputs opening, sellIn, sellOut, weeks · results stock, cover, sellThrough, ratio (articles only, no page)
  * - retailCalendar: no labels; RetailCalendar.tsx holds its English texts, dates come from retailCalendar.ts (one English article, no page)
  * - likeForLike: no labels; LikeForLikeCalculator.tsx takes its texts from likeForLikeText.ts (articles only, no page)
+ * - abcXyz: no labels; AbcXyzTool.tsx takes its texts from abcXyzText.ts (articles only, no page)
  * - openToBuy: inputs sales, markdowns, endStock, openingStock, onOrder · results otb
  */
 export type CalculatorKind =
-  "marginMarkup" | "sellThrough" | "gmroi" | "stockTurn" | "openToBuy" | "channelStock" | "retailCalendar" | "likeForLike";
+  "marginMarkup" | "sellThrough" | "gmroi" | "stockTurn" | "openToBuy" | "channelStock" | "retailCalendar" | "likeForLike" | "abcXyz";
 
 export type ArticleBlock =
   | { type: "p"; text: string }

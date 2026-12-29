@@ -15,6 +15,7 @@ const CALCULATOR_KINDS = [
   "channelStock",
   "retailCalendar",
   "likeForLike",
+  "abcXyz",
 ];
 
 const block = (
@@ -99,7 +100,7 @@ export const articleCalculator = block(
     str("title"),
     objects("labels", [str("id", { title: "Field id" }), str("label")], {
       description:
-        "One label per input and result of this kind. Leave empty for marginMarkup, retailCalendar and likeForLike: their texts are in the code",
+        "One label per input and result of this kind. Leave empty for marginMarkup, retailCalendar, likeForLike and abcXyz: their texts are in the code",
       preview: { title: "label", subtitle: "id" },
     }),
     txt("note"),

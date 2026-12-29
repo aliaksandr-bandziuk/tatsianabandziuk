@@ -597,3 +597,8 @@ timestamp,endpoint,cache_name,tasks,cost_usd
 2026-12-29T08:31:35.906Z,/v3/serp/google/organic/live/advanced,turnserp-uk-stock-turn-calculator-2026-12-29,1,0.00615
 2026-12-29T08:31:51.491Z,/v3/serp/google/organic/live/advanced,turnserp-uk-what-is-a-good-stock-turn-2026-12-29,1,0.00615
 2026-12-29T08:32:09.317Z,/v3/serp/google/organic/live/advanced,turnserp-uk-stock-cover-2026-12-29,1,0.00615
+2026-12-29T09:39:42.433Z,/v3/keywords_data/google_ads/search_volume/live,mabcvol-pl-2026-12-29,1,0.09
+2026-12-29T09:39:54.781Z,/v3/serp/google/organic/live/advanced,mabcserp-pl-marża-a-narzut-2026-12-29,1,0.00615
+2026-12-29T09:40:00.160Z,/v3/serp/google/organic/live/advanced,mabcserp-pl-narzut-2026-12-29,1,0.00615
+2026-12-29T09:40:11.675Z,/v3/serp/google/organic/live/advanced,mabcserp-pl-analiza-abc-xyz-2026-12-29,1,0.00615
+2026-12-29T09:40:15.269Z,/v3/serp/google/organic/live/advanced,mabcserp-pl-analiza-abc-w-excelu-2026-12-29,1,0.00615

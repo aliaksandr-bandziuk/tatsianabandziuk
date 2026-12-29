@@ -18,6 +18,8 @@ export const CALCULATOR_FIELDS: Record<CalculatorKind, { inputs: Field[]; result
   retailCalendar: { inputs: [], results: [] },
   // Own component (LikeForLikeCalculator.tsx): the formula is likeForLike below, the texts are in likeForLikeText.ts.
   likeForLike: { inputs: [], results: [] },
+  // Own component (AbcXyzTool.tsx): the classes come from abcXyz below, the texts are in abcXyzText.ts.
+  abcXyz: { inputs: [], results: [] },
   sellThrough: {
     inputs: [
       { id: "opening", initial: 200 },
@@ -206,4 +208,43 @@ export function likeForLike(rows: StoreRow[], resizedCount: boolean, price: numb
       closed: points((r) => r.status === "closed"),
     },
   };
+}
+
+/* ---------- ABC/XYZ tool ---------- */
+
+/** `units`: sales of each period; NaN = the product was not on sale, so the period is ignored. */
+export type AbcXyzRow = { name: string; sales: number; units: number[] };
+export type AbcXyzItem = { name: string; sales: number; cumulative: number; abc: "A" | "B" | "C"; cv: number | null; xyz: "X" | "Y" | "Z" | null };
+/** Shares and coefficients as fractions: 0.8 = 80%. */
+export type AbcXyzLimits = { a: number; b: number; x: number; y: number };
+
+/** Standard deviation of the population ÷ mean, as STDEV.P ÷ AVERAGE in Excel. Null below three periods or without sales. */
+export function variation(units: number[]): number | null {
+  const list = units.filter((n) => !Number.isNaN(n));
+  const mean = list.reduce((s, n) => s + n, 0) / list.length;
+  if (list.length < 3 || !(mean > 0)) return null;
+  return Math.sqrt(list.reduce((s, n) => s + (n - mean) ** 2, 0) / list.length) / mean;
+}
+
+/**
+ * ABC by the share of sales reached before the product, so the product that crosses 80% is still A
+ * and a single best-seller with 90% of sales is A, not B.
+ */
+export function abcXyz(rows: AbcXyzRow[], limits: AbcXyzLimits): AbcXyzItem[] {
+  const list = rows.filter((r) => r.sales > 0).sort((p, q) => q.sales - p.sales);
+  const total = list.reduce((s, r) => s + r.sales, 0);
+  let sum = 0;
+  return list.map((r) => {
+    const before = sum / total;
+    sum += r.sales;
+    const cv = variation(r.units);
+    return {
+      name: r.name,
+      sales: r.sales,
+      cumulative: sum / total,
+      abc: before < limits.a - 1e-9 ? "A" : before < limits.b - 1e-9 ? "B" : "C",
+      cv,
+      xyz: cv === null ? null : cv <= limits.x ? "X" : cv <= limits.y ? "Y" : "Z",
+    };
+  });
 }

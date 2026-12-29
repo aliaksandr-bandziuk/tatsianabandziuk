@@ -15,7 +15,7 @@ import { pl } from "../src/content/fallback/pl";
 import { ru } from "../src/content/fallback/ru";
 import { CALCULATORS, CASE_SLUGS, CATEGORY_SLUGS, POSTS, SERVICE_SLUGS } from "../src/content/fallback/registry";
 import { dayToIso, lastYear, retailWeek, weeksInYear, yearStart } from "../src/content/retailCalendar";
-import { averageStock, CALCULATOR_FIELDS, likeForLike, type StoreRow, solveMargin, type MarginInput } from "../src/content/calculators";
+import { abcXyz, averageStock, CALCULATOR_FIELDS, likeForLike, type StoreRow, solveMargin, type MarginInput } from "../src/content/calculators";
 import type { AccentHeading, Locale, SiteContent } from "../src/content/types";
 
 const errors: string[] = [];
@@ -128,6 +128,16 @@ for (const patch of [{ mode: "priceFromMargin", targetMargin: 100 }, { cost: NaN
   if ([pct(strict?.lfl), pct(strict?.total), pct(strict?.real), pct(wide?.lfl)].join() !== "3.0,22.1,1.0,7.5") err(`like-for-like calculator: ${pct(strict?.lfl)}, ${pct(strict?.total)}, ${pct(strict?.real)}, ${pct(wide?.lfl)}`);
   if ([p?.comparable, p?.resized, p?.opened, p?.closed].map(pct).join() !== "2.1,4.3,21.4,-5.7") err("like-for-like calculator: contributions differ from the articles");
   if (likeForLike([{ before: 0, now: 5, status: "opened" }], false, 0) || likeForLike([{ before: NaN, now: 5, status: "comparable" }], false, 0)) err("like-for-like calculator accepts impossible input");
+}
+
+/** ABC/XYZ: the product that crosses 80% is A, a dominant best-seller is A, and the classes printed in the articles. */
+{
+  const limits = { a: 0.8, b: 0.95, x: 0.5, y: 1 };
+  const classes = (sales: number[], units: number[] = []) => abcXyz(sales.map((n, i) => ({ name: String(i), sales: n, units })), limits).map((r) => r.abc + (r.xyz ?? "")).join();
+  if (classes([24, 18, 14, 11, 9, 7, 6, 5, 3.5, 2.5]) !== "A,A,A,A,A,A,B,B,B,C") err(`ABC: ${classes([24, 18, 14, 11, 9, 7, 6, 5, 3.5, 2.5])}`);
+  if (classes([90, 4, 3, 2, 1]) !== "A,B,B,C,C") err("ABC: one product with 90% of sales should be A");
+  if (classes([50, 30, 15, 5]) !== "A,A,B,C") err("ABC: a cumulative share of exactly 80% or 95% should close the class");
+  if (classes([1, 1], [90, 100, 110]) !== "AX,AX" || classes([1, 1], [1, NaN, 2]) !== "A,A" || classes([1, 1], [0, 0, 0]) !== "A,A") err("XYZ: wrong class, or a class from too little data");
 }
 
 /** The 4-5-4 calendar: dates printed in the article, 53-week years, and both ways to pick last year's week. */
