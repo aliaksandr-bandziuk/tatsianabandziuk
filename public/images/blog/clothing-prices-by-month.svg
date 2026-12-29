@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 424" width="720" height="424" role="img" aria-label="Clothing prices by month against the yearly level. Italy: Jan −14.5%, Feb −18.3%, Mar +6.0%, Apr +8.7%, May +8.7%, Jun +8.6%, Jul −14.3%, Aug −19.2%, Sep +7.3%, Oct +8.9%, Nov +8.8%, Dec +8.7%. UK: Jan −2.5%, Feb −0.8%, Mar +0.2%, Apr +0.4%, May +0.9%, Jun −0.6%, Jul −3.9%, Aug −1.7%, Sep +1.7%, Oct +2.2%, Nov +3.5%, Dec +2.4%. US: Jan −2.3%, Feb +0.8%, Mar +1.9%, Apr +1.4%, May +0.7%, Jun −0.2%, Jul −1.6%, Aug −0.2%, Sep +2.0%, Oct +2.3%, Nov −0.3%, Dec −3.3%">
+<rect width="720" height="424" fill="#faf8f4"/>
+<text x="28.0" y="36.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#17181c" text-anchor="start">Clothing prices by month against the yearly level</text>
+<text x="28.0" y="59.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#4f5a53" text-anchor="start">Consumer price index of clothing, median of seven years</text>
+<line x1="58" y1="84" x2="604.5" y2="84" stroke="#dcdad3"/>
+<text x="50.0" y="89.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="end">+10%</text>
+<line x1="58" y1="174" x2="604.5" y2="174" stroke="#9aa39d"/>
+<text x="50.0" y="179.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="end">0%</text>
+<line x1="58" y1="264" x2="604.5" y2="264" stroke="#dcdad3"/>
+<text x="50.0" y="269.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="end">−10%</text>
+<line x1="58" y1="354" x2="604.5" y2="354" stroke="#dcdad3"/>
+<text x="50.0" y="359.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="end">−20%</text>
+<text x="70.0" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">Jan</text>
+<text x="117.5" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">Feb</text>
+<text x="165.0" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">Mar</text>
+<text x="212.5" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">Apr</text>
+<text x="260.0" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">May</text>
+<text x="307.5" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">Jun</text>
+<text x="355.0" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">Jul</text>
+<text x="402.5" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">Aug</text>
+<text x="450.0" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">Sep</text>
+<text x="497.5" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">Oct</text>
+<text x="545.0" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">Nov</text>
+<text x="592.5" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">Dec</text>
+<polyline points="70.0,304.5 117.5,338.7 165.0,120.0 212.5,95.7 260.0,95.7 307.5,96.6 355.0,302.7 402.5,346.8 450.0,108.3 497.5,93.9 545.0,94.8 592.5,95.7" fill="none" stroke="#c0752b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="592.5" cy="95.7" r="4" fill="#c0752b" stroke="#faf8f4" stroke-width="2"/>
+<text x="608.5" y="100.7" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">Italy</text>
+<polyline points="70.0,196.5 117.5,181.2 165.0,172.2 212.5,170.4 260.0,165.9 307.5,179.4 355.0,209.1 402.5,189.3 450.0,158.7 497.5,154.2 545.0,142.5 592.5,152.4" fill="none" stroke="#6d87b5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="592.5" cy="152.4" r="4" fill="#6d87b5" stroke="#faf8f4" stroke-width="2"/>
+<text x="608.5" y="157.4" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">UK</text>
+<polyline points="70.0,194.7 117.5,166.8 165.0,156.9 212.5,161.4 260.0,167.7 307.5,175.8 355.0,188.4 402.5,175.8 450.0,156.0 497.5,153.3 545.0,176.7 592.5,203.7" fill="none" stroke="#0f5c4a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="592.5" cy="203.7" r="4" fill="#0f5c4a" stroke="#faf8f4" stroke-width="2"/>
+<text x="608.5" y="208.7" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">US</text>
+<text x="127.5" y="342.7" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="start">−18%</text>
+<text x="414.5" y="350.8" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="start">−19%</text>
+<text x="28.0" y="404.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="start">2016–2019 and 2022–2024. Sources: Eurostat, ONS, BLS via FRED, own calculation.</text>
+</svg>

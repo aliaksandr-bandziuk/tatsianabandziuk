@@ -72,6 +72,8 @@ export const CALCULATOR_FIELDS: Record<CalculatorKind, { inputs: Field[]; result
   },
   // Own component (OpenToBuyPlanner.tsx): the plan is computed by openToBuy below, the texts are in openToBuyText.ts.
   openToBuy: { inputs: [], results: [] },
+  // Own component (MarkdownPlanner.tsx): computed by markdownPlan below, the texts are in markdownPlanText.ts.
+  markdownPlan: { inputs: [], results: [] },
 };
 
 /* ---------- margin calculator ---------- */
@@ -325,4 +327,44 @@ export function openToBuy({ opening, weeks, after, trend, margin, vat, months }:
     stock = closing + Math.max(0, -otb);
     return row;
   });
+}
+
+/* ---------- markdown planner ---------- */
+
+/** `markdown`: 0.3 = 30% off. `growth`: units a week after the markdown ÷ units a week now. */
+export type MarkdownStep = { markdown: number; growth: number };
+/** `price` without VAT. `salvage`: what a unit left at the end brings, without VAT. `wait`: weeks at the current price before a later markdown. */
+export type MarkdownInput = { stock: number; weekly: number; weeks: number; price: number; salvage: number; wait: number; steps: MarkdownStep[] };
+export type MarkdownRow = {
+  sold: number;
+  left: number;
+  /** Income without VAT: sales plus the value of the units left. */
+  income: number;
+  /** The same markdown taken `wait` weeks later. */
+  later: number;
+  /** Growth that brings the income of the current price; null when no growth can. */
+  needed: number | null;
+};
+
+/** The stock is already paid for, so its cost is the same in every row and plays no part in the choice. */
+export function markdownPlan({ stock, weekly, weeks, price, salvage, wait, steps }: MarkdownInput): MarkdownRow[] {
+  return steps.map(({ markdown, growth }) => {
+    const low = price * (1 - markdown);
+    const run = (first: number) => {
+      const before = Math.min(stock, weekly * first);
+      const after = Math.min(stock - before, weekly * growth * (weeks - first));
+      return { sold: before + after, income: before * price + after * low + (stock - before - after) * salvage };
+    };
+    const now = run(0);
+    return { sold: now.sold, left: stock - now.sold, income: now.income, later: run(wait).income, needed: promotionGrowth(price, salvage, markdown) };
+  });
+}
+
+/**
+ * Growth in units that brings the same money after a markdown. `floor` is what a unit costs you to sell:
+ * its cost when it can be reordered, its value after the season when it cannot.
+ */
+export function promotionGrowth(price: number, floor: number, markdown: number): number | null {
+  const low = price * (1 - markdown);
+  return low - floor > 1e-9 && price > floor ? (price - floor) / (low - floor) : null;
 }

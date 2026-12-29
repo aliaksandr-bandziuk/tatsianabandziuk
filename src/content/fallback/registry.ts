@@ -406,7 +406,11 @@ export const POSTS: PostPlan[] = [
     category: "pricing",
     serviceKey: "retail-pricing-analysis",
     cover: "tag",
-    slugs: { en: "markdown-strategy-fashion-retail" },
+    slugs: {
+      en: "markdown-strategy-fashion-retail",
+      pl: "obnizki-cen-wyprzedaz-sezonowa",
+      ru: "skidki-i-rasprodazhi-v-magazine-odezhdy",
+    },
   },
   {
     key: "assortment-process",

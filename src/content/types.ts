@@ -140,9 +140,10 @@ export type CaseStudy = {
  * - abcXyz: no labels; AbcXyzTool.tsx takes its texts from abcXyzText.ts (articles only, no page)
  * - wssi: no labels; WssiPlanner.tsx takes its texts from wssiText.ts (articles only, no page)
  * - openToBuy: no labels; OpenToBuyPlanner.tsx takes its texts from openToBuyText.ts
+ * - markdownPlan: no labels; MarkdownPlanner.tsx takes its texts from markdownPlanText.ts (articles only, no page)
  */
 export type CalculatorKind =
-  "marginMarkup" | "sellThrough" | "gmroi" | "stockTurn" | "openToBuy" | "channelStock" | "retailCalendar" | "likeForLike" | "abcXyz" | "wssi";
+  "marginMarkup" | "sellThrough" | "gmroi" | "stockTurn" | "openToBuy" | "channelStock" | "retailCalendar" | "likeForLike" | "abcXyz" | "wssi" | "markdownPlan";
 
 export type ArticleBlock =
   | { type: "p"; text: string }

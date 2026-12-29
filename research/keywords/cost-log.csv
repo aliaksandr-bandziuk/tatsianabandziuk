@@ -618,3 +618,15 @@ timestamp,endpoint,cache_name,tasks,cost_usd
 2026-12-29T13:10:51.382Z,/v3/serp/google/organic/live/advanced,otbserp-us-open-to-buy-formula-2026-12-29,1,0.00415
 2026-12-29T13:10:57.244Z,/v3/serp/google/organic/live/advanced,otbserp-us-what-is-otb-in-retail-2026-12-29,1,0.00415
 2026-12-29T13:11:18.219Z,/v3/serp/google/organic/live/advanced,otbserp-us-open-to-buy-template-2026-12-29,1,0.004
+2026-12-29T13:41:43.619Z,/v3/dataforseo_labs/google/keyword_overview/live,mdvol-us-2026-12-29,1,0.01716
+2026-12-29T13:41:44.101Z,/v3/dataforseo_labs/google/keyword_overview/live,mdvol-uk-2026-12-29,1,0.01608
+2026-12-29T13:41:44.669Z,/v3/dataforseo_labs/google/keyword_overview/live,mdvol-pl-2026-12-29,1,0.01596
+2026-12-29T13:41:45.332Z,/v3/dataforseo_labs/google/keyword_overview/live,mdvol-ua-2026-12-29,1,0.01524
+2026-12-29T13:41:45.638Z,/v3/dataforseo_labs/google/keyword_overview/live,mdvol-kz-2026-12-29,1,0.0138
+2026-12-29T13:42:08.050Z,/v3/serp/google/organic/live/advanced,mdserp-us-markdown-strategy-retail-2026-12-29,1,0
+2026-12-29T13:42:10.990Z,/v3/serp/google/organic/live/advanced,mdserp-us-how-to-calculate-markdown-2026-12-29,1,0.00415
+2026-12-29T13:42:36.022Z,/v3/serp/google/organic/live/advanced,mdserp-uk-end-of-season-sales-pricing-strategy-2026-12-29,1,0.00415
+2026-12-29T13:42:40.575Z,/v3/serp/google/organic/live/advanced,mdserp-pl-obniżki-cen-2026-12-29,1,0.00415
+2026-12-29T13:42:46.906Z,/v3/serp/google/organic/live/advanced,mdserp-pl-wyprzedaż-sezonowa-2026-12-29,1,0.00415
+2026-12-29T13:42:50.685Z,/v3/serp/google/organic/live/advanced,mdserp-kz-уценка-товара-2026-12-29,1,0.00415
+2026-12-29T13:42:57.177Z,/v3/serp/google/organic/live/advanced,mdserp-kz-влияние-скидки-на-прибыль-2026-12-29,1,0.00415

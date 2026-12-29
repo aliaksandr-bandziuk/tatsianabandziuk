@@ -18,6 +18,7 @@ import { post as assortmentMatrix } from "./assortment-matrix";
 import { post as sizeCurve } from "./size-curve";
 import { post as buyerAndCategoryManager } from "./buyer-and-category-manager";
 import { post as wssi } from "./wssi";
+import { post as markdownStrategy } from "./markdown-strategy";
 
 /** Articles in this language, newest first by date (the blog sorts by date). */
 export const posts: Post[] = [
@@ -40,4 +41,5 @@ export const posts: Post[] = [
   sizeCurve,
   buyerAndCategoryManager,
   wssi,
+  markdownStrategy,
 ];

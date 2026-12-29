@@ -16,7 +16,7 @@ import { pl } from "../src/content/fallback/pl";
 import { ru } from "../src/content/fallback/ru";
 import { CALCULATORS, CASE_SLUGS, CATEGORY_SLUGS, POSTS, SERVICE_SLUGS } from "../src/content/fallback/registry";
 import { dayToIso, lastYear, retailWeek, weeksInYear, yearStart } from "../src/content/retailCalendar";
-import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, openToBuy, type StoreRow, solveMargin, type MarginInput } from "../src/content/calculators";
+import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, markdownPlan, openToBuy, promotionGrowth, type StoreRow, solveMargin, type MarginInput } from "../src/content/calculators";
 import type { AccentHeading, Locale, SiteContent } from "../src/content/types";
 
 const errors: string[] = [];
@@ -177,6 +177,17 @@ for (const patch of [{ mode: "priceFromMargin", targetMargin: 100 }, { cost: NaN
   if (plan(0.85) !== "-36.5,-23.6,-3.1,46.0,95.1,110.8") err(`open-to-buy at 85%: ${plan(0.85)}`);
   const one = openToBuy({ opening: 215, weeks: null, after: 0, trend: 1, margin: 0.6, vat: 0.2, months: [{ sales: 100, markdowns: 8, onOrder: 110, closing: 230 }] })[0];
   if (one.otb !== 13 || Math.abs(one.cost - 13 / 1.2 * 0.4) > 1e-9) err("open-to-buy: the one-month formula or the budget at cost is wrong");
+}
+
+/** Markdown planner: the figures printed in the articles, a sold-out stock and a price below the floor. */
+{
+  const steps = [[0, 1], [0.2, 1.4], [0.3, 2], [0.4, 2.6], [0.5, 3.2]].map(([markdown, growth]) => ({ markdown, growth }));
+  const input = { stock: 400, weekly: 20, weeks: 6, price: 50, salvage: 10, wait: 3, steps };
+  const got = markdownPlan(input).map((r) => [r.sold, r.income, r.later].map(Math.round).join("/")).join();
+  if (got !== "120/8800/8800,168/9040/8920,240/10000/9400,312/10240/9520,384/9760/9280") err(`markdown plan: ${got}`);
+  const need = [0.2, 0.3, 0.4, 0.5].map((m) => [10, 20].map((f) => promotionGrowth(50, f, m)?.toFixed(2)).join("/")).join();
+  if (need !== "1.33/1.50,1.60/2.00,2.00/3.00,2.67/6.00") err(`markdown break-even: ${need}`);
+  if (markdownPlan({ ...input, stock: 50 })[4].income !== 1250 || promotionGrowth(50, 30, 0.4) !== null) err("markdown plan: sold-out stock or a price at the floor is wrong");
 }
 
 /** The 4-5-4 calendar: dates printed in the article, 53-week years, and both ways to pick last year's week. */

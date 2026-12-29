@@ -22,6 +22,7 @@ import Calculator from "./Calculator";
 import MarginCalculator from "./MarginCalculator";
 import LikeForLikeCalculator from "./LikeForLikeCalculator";
 import OpenToBuyPlanner from "./OpenToBuyPlanner";
+import MarkdownPlanner from "./MarkdownPlanner";
 import RetailCalendar from "./RetailCalendar";
 import StockTurnCalculator from "./StockTurnCalculator";
 import WssiPlanner from "./WssiPlanner";
@@ -217,6 +218,8 @@ export async function ArticleBody({
                   <AbcXyzTool title={b.title} note={b.note} hint={ui.calculatorHint} lang={lang} />
                 ) : b.kind === "openToBuy" ? (
                   <OpenToBuyPlanner title={b.title} note={b.note} hint={ui.calculatorHint} lang={lang} />
+                ) : b.kind === "markdownPlan" ? (
+                  <MarkdownPlanner title={b.title} note={b.note} hint={ui.calculatorHint} lang={lang} />
                 ) : b.kind === "wssi" ? (
                   <WssiPlanner title={b.title} note={b.note} hint={ui.calculatorHint} lang={lang} />
                 ) : b.kind === "retailCalendar" ? (

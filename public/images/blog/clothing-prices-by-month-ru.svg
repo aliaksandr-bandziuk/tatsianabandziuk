@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 424" width="720" height="424" role="img" aria-label="Цены на одежду по месяцам относительно уровня года. Италия: янв −14,5%, фев −18,3%, мар +6,0%, апр +8,7%, май +8,7%, июн +8,6%, июл −14,3%, авг −19,2%, сен +7,3%, окт +8,9%, ноя +8,8%, дек +8,7%. Польша: янв −2,1%, фев −3,6%, мар −0,2%, апр +2,4%, май +1,9%, июн +1,0%, июл −2,5%, авг −3,5%, сен −1,0%, окт +2,7%, ноя +2,6%, дек +2,0%. США: янв −2,3%, фев +0,8%, мар +1,9%, апр +1,4%, май +0,7%, июн −0,2%, июл −1,6%, авг −0,2%, сен +2,0%, окт +2,3%, ноя −0,3%, дек −3,3%">
+<rect width="720" height="424" fill="#faf8f4"/>
+<text x="28.0" y="36.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#17181c" text-anchor="start">Цены на одежду по месяцам относительно уровня года</text>
+<text x="28.0" y="59.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#4f5a53" text-anchor="start">Индекс потребительских цен на одежду, медиана за семь лет</text>
+<line x1="58" y1="84" x2="604.5" y2="84" stroke="#dcdad3"/>
+<text x="50.0" y="89.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="end">+10%</text>
+<line x1="58" y1="174" x2="604.5" y2="174" stroke="#9aa39d"/>
+<text x="50.0" y="179.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="end">0%</text>
+<line x1="58" y1="264" x2="604.5" y2="264" stroke="#dcdad3"/>
+<text x="50.0" y="269.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="end">−10%</text>
+<line x1="58" y1="354" x2="604.5" y2="354" stroke="#dcdad3"/>
+<text x="50.0" y="359.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="end">−20%</text>
+<text x="70.0" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">янв</text>
+<text x="117.5" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">фев</text>
+<text x="165.0" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">мар</text>
+<text x="212.5" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">апр</text>
+<text x="260.0" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">май</text>
+<text x="307.5" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">июн</text>
+<text x="355.0" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">июл</text>
+<text x="402.5" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">авг</text>
+<text x="450.0" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">сен</text>
+<text x="497.5" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">окт</text>
+<text x="545.0" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">ноя</text>
+<text x="592.5" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">дек</text>
+<polyline points="70.0,304.5 117.5,338.7 165.0,120.0 212.5,95.7 260.0,95.7 307.5,96.6 355.0,302.7 402.5,346.8 450.0,108.3 497.5,93.9 545.0,94.8 592.5,95.7" fill="none" stroke="#c0752b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="592.5" cy="95.7" r="4" fill="#c0752b" stroke="#faf8f4" stroke-width="2"/>
+<text x="608.5" y="100.7" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">Италия</text>
+<polyline points="70.0,192.9 117.5,206.4 165.0,175.8 212.5,152.4 260.0,156.9 307.5,165.0 355.0,196.5 402.5,205.5 450.0,183.0 497.5,149.7 545.0,150.6 592.5,156.0" fill="none" stroke="#6d87b5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="592.5" cy="156.0" r="4" fill="#6d87b5" stroke="#faf8f4" stroke-width="2"/>
+<text x="608.5" y="161.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">Польша</text>
+<polyline points="70.0,194.7 117.5,166.8 165.0,156.9 212.5,161.4 260.0,167.7 307.5,175.8 355.0,188.4 402.5,175.8 450.0,156.0 497.5,153.3 545.0,176.7 592.5,203.7" fill="none" stroke="#0f5c4a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="592.5" cy="203.7" r="4" fill="#0f5c4a" stroke="#faf8f4" stroke-width="2"/>
+<text x="608.5" y="208.7" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">США</text>
+<text x="127.5" y="342.7" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="start">−18%</text>
+<text x="414.5" y="350.8" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="start">−19%</text>
+<text x="28.0" y="404.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="start">2016–2019 и 2022–2024 годы. Источники: Eurostat, BLS через FRED, свой расчёт.</text>
+</svg>

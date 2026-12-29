@@ -77,7 +77,7 @@ export const post: Post = {
       type: "p",
       text: "Na cenę składają się więc koszt zakupu (z transportem, cłem i różnicami kursowymi), marża pokrywająca koszty sklepu, zespołu i obniżek oraz VAT. Pomylenie marży z narzutem przy tym rachunku to jeden z najczęstszych błędów; wyjaśniam go w artykule o [marży i narzucie](post:markup-vs-margin).",
     },
-    { type: "h2", id: "obnizki-cen-i-wyprzedaz", text: "Obniżki cen i wyprzedaż sezonowa" },
+    { type: "h2", id: "obnizki-cen-i-wyprzedaz", text: "Obniżki w strategii cenowej: co ustalić przed sezonem" },
     {
       type: "p",
       text: "W modzie obniżki nie są porażką, tylko zaplanowaną częścią sezonu. Część kolekcji zawsze sprzeda się wolniej, niż zakładał plan, a towar sezonowy traci wartość z każdym tygodniem. Pytanie nie brzmi, czy obniżać, ale kiedy, o ile i które modele. Dlatego budżet obniżek planuje się razem z budżetem zakupów open-to-buy, a cenę katalogową ustala z zapasem na wyprzedaż.",
@@ -93,7 +93,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "Obniżka zmienia marżę bardziej, niż się wydaje. Sweter za 199 zł brutto po obniżce o 30% kosztuje 139,30 zł brutto, czyli 113,25 zł netto. Przy koszcie 60 zł marża spada z 62,9% do 47,0%, a marża kwotowa na sztuce z 101,79 zł do 53,25 zł. Żeby zarobić tyle samo złotych marży co w pełnej cenie, trzeba sprzedać prawie dwa razy więcej sztuk.",
+      text: "Obniżka zmienia marżę bardziej, niż się wydaje. Sweter za 199 zł brutto po obniżce o 30% kosztuje 139,30 zł brutto, czyli 113,25 zł netto. Przy koszcie 60 zł marża spada z 62,9% do 47,0%, a marża kwotowa na sztuce z 101,79 zł do 53,25 zł. Żeby zarobić tyle samo złotych marży na towarze, który można domówić, trzeba sprzedać prawie dwa razy więcej sztuk. Dla towaru sezonowego próg jest niższy, co pokazuje kalkulator w artykule o [obniżkach cen i wyprzedaży sezonowej](post:markdown-strategy).",
     },
     {
       type: "p",

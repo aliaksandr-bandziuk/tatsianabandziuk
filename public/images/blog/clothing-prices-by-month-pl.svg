@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 424" width="720" height="424" role="img" aria-label="Ceny odzieży w kolejnych miesiącach na tle poziomu rocznego. Włochy: sty −14,5%, lut −18,3%, mar +6,0%, kwi +8,7%, maj +8,7%, cze +8,6%, lip −14,3%, sie −19,2%, wrz +7,3%, paź +8,9%, lis +8,8%, gru +8,7%. UE: sty −8,7%, lut −8,7%, mar +2,6%, kwi +5,1%, maj +5,2%, cze +3,7%, lip −8,8%, sie −8,3%, wrz +2,9%, paź +5,1%, lis +5,5%, gru +4,4%. Polska: sty −2,1%, lut −3,6%, mar −0,2%, kwi +2,4%, maj +1,9%, cze +1,0%, lip −2,5%, sie −3,5%, wrz −1,0%, paź +2,7%, lis +2,6%, gru +2,0%">
+<rect width="720" height="424" fill="#faf8f4"/>
+<text x="28.0" y="36.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#17181c" text-anchor="start">Ceny odzieży w kolejnych miesiącach na tle poziomu rocznego</text>
+<text x="28.0" y="59.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#4f5a53" text-anchor="start">Wskaźnik cen odzieży (HICP), mediana z siedmiu lat</text>
+<line x1="58" y1="84" x2="604.5" y2="84" stroke="#dcdad3"/>
+<text x="50.0" y="89.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="end">+10%</text>
+<line x1="58" y1="174" x2="604.5" y2="174" stroke="#9aa39d"/>
+<text x="50.0" y="179.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="end">0%</text>
+<line x1="58" y1="264" x2="604.5" y2="264" stroke="#dcdad3"/>
+<text x="50.0" y="269.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="end">−10%</text>
+<line x1="58" y1="354" x2="604.5" y2="354" stroke="#dcdad3"/>
+<text x="50.0" y="359.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="end">−20%</text>
+<text x="70.0" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">sty</text>
+<text x="117.5" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">lut</text>
+<text x="165.0" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">mar</text>
+<text x="212.5" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">kwi</text>
+<text x="260.0" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">maj</text>
+<text x="307.5" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">cze</text>
+<text x="355.0" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">lip</text>
+<text x="402.5" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">sie</text>
+<text x="450.0" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">wrz</text>
+<text x="497.5" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">paź</text>
+<text x="545.0" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">lis</text>
+<text x="592.5" y="378.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">gru</text>
+<polyline points="70.0,304.5 117.5,338.7 165.0,120.0 212.5,95.7 260.0,95.7 307.5,96.6 355.0,302.7 402.5,346.8 450.0,108.3 497.5,93.9 545.0,94.8 592.5,95.7" fill="none" stroke="#c0752b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="592.5" cy="95.7" r="4" fill="#c0752b" stroke="#faf8f4" stroke-width="2"/>
+<text x="608.5" y="100.7" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">Włochy</text>
+<polyline points="70.0,252.3 117.5,252.3 165.0,150.6 212.5,128.1 260.0,127.2 307.5,140.7 355.0,253.2 402.5,248.7 450.0,147.9 497.5,128.1 545.0,124.5 592.5,134.4" fill="none" stroke="#6d87b5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="592.5" cy="134.4" r="4" fill="#6d87b5" stroke="#faf8f4" stroke-width="2"/>
+<text x="608.5" y="139.4" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">UE</text>
+<polyline points="70.0,192.9 117.5,206.4 165.0,175.8 212.5,152.4 260.0,156.9 307.5,165.0 355.0,196.5 402.5,205.5 450.0,183.0 497.5,149.7 545.0,150.6 592.5,156.0" fill="none" stroke="#0f5c4a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="592.5" cy="156.0" r="4" fill="#0f5c4a" stroke="#faf8f4" stroke-width="2"/>
+<text x="608.5" y="161.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">Polska</text>
+<text x="127.5" y="342.7" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="start">−18%</text>
+<text x="414.5" y="350.8" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="start">−19%</text>
+<text x="28.0" y="404.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="start">2016–2019 i 2022–2024. Źródło: Eurostat, obliczenia własne.</text>
+</svg>
