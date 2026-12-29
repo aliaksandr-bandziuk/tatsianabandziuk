@@ -70,16 +70,8 @@ export const CALCULATOR_FIELDS: Record<CalculatorKind, { inputs: Field[]; result
       { id: "ratio", format: "ratio", compute: (v) => div(v.sellOut, v.sellIn) },
     ],
   },
-  openToBuy: {
-    inputs: [
-      { id: "sales", initial: 100000 },
-      { id: "markdowns", initial: 8000 },
-      { id: "endStock", initial: 60000 },
-      { id: "openingStock", initial: 70000 },
-      { id: "onOrder", initial: 20000 },
-    ],
-    results: [{ id: "otb", format: "number", compute: (v) => v.sales + v.markdowns + v.endStock - v.openingStock - v.onOrder }],
-  },
+  // Own component (OpenToBuyPlanner.tsx): the plan is computed by openToBuy below, the texts are in openToBuyText.ts.
+  openToBuy: { inputs: [], results: [] },
 };
 
 /* ---------- margin calculator ---------- */
@@ -294,5 +286,43 @@ export function wssi({ opening, trend, target, after, first, weeks }: WssiInput)
     // Not below zero: a sale missed for lack of stock does not have to be bought in later.
     steered = Math.max(0, steered + intake - sales[i]);
     return { sales: sales[i], closing: stock, cover, open: left > 1e-9, change: intake - w.intake, excess: Math.max(0, steered - wanted) };
+  });
+}
+
+/* ---------- open-to-buy planner ---------- */
+
+/** `closing`: used only when the closing stock is typed in, not worked out from cover. */
+export type OtbMonth = { sales: number; markdowns: number; onOrder: number; closing: number };
+/**
+ * `weeks`: cover the closing stock must give, null = typed closing stock. `after`: planned sales of a month after the plan.
+ * `trend`: 0.9 = trading at 90% of plan. `margin` and `vat` as fractions, for the budget at cost.
+ */
+export type OtbInput = { opening: number; weeks: number | null; after: number; trend: number; margin: number; vat: number; months: OtbMonth[] };
+export type OtbRow = {
+  sales: number;
+  opening: number;
+  closing: number;
+  /** Budget left at retail value; negative = overbought. */
+  otb: number;
+  /** The same budget at cost; 0 in an overbought month. */
+  cost: number;
+};
+
+/** Stock ordered above the plan does not vanish: it opens the next month and eats its budget. */
+export function openToBuy({ opening, weeks, after, trend, margin, vat, months }: OtbInput): OtbRow[] {
+  const sales = months.map((m) => m.sales * trend);
+  const at = (i: number) => (i < sales.length ? sales[i] : after * trend);
+  const cover = ((weeks ?? 0) * 12) / 52;
+  let stock = opening;
+  return months.map((m, i) => {
+    let closing = m.closing;
+    if (weeks !== null) {
+      closing = 0;
+      for (let k = 0; k < Math.ceil(cover - 1e-9); k++) closing += at(i + 1 + k) * Math.min(1, cover - k);
+    }
+    const otb = sales[i] + m.markdowns + closing - stock - m.onOrder;
+    const row = { sales: sales[i], opening: stock, closing, otb, cost: (Math.max(0, otb) / (1 + vat)) * (1 - margin) };
+    stock = closing + Math.max(0, -otb);
+    return row;
   });
 }

@@ -16,7 +16,7 @@ import { pl } from "../src/content/fallback/pl";
 import { ru } from "../src/content/fallback/ru";
 import { CALCULATORS, CASE_SLUGS, CATEGORY_SLUGS, POSTS, SERVICE_SLUGS } from "../src/content/fallback/registry";
 import { dayToIso, lastYear, retailWeek, weeksInYear, yearStart } from "../src/content/retailCalendar";
-import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, type StoreRow, solveMargin, type MarginInput } from "../src/content/calculators";
+import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, openToBuy, type StoreRow, solveMargin, type MarginInput } from "../src/content/calculators";
 import type { AccentHeading, Locale, SiteContent } from "../src/content/types";
 
 const errors: string[] = [];
@@ -167,6 +167,16 @@ for (const patch of [{ mode: "priceFromMargin", targetMargin: 100 }, { cost: NaN
   const sum = (sign: number) => Math.round(late.reduce((n, r) => n + Math.max(0, sign * r.change), 0));
   if (late.slice(0, 6).some((r) => r.change) || sum(1) !== 95 || sum(-1) !== 52) err(`WSSI with a six-week lead time: order ${sum(1)}, cancel ${sum(-1)}`);
   if (wssi({ opening: 2000, trend: 1, target: 5, after: 45, first: 1, weeks })[11].excess !== 1044) err("WSSI: wrong stock above target");
+}
+
+/** Open-to-buy planner: the budgets printed in the articles, an overbought start, and the one-month formula. */
+{
+  const months = [[100, 8, 110], [120, 6, 100], [130, 5, 80], [125, 10, 40], [110, 25, 10], [90, 30, 0]].map(([sales, markdowns, onOrder]) => ({ sales, markdowns, onOrder, closing: 0 }));
+  const plan = (trend: number) => openToBuy({ opening: 215, weeks: 8, after: 95, trend, margin: 0.6, vat: 0, months }).map((r) => r.otb.toFixed(1)).join();
+  if (plan(1) !== "13.0,31.8,37.3,63.1,109.2,125.0") err(`open-to-buy plan: ${plan(1)}`);
+  if (plan(0.85) !== "-36.5,-23.6,-3.1,46.0,95.1,110.8") err(`open-to-buy at 85%: ${plan(0.85)}`);
+  const one = openToBuy({ opening: 215, weeks: null, after: 0, trend: 1, margin: 0.6, vat: 0.2, months: [{ sales: 100, markdowns: 8, onOrder: 110, closing: 230 }] })[0];
+  if (one.otb !== 13 || Math.abs(one.cost - 13 / 1.2 * 0.4) > 1e-9) err("open-to-buy: the one-month formula or the budget at cost is wrong");
 }
 
 /** The 4-5-4 calendar: dates printed in the article, 53-week years, and both ways to pick last year's week. */

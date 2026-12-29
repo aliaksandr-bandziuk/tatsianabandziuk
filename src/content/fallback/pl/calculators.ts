@@ -858,62 +858,47 @@ export const calculators: CalculatorPage[] = [
   {
     ...calculatorPlan("open-to-buy-calculator", "pl"),
     cardTitle: "Kalkulator open to buy",
-    cardText: "Budżet zakupowy na okres z planu sprzedaży, obniżek, zapasu i zamówionych dostaw.",
+    cardText: "Budżet zakupowy na każdy miesiąc sezonu, w cenach detalicznych i w cenach zakupu.",
     breadcrumb: "Kalkulator open to buy",
     h1: { before: "Kalkulator open to buy —", accent: "budżet zakupowy na sezon" },
-    lead:
-      "Kalkulator open to buy liczy budżet zakupowy, czyli kwotę, za którą można jeszcze zamówić towar w danym okresie. Wynik wynika z planu sprzedaży, obniżek, zapasu docelowego i już złożonych zamówień.",
+    lead: "Kalkulator open to buy pokazuje, za ile można jeszcze zamówić towar w każdym miesiącu sezonu, do 12 miesięcy. Sumuje planowaną sprzedaż, obniżki i zapas końcowy, a potem odejmuje zapas początkowy i zamówione dostawy. Wynik podaje w cenach detalicznych i w cenach zakupu.",
     body: [
       {
         type: "calculator",
         kind: "openToBuy",
         title: "Kalkulator budżetu open to buy",
-        labels: {
-          sales: "Planowana sprzedaż",
-          markdowns: "Planowane obniżki",
-          endStock: "Planowany zapas na koniec okresu",
-          openingStock: "Zapas na początek okresu",
-          onOrder: "Zamówione dostawy",
-          otb: "Budżet open to buy",
-        },
-        note: "OTB = planowana sprzedaż + planowane obniżki + planowany zapas na koniec okresu − zapas na początek okresu − zamówione dostawy. Wszystkie wartości w tej samej walucie i w tych samych cenach.",
+        note: "Wszystkie kwoty w cenach detalicznych i w tej samej walucie. Liczby są przykładem w tysiącach. Towar zamówiony ponad plan przechodzi na kolejny miesiąc i zmniejsza jego budżet.",
       },
       { type: "h2", id: "jak-korzystac-otb", text: "Jak korzystać z kalkulatora open to buy" },
       {
         type: "list",
         items: [
-          "Wszystkie pola wypełnia się w tej samej walucie i w tych samych cenach: detalicznych albo zakupu.",
-          "Planowana sprzedaż i planowane obniżki pochodzą z planu finansowego na miesiąc lub sezon.",
-          "Planowany zapas na koniec okresu to poziom potrzebny do sprzedaży w kolejnym okresie.",
-          "Zamówione dostawy to towar zamówiony, ale jeszcze nieprzyjęty na magazyn.",
+          "Wpisz zapas na początek miesiąca 1 i liczbę tygodni pokrycia na koniec każdego miesiąca. Jeśli zapas końcowy jest już ustalony, wybierz drugą zakładkę i wpisz go samodzielnie.",
+          "Uzupełnij plan sprzedaży, obniżki i zamówienia w każdym miesiącu albo skopiuj kolumny w Excelu i wklej je w pierwszą komórkę. Zamówienie wpisuje się w miesiącu, w którym towar przyjdzie.",
+          "Podaj miesięczną sprzedaż po końcu planu. Jest potrzebna do zapasu na koniec ostatnich miesięcy.",
+          "Ustaw planowaną marżę początkową. Jeśli ceny zawierają VAT, wpisz stawkę, np. 23. Jeśli plan jest w cenach netto, zostaw zero.",
+          "Zmień sprzedaż względem planu na 85 albo 110, żeby zobaczyć reakcję budżetu, zanim złożysz zamówienie.",
         ],
       },
+      { type: "h2", id: "jak-czytac-budzet", text: "Jak czytać budżet zakupowy według miesięcy" },
+      { type: "p", text: "Wynik dodatni to wartość towaru, który można jeszcze zamówić z dostawą w danym miesiącu. Wynik ujemny oznacza, że zamówiono za dużo. Nadwyżka przechodzi na następny miesiąc i zmniejsza jego budżet, dlatego poprawki zaczyna się od pierwszego ujemnego miesiąca." },
+      { type: "p", text: "Suma obejmuje tylko miesiące dodatnie. Nie jest to jedna pula pieniędzy: duży budżet w miesiącu 6 nie pozwala na więcej dostaw w miesiącu 1. Każdą kategorię i każdy rynek liczy się osobno, bo wolny budżet na sukienki nie pokryje nadmiaru płaszczy." },
       { type: "h2", id: "budzet-zakupowy-wzor", text: "Budżet zakupowy open to buy: wzór" },
-      {
-        type: "formula",
-        text: "OTB = planowana sprzedaż + planowane obniżki + planowany zapas końcowy − zapas początkowy − zamówione dostawy",
-      },
-      {
-        type: "p",
-        text: "Pierwsze trzy składniki opisują, ile towaru firma potrzebuje w okresie: na sprzedaż, na utratę wartości przez obniżki i na zapas przechodzący dalej. Dwa ostatnie mówią, ile tego towaru już ma lub zamówiła. Różnica to kwota, którą można jeszcze przeznaczyć na zakupy. Wynik ujemny oznacza, że zamówień jest za dużo i trzeba je przesunąć lub anulować.",
-      },
-      { type: "h2", id: "przyklad-open-to-buy", text: "Przykład obliczenia budżetu open to buy na miesiąc" },
-      {
-        type: "p",
-        text: "Plan na miesiąc zakłada sprzedaż 100 000 zł i obniżki 8000 zł, a na koniec miesiąca w sklepach ma zostać zapas 60 000 zł. Na początek miesiąca zapas wynosi 70 000 zł, a zamówione dostawy 20 000 zł. Budżet open to buy to 100 000 + 8000 + 60 000 − 70 000 − 20 000 = 78 000 zł. Za tę kwotę kupiec może jeszcze zamówić towar, np. dokupić modele z najlepszym sell-through.",
-      },
-      {
-        type: "p",
-        text: "W praktyce budżet liczy się dla każdego miesiąca i każdej kategorii osobno, a po każdym tygodniu sprzedaży aktualizuje go o rzeczywiste wyniki. Szablon takiego arkusza jest dostępny wśród [darmowych szablonów Excel](page:free-templates).",
-      },
+      { type: "formula", text: "OTB = planowana sprzedaż + planowane obniżki + planowany zapas końcowy − zapas początkowy − zamówione dostawy" },
+      { type: "p", text: "W miesiącu 1 przykładu to 100 + 8 + 230 − 215 − 110 = 13. Zapas końcowy 230 to 8 tygodni pokrycia: cała sprzedaż miesiąca 2 i 85% sprzedaży miesiąca 3. Niektóre strony pomijają we wzorze zamówione dostawy i otrzymują 123. To cały towar, który musi przyjść, a nie budżet na nowe zamówienia." },
+      { type: "p", text: "Budżet w cenach zakupu to kwota detaliczna bez VAT pomnożona przez 1 minus marża początkowa. W miesiącu 4 budżet wynosi 63 w cenach detalicznych. Przy marży 60% to 25 w cenach zakupu." },
+      { type: "h2", id: "przyklad-open-to-buy", text: "Przykład open to buy: co zmienia spadek sprzedaży o 15%" },
+      { type: "p", text: "W przykładzie na sześć miesięcy budżet wynosi 379 w cenach detalicznych, czyli 152 w cenach zakupu. Po zmianie sprzedaży na 85% planu spada do 252. Sprzedaż jest niższa o 15%, a budżet o 34%, i w pierwszych trzech miesiącach towaru jest za dużo. Zamówienia się nie zmieniły, a mniej towaru się sprzedaje i mniejszy zapas jest potrzebny na kolejne miesiące." },
+      { type: "p", text: "Co zrobić z ujemnym miesiącem, jak ustalić zapas końcowy i jak zbudować taki plan w Excelu, wyjaśnia artykuł o [open to buy](post:open-to-buy). Gotowy skoroszyt jest wśród [darmowych szablonów Excel](page:free-templates)." },
       { type: "h2", id: "bledy-open-to-buy", text: "Najczęstsze błędy w budżecie open to buy" },
       {
         type: "list",
         items: [
           "Mieszanie cen detalicznych i cen zakupu w jednym obliczeniu.",
           "Pomijanie planowanych obniżek, przez co budżet jest zbyt niski.",
-          "Brak zamówionych, ale nieprzyjętych dostaw, co prowadzi do podwójnych zakupów.",
-          "Liczenie budżetu raz przed sezonem bez aktualizacji o rzeczywistą sprzedaż.",
+          "Wpisywanie zamówienia w miesiącu złożenia, a nie w miesiącu dostawy.",
+          "Pomijanie dostaw, które jeszcze nie przyszły, co prowadzi do podwójnych zakupów.",
+          "Liczenie budżetu raz przed sezonem, bez aktualizacji o rzeczywistą sprzedaż.",
         ],
       },
     ],
@@ -921,30 +906,29 @@ export const calculators: CalculatorPage[] = [
     faq: [
       {
         question: "Co to jest open to buy?",
-        answer:
-          "Open to buy (OTB) to budżet zakupowy: kwota, za którą firma może jeszcze kupić towar w danym okresie, nie przekraczając planu zapasu. Stosuje się go w handlu modowym do kontroli zakupów w sezonie. Wynik aktualizuje się wraz z rzeczywistą sprzedażą.",
+        answer: "Open to buy (OTB) to budżet zakupowy: wartość towaru, który firma może jeszcze zamówić na dany okres bez przekroczenia planu zapasu. Stosuje się go w handlu modowym do kontroli zakupów w sezonie.",
       },
       {
         question: "Jak obliczyć budżet zakupowy?",
-        answer:
-          "Do planowanej sprzedaży dodaje się planowane obniżki i planowany zapas na koniec okresu. Od tej sumy odejmuje się zapas na początek okresu i już zamówione dostawy. Przy danych z przykładu budżet wynosi 78 000 zł.",
-      },
-      {
-        question: "Co oznacza ujemny wynik open to buy?",
-        answer:
-          "Ujemny budżet oznacza, że firma zamówiła więcej towaru, niż wynika z planu sprzedaży i zapasu. Trzeba wtedy przesunąć lub zmniejszyć dostawy albo skorygować plan sprzedaży. Bez korekty rośnie ryzyko nadmiernego zapasu i obniżek.",
+        answer: "Do planowanej sprzedaży dodaje się obniżki i planowany zapas końcowy. Od sumy odejmuje się zapas początkowy i zamówione dostawy. W przykładzie dla miesiąca 1 wychodzi 13 tys. zł.",
       },
       {
         question: "Czy open to buy liczy się w cenach detalicznych czy w cenach zakupu?",
-        answer:
-          "Można stosować jedne i drugie, pod warunkiem że wszystkie składniki są w tych samych cenach. Budżet w cenach detalicznych łatwiej porównać z planem sprzedaży, a w cenach zakupu z budżetem finansowym. Wynik w cenach detalicznych przelicza się na koszt przez planowaną marżę.",
+        answer: "Najpierw w cenach detalicznych, bo tak planuje się sprzedaż i obniżki. Potem odejmuje się VAT, jeśli jest w cenach, i mnoży przez 1 minus planowana marża. Przy marży 60% kwota 100 w cenach detalicznych netto to 40 w cenach zakupu.",
+      },
+      {
+        question: "Czy można policzyć budżet na jeden miesiąc?",
+        answer: "Tak. Wystarczy usunąć pozostałe miesiące, wybrać drugą zakładkę i wpisać potrzebny zapas końcowy. Kalkulator pokaże budżet tego jednego miesiąca.",
+      },
+      {
+        question: "Co oznacza ujemny wynik open to buy?",
+        answer: "Zapas i zamówienia przekraczają potrzeby miesiąca. Najpierw sprawdza się dane, potem przesuwa, zmniejsza lub anuluje dostawy, a dopiero na końcu planuje obniżki. Nadwyżka zmniejsza też budżet kolejnych miesięcy.",
       },
     ],
     relatedPostKey: "open-to-buy",
     seo: {
-      title: "Kalkulator open to buy — budżet zakupowy online",
-      description:
-        "Darmowy kalkulator open to buy: budżet zakupowy z planu sprzedaży, obniżek, zapasu i zamówionych dostaw. Wzór, przykład i najczęstsze błędy.",
+      title: "Kalkulator open to buy — budżet zakupowy na sezon",
+      description: "Darmowy kalkulator open to buy na 12 miesięcy: wklej plan z Excela i sprawdź budżet zakupowy według miesięcy, w cenach detalicznych i w cenach zakupu.",
     },
   },
 ];

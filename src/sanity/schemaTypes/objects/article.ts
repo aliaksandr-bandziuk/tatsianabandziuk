@@ -101,7 +101,7 @@ export const articleCalculator = block(
     str("title"),
     objects("labels", [str("id", { title: "Field id" }), str("label")], {
       description:
-        "One label per input and result of this kind. Leave empty for marginMarkup, retailCalendar, likeForLike, abcXyz and wssi: their texts are in the code",
+        "One label per input and result of this kind. Leave empty for marginMarkup, retailCalendar, openToBuy, likeForLike, abcXyz and wssi: their texts are in the code",
       preview: { title: "label", subtitle: "id" },
     }),
     txt("note"),

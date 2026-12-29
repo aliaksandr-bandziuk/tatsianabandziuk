@@ -170,7 +170,7 @@ export const post: Post = {
         { cells: ["Raport sprzedaży", "Co wydarzyło się w zeszłym tygodniu?", "Wstecz", "Miniony tydzień"] },
       ],
     },
-    { type: "p", text: "Open to buy to jeden z wyników planu tygodniowego. Do szybkiego sprawdzenia jednego miesiąca wystarczy [kalkulator open to buy](tool:open-to-buy-calculator). Rzeczywiste liczby do planu dostarcza [raport sprzedaży](post:dashboard-examples)." },
+    { type: "p", text: "Open to buy to jeden z wyników planu tygodniowego. Budżet według miesięcy liczy [kalkulator open to buy](tool:open-to-buy-calculator). Rzeczywiste liczby do planu dostarcza [raport sprzedaży](post:dashboard-examples)." },
     { type: "h2", id: "bledy", text: "Najczęstsze błędy w planie sprzedaży i zapasów" },
     {
       type: "list",

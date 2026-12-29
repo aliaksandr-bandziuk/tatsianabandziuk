@@ -1298,71 +1298,47 @@ const gmroiCalculator: CalculatorPage = {
 const openToBuyCalculator: CalculatorPage = {
   ...calculatorPlan("open-to-buy-calculator", "en"),
   cardTitle: "Open-to-Buy Calculator",
-  cardText:
-    "The budget left to buy for a period, from planned sales, markdowns, stock and orders.",
+  cardText: "The buying budget for each month of the season, at retail value and at cost.",
   breadcrumb: "Open-to-buy calculator",
   h1: { before: "Open-to-Buy Calculator for", accent: "Retail Buying Budgets" },
-  lead: "This open-to-buy calculator shows how much stock you can still buy for a period without missing your stock plan: planned sales plus planned markdowns plus planned closing stock, minus opening stock and stock already on order. A negative result means the period is already overbought.",
+  lead: "This open-to-buy calculator shows how much stock you can still order for each month of a season, up to 12 months. It adds planned sales, markdowns and closing stock, then subtracts opening stock and orders. The result is shown at retail value and at cost.",
   body: [
     {
       type: "calculator",
       kind: "openToBuy",
       title: "Open-to-Buy Calculator",
-      labels: {
-        sales: "Planned sales",
-        markdowns: "Planned markdowns",
-        endStock: "Planned closing stock",
-        openingStock: "Opening stock",
-        onOrder: "Stock on order",
-        otb: "Open-to-buy",
-      },
-      note: "Formula: planned sales + markdowns + closing stock − opening stock − on order. Use the same unit (retail or cost) for every input.",
+      note: "All amounts are at retail value and in the same currency. The figures are an example in thousands. Stock ordered above plan opens the next month and lowers its budget.",
     },
-    {
-      type: "h2",
-      id: "how-to-use",
-      text: "How to Use the Open-to-Buy Calculator",
-    },
+    { type: "h2", id: "how-to-use", text: "How to Use the Open-to-Buy Calculator" },
     {
       type: "list",
       items: [
-        "Pick one period and one scope, for example March for a single category.",
-        "Enter planned sales, planned markdowns and the closing stock you want at the end of the period.",
-        "Enter the opening stock and the stock already on order for delivery in the period.",
-        "Read the open-to-buy: the budget still free for new orders. Keep every input at retail value or every input at cost.",
+        "Enter the stock at the start of month 1 and the weeks of cover you want at each month end. If you already have closing stock figures, switch to the second tab and type them in.",
+        "Fill in planned sales, markdowns and orders for each month, or copy the columns in Excel and paste them into the first cell. Orders go into the month in which the goods arrive.",
+        "Enter the monthly sales you expect after the last month. The calculator needs them for the closing stock at the end of the plan.",
+        "Set the planned intake margin. If your prices include VAT, enter the rate, for example 20 in the UK. In the US leave zero.",
+        "Change sales against plan to 85 or 110 to see how the budget reacts before you place an order.",
       ],
     },
+    { type: "h2", id: "reading", text: "How to Read Open-to-Buy by Month" },
+    { type: "p", text: "A positive figure is the value of stock you can still order for delivery in that month. A negative figure means the month is overbought. The excess opens the next month and lowers its budget, so the first negative month is the one to fix first." },
+    { type: "p", text: "The total adds up only the positive months. It is not one pot of money: a large budget in month 6 does not allow more deliveries in month 1. Run the calculator separately for each category and market, because spare budget in dresses does not cover too many coats." },
     { type: "h2", id: "formula", text: "Open-to-Buy Formula" },
-    {
-      type: "formula",
-      text: "open-to-buy = planned sales + planned markdowns + planned closing stock − opening stock − stock on order",
-    },
-    {
-      type: "p",
-      text: "The first three items are what the period needs: stock to sell, value lost to price reductions and stock to carry into the next period. The last two are what you already have or have committed to. The difference is how much you can still buy. In a real plan this runs month by month and category by category, with the closing stock of one month becoming the opening stock of the next. My article on the [open-to-buy model in Excel](post:open-to-buy) shows that structure and the checks I build into it.",
-    },
-    {
-      type: "h2",
-      id: "worked-example",
-      text: "How to Calculate Open to Buy: A Worked Example",
-    },
-    {
-      type: "p",
-      text: "An illustrative womenswear category plans March sales of 100,000 and markdowns of 8,000 at retail value, and wants to close the month with 60,000 of stock. It opens the month with 70,000 and has 20,000 already on order. The open-to-buy is 100,000 + 8,000 + 60,000 − 70,000 − 20,000 = 78,000. If sales then run 10% behind plan, the buyer should lower the sales line and recalculate before placing the next order, not after.",
-    },
-    {
-      type: "h2",
-      id: "mistakes",
-      text: "Common Mistakes in Open-to-Buy Calculations",
-    },
+    { type: "formula", text: "open-to-buy = planned sales + planned markdowns + planned closing stock − opening stock − stock on order" },
+    { type: "p", text: "In month 1 of the example it is 100 + 8 + 230 − 215 − 110 = 13. The closing stock of 230 is 8 weeks of cover: all sales of month 2 and 85% of month 3. Some websites leave stock on order out of the formula and get 123. That is the total stock that must arrive, not the budget for new orders." },
+    { type: "p", text: "The budget at cost is the retail figure without VAT, multiplied by 1 minus the intake margin. Month 4 has 63 at retail value. With a 60% margin that is 25 at cost." },
+    { type: "h2", id: "worked-example", text: "Open-to-Buy Example: What a 15% Drop in Sales Does" },
+    { type: "p", text: "In the six-month example the budget is 379 at retail value, or 152 at cost. Change sales against plan to 85%, and it falls to 252. Sales are 15% lower, but the budget is 34% lower, and the first three months become overbought. Orders have not changed, while less stock is sold and less is needed for the next months." },
+    { type: "p", text: "What to do with a negative month, how to choose closing stock and how to build the same plan in Excel is explained in the article on [open to buy](post:open-to-buy)." },
+    { type: "h2", id: "mistakes", text: "Common Mistakes in Open-to-Buy Calculations" },
     {
       type: "list",
       items: [
-        "Mixing retail and cost values in the same calculation.",
-        "Forgetting planned markdowns, which leaves the plan short of stock.",
-        "Leaving out orders that are placed but not yet delivered.",
-        "Setting open-to-buy once per season and not updating it with actual sales.",
-        "Calculating one total for the season instead of by month and category.",
+        "Mixing retail value and cost in one calculation.",
+        "Leaving out markdowns, which makes the budget too low.",
+        "Entering an order in the month it was placed instead of the month it arrives.",
+        "Leaving out orders that have not arrived, which leads to buying the same stock twice.",
+        "Calculating the budget once before the season and not updating it with actual sales.",
       ],
     },
   ],
@@ -1370,30 +1346,25 @@ const openToBuyCalculator: CalculatorPage = {
   faq: [
     {
       question: "What is the open-to-buy formula?",
-      answer:
-        "Open-to-buy equals planned sales plus planned markdowns plus planned closing stock, minus opening stock and stock on order. The result is the budget still available for new orders in the period. All inputs should use the same valuation.",
+      answer: "Open-to-buy equals planned sales plus planned markdowns plus planned closing stock, minus opening stock and stock on order. The result is the budget still available for new orders. All items must be on the same basis, retail value or cost.",
     },
     {
       question: "How do you calculate open to buy at retail or at cost?",
-      answer:
-        "Use the same formula and keep every input on one basis. At retail, markdowns are the value of price reductions; at cost, convert sales and stock using your cost-to-retail ratio. Buyers often plan at retail and place orders at cost, so the conversion must be agreed.",
+      answer: "Work at retail value first, because sales and markdowns are planned that way. Then remove VAT if prices include it and multiply by 1 minus the planned intake margin. With a 60% margin, 100 at retail value is 40 at cost.",
+    },
+    {
+      question: "Can I calculate open-to-buy for one month?",
+      answer: "Yes. Remove the other months, open the second tab and type in the closing stock you need. The calculator then shows the budget for that single month.",
     },
     {
       question: "What does a negative open-to-buy mean?",
-      answer:
-        "It means the stock you have and have ordered already exceeds what the period needs. Instead of buying more, look at cancelling or delaying orders, moving stock between channels or planning markdowns earlier.",
-    },
-    {
-      question: "How often should open-to-buy be updated?",
-      answer:
-        "I update it at least monthly and weekly during the peak buying period. Each update replaces planned figures with actual sales, markdowns and receipts, so the remaining budget stays realistic.",
+      answer: "The stock you have and have ordered is higher than the month needs. Check the data, then move, reduce or cancel deliveries before you plan markdowns. The excess also lowers the budget of the following months.",
     },
   ],
   relatedPostKey: "open-to-buy",
   seo: {
-    title: "Open-to-Buy Calculator: Formula and Example",
-    description:
-      "Free open-to-buy calculator for retail buyers: planned sales, markdowns and closing stock minus opening stock and orders. Formula and worked example.",
+    title: "Open-to-Buy Calculator: Budget by Month, Retail and Cost",
+    description: "Free open-to-buy calculator for up to 12 months: paste your plan from Excel and get the buying budget by month at retail value and at cost.",
   },
 };
 

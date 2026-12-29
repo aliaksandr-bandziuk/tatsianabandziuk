@@ -139,7 +139,7 @@ export type CaseStudy = {
  * - likeForLike: no labels; LikeForLikeCalculator.tsx takes its texts from likeForLikeText.ts (articles only, no page)
  * - abcXyz: no labels; AbcXyzTool.tsx takes its texts from abcXyzText.ts (articles only, no page)
  * - wssi: no labels; WssiPlanner.tsx takes its texts from wssiText.ts (articles only, no page)
- * - openToBuy: inputs sales, markdowns, endStock, openingStock, onOrder · results otb
+ * - openToBuy: no labels; OpenToBuyPlanner.tsx takes its texts from openToBuyText.ts
  */
 export type CalculatorKind =
   "marginMarkup" | "sellThrough" | "gmroi" | "stockTurn" | "openToBuy" | "channelStock" | "retailCalendar" | "likeForLike" | "abcXyz" | "wssi";

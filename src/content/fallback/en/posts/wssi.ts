@@ -171,7 +171,7 @@ export const post: Post = {
         { cells: ["Weekly trading report", "What happened last week?", "Back", "Last week"] },
       ],
     },
-    { type: "p", text: "Open to buy is one result of the WSSI. For a quick check of a single month use the [open-to-buy calculator](tool:open-to-buy-calculator). The [weekly trading report](post:weekly-trading-report) supplies the actual figures for the WSSI." },
+    { type: "p", text: "Open to buy is one result of the WSSI. For the budget by month use the [open-to-buy calculator](tool:open-to-buy-calculator). The [weekly trading report](post:weekly-trading-report) supplies the actual figures for the WSSI." },
     { type: "h2", id: "wssi-mistakes", text: "Common Mistakes in a WSSI" },
     {
       type: "list",
