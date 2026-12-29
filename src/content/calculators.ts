@@ -16,6 +16,8 @@ export const CALCULATOR_FIELDS: Record<CalculatorKind, { inputs: Field[]; result
   marginMarkup: { inputs: [], results: [] },
   // Own component (RetailCalendar.tsx): the dates come from retailCalendar.ts.
   retailCalendar: { inputs: [], results: [] },
+  // Own component (LikeForLikeCalculator.tsx): the formula is likeForLike below, the texts are in likeForLikeText.ts.
+  likeForLike: { inputs: [], results: [] },
   sellThrough: {
     inputs: [
       { id: "opening", initial: 200 },
@@ -172,3 +174,36 @@ export function averageStock(balances: number[]): number | null {
 
 /** Days of stock of US clothing and accessories stores by year, 1993–2025 (Census Bureau via FRED), without 2020. */
 export const STOCK_DAYS_RANGE: [number, number] = [118, 143];
+
+export type StoreStatus = "comparable" | "resized" | "opened" | "closed";
+export type StoreRow = { before: number; now: number; status: StoreStatus };
+
+/**
+ * Like-for-like growth of a list of stores (or groups of stores), plus what each group adds to
+ * total growth, in points of last year's total. `price` is price growth as a share, 0.02 = 2%.
+ * Null when a number is missing or negative, or when there are no comparable sales last year.
+ */
+export function likeForLike(rows: StoreRow[], resizedCount: boolean, price: number) {
+  if (rows.some((r) => !(r.before >= 0) || !(r.now >= 0)) || !(price > -1)) return null;
+  const sum = (pick: (r: StoreRow) => boolean) =>
+    rows.filter(pick).reduce((t, r) => ({ before: t.before + r.before, now: t.now + r.now }), { before: 0, now: 0 });
+  const all = sum(() => true);
+  const base = sum((r) => r.status === "comparable" || (resizedCount && r.status === "resized"));
+  if (base.before === 0 || all.before === 0) return null;
+  const lfl = base.now / base.before - 1;
+  const points = (pick: (r: StoreRow) => boolean) => {
+    const t = sum(pick);
+    return (t.now - t.before) / all.before;
+  };
+  return {
+    lfl,
+    total: all.now / all.before - 1,
+    real: (1 + lfl) / (1 + price) - 1,
+    points: {
+      comparable: points((r) => r.status === "comparable"),
+      resized: points((r) => r.status === "resized"),
+      opened: points((r) => r.status === "opened"),
+      closed: points((r) => r.status === "closed"),
+    },
+  };
+}

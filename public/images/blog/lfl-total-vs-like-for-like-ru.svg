@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 478" width="660" height="478" role="img" aria-label="Общий рост продаж и рост LFL. LPP, салоны: +22% / +2,3%; Henderson: +14,8% / +3,2%; Gap: +2% / +3%; Primark: +2% / −2,6%; M&amp;S, одежда и дом: −7,7% / −7,5%">
+<rect width="660" height="478" fill="#faf8f4"/>
+<text x="28.0" y="36.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#17181c" text-anchor="start">Общий рост продаж и рост LFL</text>
+<text x="28.0" y="58.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#4f5a53" text-anchor="start">Последний полный финансовый год, периоды разные</text>
+<rect x="28" y="74" width="14" height="14" rx="3" fill="#8fc4b4"/>
+<text x="50.0" y="86.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#17181c" text-anchor="start">Все продажи</text>
+<rect x="200" y="74" width="14" height="14" rx="3" fill="#0f5c4a"/>
+<text x="222.0" y="86.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#17181c" text-anchor="start">Продажи LFL</text>
+<line x1="330" y1="104" x2="330" y2="446" stroke="#9aa39d"/>
+<text x="28.0" y="147.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#17181c" text-anchor="start">LPP, салоны</text>
+<rect x="330.0" y="114" width="264.0" height="24" rx="3" fill="#8fc4b4"/>
+<text x="602.0" y="131.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">+22%</text>
+<rect x="330.0" y="142" width="27.6" height="24" rx="3" fill="#0f5c4a"/>
+<text x="365.6" y="159.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">+2,3%</text>
+<text x="28.0" y="215.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#17181c" text-anchor="start">Henderson</text>
+<rect x="330.0" y="182" width="177.6" height="24" rx="3" fill="#8fc4b4"/>
+<text x="515.6" y="199.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">+14,8%</text>
+<rect x="330.0" y="210" width="38.4" height="24" rx="3" fill="#0f5c4a"/>
+<text x="376.4" y="227.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">+3,2%</text>
+<text x="28.0" y="283.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#17181c" text-anchor="start">Gap</text>
+<rect x="330.0" y="250" width="24.0" height="24" rx="3" fill="#8fc4b4"/>
+<text x="362.0" y="267.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">+2%</text>
+<rect x="330.0" y="278" width="36.0" height="24" rx="3" fill="#0f5c4a"/>
+<text x="374.0" y="295.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">+3%</text>
+<text x="28.0" y="351.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#17181c" text-anchor="start">Primark</text>
+<rect x="330.0" y="318" width="24.0" height="24" rx="3" fill="#8fc4b4"/>
+<text x="362.0" y="335.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">+2%</text>
+<rect x="298.8" y="346" width="31.2" height="24" rx="3" fill="#0f5c4a"/>
+<text x="290.8" y="363.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="end">−2,6%</text>
+<text x="28.0" y="419.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#17181c" text-anchor="start">M&amp;S, одежда и дом</text>
+<rect x="237.6" y="386" width="92.4" height="24" rx="3" fill="#8fc4b4"/>
+<text x="229.6" y="403.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="end">−7,7%</text>
+<rect x="240.0" y="414" width="90.0" height="24" rx="3" fill="#0f5c4a"/>
+<text x="232.0" y="431.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="end">−7,5%</text>
+<text x="330.0" y="466.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="middle">0%</text>
+</svg>

@@ -1,5 +1,6 @@
 import type { Post } from "../../../types";
 import { post as sellThroughRate } from "./sell-through-rate";
+import { post as likeForLike } from "./like-for-like-dax";
 import { post as openToBuy } from "./open-to-buy";
 import { post as rowLevelSecurity } from "./row-level-security";
 import { post as daxMeasures } from "./dax-measures";
@@ -20,6 +21,7 @@ import { post as buyerAndCategoryManager } from "./buyer-and-category-manager";
 /** Articles in this language, newest first by date (the blog sorts by date). */
 export const posts: Post[] = [
   sellThroughRate,
+  likeForLike,
   openToBuy,
   rowLevelSecurity,
   daxMeasures,

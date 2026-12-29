@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 472" width="720" height="472" role="img" aria-label="Пять магазинов и двенадцать месяцев, прошлый год над этим. Месяц входит в LFL, только если магазин работал в нём в обоих годах: двенадцать, шесть, ноль, пять и одиннадцать месяцев.">
+<rect width="720" height="472" fill="#faf8f4"/>
+<text x="28.0" y="36.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#17181c" text-anchor="start">Какие месяцы магазина входят в LFL</text>
+<text x="28.0" y="58.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#4f5a53" text-anchor="start">Верхняя строка: прошлый год. Нижняя: этот год.</text>
+<rect x="28" y="74" width="14" height="14" rx="3" fill="#0f5c4a"/>
+<text x="50.0" y="86.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#17181c" text-anchor="start">Входит в LFL</text>
+<rect x="172" y="74" width="14" height="14" rx="3" fill="#8fc4b4"/>
+<text x="194.0" y="86.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#17181c" text-anchor="start">Открыт, но не входит</text>
+<rect x="380" y="74" width="14" height="14" rx="3" fill="#faf8f4" stroke="#b9c2bb"/>
+<text x="402.0" y="86.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#17181c" text-anchor="start">Не работает</text>
+<text x="214.0" y="116.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#4f5a53" text-anchor="middle">Я</text>
+<text x="255.0" y="116.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#4f5a53" text-anchor="middle">Ф</text>
+<text x="296.0" y="116.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#4f5a53" text-anchor="middle">М</text>
+<text x="337.0" y="116.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#4f5a53" text-anchor="middle">А</text>
+<text x="378.0" y="116.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#4f5a53" text-anchor="middle">М</text>
+<text x="419.0" y="116.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#4f5a53" text-anchor="middle">И</text>
+<text x="460.0" y="116.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#4f5a53" text-anchor="middle">И</text>
+<text x="501.0" y="116.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#4f5a53" text-anchor="middle">А</text>
+<text x="542.0" y="116.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#4f5a53" text-anchor="middle">С</text>
+<text x="583.0" y="116.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#4f5a53" text-anchor="middle">О</text>
+<text x="624.0" y="116.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#4f5a53" text-anchor="middle">Н</text>
+<text x="665.0" y="116.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#4f5a53" text-anchor="middle">Д</text>
+<text x="28.0" y="156.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">Работает всё время</text>
+<rect x="196" y="126" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="237" y="126" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="278" y="126" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="319" y="126" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="360" y="126" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="401" y="126" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="442" y="126" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="483" y="126" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="524" y="126" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="565" y="126" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="606" y="126" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="647" y="126" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="196" y="151" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="237" y="151" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="278" y="151" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="319" y="151" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="360" y="151" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="401" y="151" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="442" y="151" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="483" y="151" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="524" y="151" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="565" y="151" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="606" y="151" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="647" y="151" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<text x="28.0" y="213.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">Открыт в июле</text>
+<text x="28.0" y="231.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">прошлого года</text>
+<rect x="196" y="192" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="237" y="192" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="278" y="192" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="319" y="192" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="360" y="192" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="401" y="192" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="442" y="192" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="483" y="192" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="524" y="192" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="565" y="192" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="606" y="192" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="647" y="192" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="196" y="217" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<rect x="237" y="217" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<rect x="278" y="217" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<rect x="319" y="217" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<rect x="360" y="217" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<rect x="401" y="217" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<rect x="442" y="217" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="483" y="217" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="524" y="217" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="565" y="217" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="606" y="217" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="647" y="217" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<text x="28.0" y="279.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">Открыт в апреле</text>
+<text x="28.0" y="297.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">этого года</text>
+<rect x="196" y="258" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="237" y="258" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="278" y="258" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="319" y="258" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="360" y="258" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="401" y="258" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="442" y="258" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="483" y="258" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="524" y="258" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="565" y="258" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="606" y="258" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="647" y="258" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="196" y="283" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="237" y="283" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="278" y="283" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="319" y="283" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<rect x="360" y="283" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<rect x="401" y="283" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<rect x="442" y="283" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<rect x="483" y="283" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<rect x="524" y="283" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<rect x="565" y="283" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<rect x="606" y="283" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<rect x="647" y="283" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<text x="28.0" y="354.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">Закрыт в конце мая</text>
+<rect x="196" y="324" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="237" y="324" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="278" y="324" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="319" y="324" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="360" y="324" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="401" y="324" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<rect x="442" y="324" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<rect x="483" y="324" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<rect x="524" y="324" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<rect x="565" y="324" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<rect x="606" y="324" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<rect x="647" y="324" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<rect x="196" y="349" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="237" y="349" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="278" y="349" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="319" y="349" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="360" y="349" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="401" y="349" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="442" y="349" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="483" y="349" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="524" y="349" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="565" y="349" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="606" y="349" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="647" y="349" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<text x="28.0" y="420.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">Ремонт в сентябре</text>
+<rect x="196" y="390" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="237" y="390" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="278" y="390" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="319" y="390" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="360" y="390" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="401" y="390" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="442" y="390" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="483" y="390" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="524" y="390" width="37" height="21" rx="4" fill="#8fc4b4"/>
+<rect x="565" y="390" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="606" y="390" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="647" y="390" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="196" y="415" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="237" y="415" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="278" y="415" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="319" y="415" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="360" y="415" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="401" y="415" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="442" y="415" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="483" y="415" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="524" y="415" width="37" height="21" rx="4" fill="#faf8f4" stroke="#d8d3c8"/>
+<rect x="565" y="415" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="606" y="415" width="37" height="21" rx="4" fill="#0f5c4a"/>
+<rect x="647" y="415" width="37" height="21" rx="4" fill="#0f5c4a"/>
+</svg>

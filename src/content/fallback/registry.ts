@@ -247,7 +247,11 @@ export const POSTS: PostPlan[] = [
     category: "power-bi",
     serviceKey: "power-bi-dashboards",
     cover: "lines",
-    slugs: { en: "like-for-like-sales-dax" },
+    slugs: {
+      en: "like-for-like-sales-dax",
+      pl: "sprzedaz-lfl",
+      ru: "lfl-prodazhi",
+    },
   },
   {
     key: "retail-calendar-454",

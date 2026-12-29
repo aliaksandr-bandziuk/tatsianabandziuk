@@ -15,7 +15,7 @@ import { pl } from "../src/content/fallback/pl";
 import { ru } from "../src/content/fallback/ru";
 import { CALCULATORS, CASE_SLUGS, CATEGORY_SLUGS, POSTS, SERVICE_SLUGS } from "../src/content/fallback/registry";
 import { dayToIso, lastYear, retailWeek, weeksInYear, yearStart } from "../src/content/retailCalendar";
-import { averageStock, CALCULATOR_FIELDS, solveMargin, type MarginInput } from "../src/content/calculators";
+import { averageStock, CALCULATOR_FIELDS, likeForLike, type StoreRow, solveMargin, type MarginInput } from "../src/content/calculators";
 import type { AccentHeading, Locale, SiteContent } from "../src/content/types";
 
 const errors: string[] = [];
@@ -110,6 +110,24 @@ for (const patch of [{ mode: "priceFromMargin", targetMargin: 100 }, { cost: NaN
   const at = (over: Record<string, number>) => CALCULATOR_FIELDS.channelStock.results.map((r) => r.compute({ opening: 200, sellIn: 1000, sellOut: 720, weeks: 12, ...over }));
   if (at({}).join() !== "480,8,0.6,0.72") err(`channel stock calculator: ${at({}).join()}`);
   if (at({ sellOut: 1300 }).slice(0, 3).some((n) => n !== null)) err("channel stock calculator accepts sell-out above the available stock");
+}
+
+/** Known answers for the like-for-like calculator: the chain used as the example in the three articles. */
+{
+  const chain: StoreRow[] = [
+    { before: 1000, now: 1030, status: "comparable" },
+    { before: 200, now: 260, status: "resized" },
+    { before: 90, now: 210, status: "opened" },
+    { before: 0, now: 180, status: "opened" },
+    { before: 110, now: 30, status: "closed" },
+  ];
+  const pct = (n?: number) => ((n ?? NaN) * 100).toFixed(1);
+  const strict = likeForLike(chain, false, 0.02);
+  const wide = likeForLike(chain, true, 0);
+  const p = strict?.points;
+  if ([pct(strict?.lfl), pct(strict?.total), pct(strict?.real), pct(wide?.lfl)].join() !== "3.0,22.1,1.0,7.5") err(`like-for-like calculator: ${pct(strict?.lfl)}, ${pct(strict?.total)}, ${pct(strict?.real)}, ${pct(wide?.lfl)}`);
+  if ([p?.comparable, p?.resized, p?.opened, p?.closed].map(pct).join() !== "2.1,4.3,21.4,-5.7") err("like-for-like calculator: contributions differ from the articles");
+  if (likeForLike([{ before: 0, now: 5, status: "opened" }], false, 0) || likeForLike([{ before: NaN, now: 5, status: "comparable" }], false, 0)) err("like-for-like calculator accepts impossible input");
 }
 
 /** The 4-5-4 calendar: dates printed in the article, 53-week years, and both ways to pick last year's week. */

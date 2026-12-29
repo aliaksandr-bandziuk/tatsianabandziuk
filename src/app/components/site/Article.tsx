@@ -15,6 +15,7 @@ import {
 import { ArticleCurve } from "./Charts";
 import Calculator from "./Calculator";
 import MarginCalculator from "./MarginCalculator";
+import LikeForLikeCalculator from "./LikeForLikeCalculator";
 import RetailCalendar from "./RetailCalendar";
 import StockTurnCalculator from "./StockTurnCalculator";
 import VideoEmbed from "./VideoEmbed";
@@ -152,6 +153,13 @@ export async function ArticleBody({
               <div key={i}>
                 {b.kind === "marginMarkup" ? (
                   <MarginCalculator
+                    title={b.title}
+                    note={b.note}
+                    hint={ui.calculatorHint}
+                    lang={lang}
+                  />
+                ) : b.kind === "likeForLike" ? (
+                  <LikeForLikeCalculator
                     title={b.title}
                     note={b.note}
                     hint={ui.calculatorHint}

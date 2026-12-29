@@ -581,3 +581,14 @@ timestamp,endpoint,cache_name,tasks,cost_usd
 2026-12-28T14:02:55.886Z,/v3/serp/google/organic/live/advanced,calserp-us-4-5-4-calendar-2027-2026-12-28,1,0.00615
 2026-12-28T14:03:09.742Z,/v3/serp/google/organic/live/advanced,calserp-us-retail-calendar-2026-2026-12-28,1,0.00615
 2026-12-28T14:03:18.504Z,/v3/serp/google/organic/live/advanced,calserp-us-4-4-5-calendar-power-bi-2026-12-28,1,0.00615
+2026-12-28T14:56:54.626Z,/v3/keywords_data/google_ads/search_volume/live,lflvol-us-2026-12-28,1,0.09
+2026-12-28T14:56:56.612Z,/v3/keywords_data/google_ads/search_volume/live,lflvol-uk-2026-12-28,1,0.09
+2026-12-28T14:56:59.085Z,/v3/keywords_data/google_ads/search_volume/live,lflvol-pl-2026-12-28,1,0.09
+2026-12-28T14:57:01.701Z,/v3/keywords_data/google_ads/search_volume/live,lflvol-kz-2026-12-28,1,0.09
+2026-12-28T14:57:04.520Z,/v3/keywords_data/google_ads/search_volume/live,lflvol-ua-2026-12-28,1,0.09
+2026-12-28T14:57:11.562Z,/v3/serp/google/organic/live/advanced,lflserp-uk-like-for-like-sales-2026-12-28,1,0.00615
+2026-12-28T14:57:15.493Z,/v3/serp/google/organic/live/advanced,lflserp-us-same-store-sales-2026-12-28,1,0.00615
+2026-12-28T14:57:29.077Z,/v3/serp/google/organic/live/advanced,lflserp-uk-how-to-calculate-like-for-like-sales-2026-12-28,1,0.00615
+2026-12-28T14:57:32.125Z,/v3/serp/google/organic/live/advanced,lflserp-us-comp-sales-2026-12-28,1,0.006
+2026-12-28T14:57:40.455Z,/v3/serp/google/organic/live/advanced,lflserp-pl-sprzedaż-lfl-2026-12-28,1,0.00615
+2026-12-28T14:57:44.092Z,/v3/serp/google/organic/live/advanced,lflserp-kz-lfl-продажи-2026-12-28,1,0.00615
