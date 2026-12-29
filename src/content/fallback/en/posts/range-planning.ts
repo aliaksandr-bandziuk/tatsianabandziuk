@@ -89,7 +89,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "The third is the spread across price tiers. The core tier normally carries most of the sales. If the entry or top tier holds more options than its sales share justifies, the range is overbuilt there. I cover how to read this in more detail in my article on retail price architecture.",
+      text: "The third is the spread across price tiers. The core tier normally carries most of the sales. If the entry or top tier holds more options than its sales share justifies, the range is overbuilt there. I cover how to read this in more detail in my article on [retail price architecture](post:price-architecture).",
     },
     { type: "h2", id: "range-plan-template", text: "Range Plan Template Structure" },
     {
@@ -133,7 +133,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "The order matters. If assortment decisions are made while the range is still moving, store plans have to be redone after every range review. I cover the next stage in my article on the assortment planning process, and the budget side in the article on open-to-buy.",
+      text: "The order matters. If assortment decisions are made while the range is still moving, store plans have to be redone after every range review. I cover the next stage in my article on the [assortment planning process](post:assortment-process), and the budget side in the article on [open-to-buy](post:open-to-buy).",
     },
     {
       type: "p",

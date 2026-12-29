@@ -4,6 +4,7 @@ import { useId, useMemo, useState } from "react";
 import { likeForLike, type StoreStatus } from "@/content/calculators";
 import { LIKE_FOR_LIKE_TEXT } from "@/content/likeForLikeText";
 import { LOCALE, parse } from "./Calculator";
+import ResultValue from "./ResultValue";
 import s from "./calculator.module.scss";
 
 type Row = { id: number; name: string; before: string; now: string; status: StoreStatus };
@@ -57,7 +58,7 @@ export default function LikeForLikeCalculator({ title, note, hint, lang }: Props
         <span key={label} className={s.result}>
           <span className={s.addr}>B{from + i}</span>
           <span className={s.label}>{label}</span>
-          <strong>{value}</strong>
+          <ResultValue value={value} lang={lang} />
         </span>
       ))}
     </output>

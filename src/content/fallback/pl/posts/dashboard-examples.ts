@@ -173,6 +173,10 @@ DIVIDE (
     },
     {
       type: "p",
+      text: "Przed przekazaniem raportu zespołowi warto sprawdzić go z checklistą dashboardu KPI. Checklista jest wśród [darmowych szablonów](page:free-templates).",
+    },
+    {
+      type: "p",
       text: "Jeśli chcesz uporządkować raport sprzedaży w Power BI dla swojego zespołu, umów konsultację – odpowiadam w ciągu jednego dnia roboczego.",
     },
   ],

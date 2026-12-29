@@ -159,7 +159,7 @@ DIVIDE ( [Marża], [Sprzedaż netto] )`,
     },
     {
       type: "p",
-      text: "Marża procentowa kategorii liczona tą miarą jest automatycznie ważona sprzedażą, bo powstaje z sum, a nie ze średniej z marż modeli. To główny powód, dla którego nie liczę marży w kolumnie obliczeniowej. Różnicę między marżą a narzutem i marżę po obniżkach opisuję szerzej w osobnym artykule o marży i narzucie.",
+      text: "Marża procentowa kategorii liczona tą miarą jest automatycznie ważona sprzedażą, bo powstaje z sum, a nie ze średniej z marż modeli. To główny powód, dla którego nie liczę marży w kolumnie obliczeniowej. Różnicę między marżą a narzutem i marżę po obniżkach opisuję szerzej w osobnym artykule o [marży i narzucie](post:markup-vs-margin).",
     },
     { type: "h2", id: "sprawdzenie-miar-dax-w-excelu", text: "Jak sprawdzić miary DAX w Excelu" },
     {

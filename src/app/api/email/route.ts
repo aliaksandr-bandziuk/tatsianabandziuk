@@ -74,7 +74,8 @@ export async function POST(request: NextRequest) {
     if (data.kind === "templates" || data.kind === "waitlist") {
       await transport.sendMail(templatesMail(data.kind, pageLanguage(data.language, data.currentPage), data.email, process.env.EMAIL_USER!, process.env.EMAIL_TO || process.env.EMAIL_USER!));
     }
-    return NextResponse.json({ message: "Email sent" });
+    // `accepted` is missing in the silent answer to a bot, so spam is not counted as a lead.
+    return NextResponse.json({ message: "Email sent", accepted: true });
   } catch (err) {
     // Logged, not returned: SMTP errors can carry server and account details.
     console.error("[api/email] send failed:", err);

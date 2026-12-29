@@ -68,7 +68,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "Sell-through, rotację zapasów i różnice w definicjach sell-through między działami opisuję w osobnych artykułach na tym blogu. Tutaj skupię się na wskaźniku, który łączy marżę i zapas w jedną liczbę.",
+      text: "[Sell-through](post:sell-through-rate), [rotację zapasów](post:inventory-turnover) i [różnice w definicjach sell-through](post:sell-in-sell-through) między działami opisuję w osobnych artykułach na tym blogu. Tutaj skupię się na wskaźniku, który łączy marżę i zapas w jedną liczbę.",
     },
     { type: "h2", id: "jak-obliczyc-gmroi", text: "Jak obliczyć GMROI – zwrot z zapasu w marży brutto" },
     { type: "formula", text: "GMROI = marża brutto w okresie ÷ przeciętny zapas w cenach zakupu" },

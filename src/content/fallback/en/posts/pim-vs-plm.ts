@@ -122,7 +122,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "Three practical steps make the split work. First, an attribute dictionary: one agreed list of values for colour, fit, category and the rest, which I describe in my article on product attributes. Second, validation rules at entry in PLM, so a missing composition is caught when the style is created rather than when the product page goes live. Third, a data quality dashboard that shows completeness by season, category and market, so the gaps are visible before a launch date rather than after it.",
+      text: "Three practical steps make the split work. First, an attribute dictionary: one agreed list of values for colour, fit, category and the rest, which I describe in my article on [product attributes](post:product-attributes). Second, validation rules at entry in PLM, so a missing composition is caught when the style is created rather than when the product page goes live. Third, a data quality dashboard that shows completeness by season, category and market, so the gaps are visible before a launch date rather than after it.",
     },
     {
       type: "p",

@@ -149,7 +149,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "Wynagrodzenie na tym stanowisku zależy od miasta, wielkości firmy i poziomu doświadczenia, więc nie da się go podać jedną liczbą. Więcej o rolach w dziale handlowym, w tym o różnicy między kupcem, merchandiserem i category managerem, piszę w artykule o tym, jak zostać analitykiem w handlu i modzie.",
+      text: "Wynagrodzenie na tym stanowisku zależy od miasta, wielkości firmy i poziomu doświadczenia, więc nie da się go podać jedną liczbą. Więcej o rolach w dziale handlowym, w tym o różnicy między kupcem, merchandiserem i category managerem, piszę w artykule o tym, [jak zostać analitykiem w handlu i modzie](post:become-retail-analyst).",
     },
     { type: "h2", id: "category-management-a-planowanie-asortymentu", text: "Category management a planowanie asortymentu" },
     {
@@ -173,7 +173,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "W praktyce najlepiej działa połączenie obu podejść w jednym modelu danych: plan kategorii wyznacza budżet i cele, plan asortymentu rozpisuje je na modele, a karta wyników co tydzień porównuje realizację z planem. Narzędzia, które pomagają na każdym etapie, opisuję w osobnych artykułach: analiza ABC XYZ przy ocenie kategorii, wskaźnik rotacji zapasów i sell-through przy karcie wyników, a krzywa rozmiarów przy zakupie.",
+      text: "W praktyce najlepiej działa połączenie obu podejść w jednym modelu danych: plan kategorii wyznacza budżet i cele, plan asortymentu rozpisuje je na modele, a karta wyników co tydzień porównuje realizację z planem. Narzędzia, które pomagają na każdym etapie, opisuję w osobnych artykułach: [analiza ABC XYZ](post:abc-xyz) przy ocenie kategorii, [wskaźnik rotacji zapasów](post:inventory-turnover) i [sell-through](post:sell-through-rate) przy karcie wyników, a [krzywa rozmiarów](post:size-curve) przy zakupie.",
     },
     {
       type: "p",

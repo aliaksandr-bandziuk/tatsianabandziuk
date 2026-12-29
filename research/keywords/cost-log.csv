@@ -602,3 +602,14 @@ timestamp,endpoint,cache_name,tasks,cost_usd
 2026-12-29T09:40:00.160Z,/v3/serp/google/organic/live/advanced,mabcserp-pl-narzut-2026-12-29,1,0.00615
 2026-12-29T09:40:11.675Z,/v3/serp/google/organic/live/advanced,mabcserp-pl-analiza-abc-xyz-2026-12-29,1,0.00615
 2026-12-29T09:40:15.269Z,/v3/serp/google/organic/live/advanced,mabcserp-pl-analiza-abc-w-excelu-2026-12-29,1,0.00615
+2026-12-29T10:34:25.554Z,/v3/keywords_data/google_ads/search_volume/live,wssivol-uk-2026-12-29,1,0.09
+2026-12-29T10:34:28.400Z,/v3/keywords_data/google_ads/search_volume/live,wssivol-us-2026-12-29,1,0.09
+2026-12-29T10:34:32.896Z,/v3/serp/google/organic/live/advanced,wssiserp-uk-wssi-2026-12-29,1,0.00615
+2026-12-29T10:34:54.012Z,/v3/serp/google/organic/live/advanced,wssiserp-us-wssi-2026-12-29,1,0.00615
+2026-12-29T10:35:13.226Z,/v3/serp/google/organic/live/advanced,wssiserp-uk-how-to-create-a-wssi-2026-12-29,1,0
+2026-12-29T10:35:19.100Z,/v3/serp/google/organic/live/advanced,wssiserp-uk-wssi-template-excel-2026-12-29,1,0.00615
+2026-12-29T11:21:19.647Z,/v3/keywords_data/google_ads/search_volume/live,wssivol-pl-2026-12-29,1,0.09
+2026-12-29T11:21:22.534Z,/v3/keywords_data/google_ads/search_volume/live,wssivol-kz-2026-12-29,1,0.09
+2026-12-29T11:21:42.912Z,/v3/serp/google/organic/live/advanced,wssiserp-pl-plan-sprzedaży-i-zapasów-2026-12-29,1,0.004
+2026-12-29T11:21:57.563Z,/v3/serp/google/organic/live/advanced,wssiserp-pl-planowanie-zakupów-w-handlu-2026-12-29,1,0.004
+2026-12-29T11:22:04.100Z,/v3/serp/google/organic/live/advanced,wssiserp-kz-план-закупок-товара-в-excel-2026-12-29,1,0.00415

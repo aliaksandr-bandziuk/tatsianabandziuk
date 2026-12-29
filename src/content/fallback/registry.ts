@@ -214,6 +214,17 @@ export const POSTS: PostPlan[] = [
     },
   },
   {
+    key: "wssi",
+    category: "excel",
+    serviceKey: "excel-retail-planning-models",
+    cover: "table",
+    slugs: {
+      en: "wssi-weekly-sales-stock-intake",
+      pl: "plan-sprzedazy-zapasow-i-dostaw",
+      ru: "plan-zakupok-po-nedelyam",
+    },
+  },
+  {
     key: "row-level-security",
     category: "power-bi",
     serviceKey: "power-bi-dashboards",

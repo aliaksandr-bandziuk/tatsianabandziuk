@@ -10,6 +10,7 @@ import {
 } from "react";
 import { useFormGuard } from "@/app/components/forms/FormGuard/useFormGuard";
 import type { Ui } from "@/content/types";
+import { track } from "@/lib/track";
 import s from "./forms.module.scss";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -102,13 +103,16 @@ function Addr({ wide, stack }: { wide: string; stack?: string }) {
 type Channel = "email" | "whatsapp" | "phone";
 const CHANNELS: Channel[] = ["email", "whatsapp", "phone"];
 
-async function send(body: Record<string, unknown>) {
+/** True when the message was really delivered: only then the event is counted. */
+async function send(body: Record<string, unknown>): Promise<boolean> {
   const res = await fetch("/api/email", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ ...body, currentPage: window.location.pathname }),
   });
   if (!res.ok) throw new Error(String(res.status));
+  const answer = await res.json().catch(() => null);
+  return answer?.accepted === true;
 }
 
 type ContactProps = {
@@ -160,7 +164,8 @@ export function ContactForm({ lang, form, submitLabel, thanks }: ContactProps) {
     }
     setStatus("sending");
     try {
-      await send({ kind: "contact", ...data, ...guardFields() });
+      const accepted = await send({ kind: "contact", ...data, ...guardFields() });
+      if (accepted) track("generate_lead", { contact_channel: channel, form_language: lang });
       setStatus("sent");
     } catch {
       setStatus("error");
@@ -362,7 +367,8 @@ export function EmailSignup({ kind, form, button, note, thanks }: SignupProps) {
     setError("");
     setStatus("sending");
     try {
-      await send({ kind, email: value, ...guardFields() });
+      const accepted = await send({ kind, email: value, ...guardFields() });
+      if (accepted) track(kind === "templates" ? "template_request" : "waitlist_join");
       setStatus("sent");
     } catch {
       setStatus("error");

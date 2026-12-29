@@ -20,6 +20,8 @@ export const CALCULATOR_FIELDS: Record<CalculatorKind, { inputs: Field[]; result
   likeForLike: { inputs: [], results: [] },
   // Own component (AbcXyzTool.tsx): the classes come from abcXyz below, the texts are in abcXyzText.ts.
   abcXyz: { inputs: [], results: [] },
+  // Own component (WssiPlanner.tsx): the grid is computed by wssi below, the texts are in wssiText.ts.
+  wssi: { inputs: [], results: [] },
   sellThrough: {
     inputs: [
       { id: "opening", initial: 200 },
@@ -246,5 +248,51 @@ export function abcXyz(rows: AbcXyzRow[], limits: AbcXyzLimits): AbcXyzItem[] {
       cv,
       xyz: cv === null ? null : cv <= limits.x ? "X" : cv <= limits.y ? "Y" : "Z",
     };
+  });
+}
+
+/* ---------- WSSI planner ---------- */
+
+/** One week: planned sales (with markdowns if the plan is in value) and intake already on order. */
+export type WssiWeek = { sales: number; intake: number };
+/**
+ * `trend`: 0.9 = trading at 90% of plan. `after`: planned weekly sales once the grid ends, 0 for a range that ends.
+ * `first`: the first week (from 1) whose intake can still be changed; earlier deliveries are already on the way.
+ */
+export type WssiInput = { opening: number; trend: number; target: number; after: number; first: number; weeks: WssiWeek[] };
+export type WssiRow = {
+  sales: number;
+  closing: number;
+  /** Full and part weeks of coming sales the closing stock lasts. `open`: it outlasts every week with sales. */
+  cover: number;
+  open: boolean;
+  /** What to add to (+) or take out of (−) the intake of the week to end it on target cover. */
+  change: number;
+  /** Stock above target after all the changes: more than cancelling can remove. */
+  excess: number;
+};
+
+export function wssi({ opening, trend, target, after, first, weeks }: WssiInput): WssiRow[] {
+  const sales = weeks.map((w) => w.sales * trend);
+  const at = (i: number) => (i < sales.length ? sales[i] : after * trend);
+  let stock = opening;
+  let steered = opening;
+  return weeks.map((w, i) => {
+    stock += w.intake - sales[i];
+    let left = Math.max(stock, 0);
+    let cover = 0;
+    let j = i + 1;
+    while (left > 1e-9 && (j < sales.length || after * trend > 0) && cover < 520) {
+      const next = at(j++);
+      const part = next > 0 ? Math.min(1, left / next) : 1;
+      cover += part;
+      left -= next * part;
+    }
+    let wanted = 0;
+    for (let k = 0; k < Math.ceil(target); k++) wanted += at(i + 1 + k) * Math.min(1, target - k);
+    const intake = i + 1 < first ? w.intake : Math.max(0, wanted + sales[i] - steered);
+    // Not below zero: a sale missed for lack of stock does not have to be bought in later.
+    steered = Math.max(0, steered + intake - sales[i]);
+    return { sales: sales[i], closing: stock, cover, open: left > 1e-9, change: intake - w.intake, excess: Math.max(0, steered - wanted) };
   });
 }

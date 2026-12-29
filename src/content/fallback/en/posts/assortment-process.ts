@@ -31,7 +31,7 @@ export const post: Post = {
     {
       type: "list",
       items: [
-        "Merchandise planning sets the financial frame: sales, margin, stock and open-to-buy by month and category. Its output is money, usually at retail value.",
+        "Merchandise planning sets the financial frame: sales, margin, stock and open-to-buy by month and category. Its output is money, usually at retail value, and the person who owns it is the [merchandise planner](post:merchandise-planner-career).",
         "Assortment planning fills that frame with products: how many options, at which prices, in what depth and for which stores. Its output is a range plan, often called a line plan or range architecture.",
         "Category management is an organisational model: each category is run as a business unit with an owner who is accountable for its range, pricing, promotion, space and results.",
       ],
@@ -121,7 +121,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "The last point is the one I see ignored most often. Assortment analysis is only as good as the attributes behind it; if half the dresses have no fabric or fit recorded, you cannot learn which fabrics and fits worked. For the size side of the plan, see my article on building size curves from sales data, and for the budget side, my article on open-to-buy.",
+      text: "The last point is the one I see ignored most often. Assortment analysis is only as good as the attributes behind it; if half the dresses have no fabric or fit recorded, you cannot learn which fabrics and fits worked. For the size side of the plan, see my article on [building size curves from sales data](post:size-curve), and for the budget side, my article on [open-to-buy](post:open-to-buy).",
     },
   ],
   faqTitle: "Assortment Planning and Category Management: Common Questions",

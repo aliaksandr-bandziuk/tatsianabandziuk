@@ -17,7 +17,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "W marce modowej atrybuty powstają w PLM, kiedy model jest projektowany i zatwierdzany. Później trafiają do ERP, do systemu planowania i do PIM, który buduje z nich kartę produktu. Różnice między PLM a PIM opisuję w osobnym artykule na tym blogu. Tutaj zajmuję się tym, co wspólne: jakie atrybuty są potrzebne i jak je zapisywać, żeby działały na wszystkich rynkach.",
+      text: "W marce modowej atrybuty powstają w PLM, kiedy model jest projektowany i zatwierdzany. Później trafiają do ERP, do systemu planowania i do PIM, który buduje z nich kartę produktu. [Różnice między PLM a PIM](post:pim-vs-plm) opisuję w osobnym artykule na tym blogu. Tutaj zajmuję się tym, co wspólne: jakie atrybuty są potrzebne i jak je zapisywać, żeby działały na wszystkich rynkach.",
     },
     {
       type: "table",

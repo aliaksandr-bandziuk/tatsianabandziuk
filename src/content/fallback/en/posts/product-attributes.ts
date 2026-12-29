@@ -143,7 +143,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "An attribute standard is never finished; new categories and channels will keep asking for values. But once the dictionary has an owner and the gates are in place, the clean-up stops being a project and becomes a routine. The difference between PLM and PIM, and where each attribute should live, is the subject of a separate article on this blog.",
+      text: "An attribute standard is never finished; new categories and channels will keep asking for values. But once the dictionary has an owner and the gates are in place, the clean-up stops being a project and becomes a routine. The [difference between PLM and PIM](post:pim-vs-plm), and where each attribute should live, is the subject of a separate article on this blog.",
     },
   ],
   faqTitle: "Product Attributes in Fashion: Common Questions",

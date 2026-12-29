@@ -116,7 +116,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "When I set up Power BI reporting for a brand that sells in several countries, access is part of the model design from day one, together with the KPI definitions described in my article on DAX measures for retail dashboards. Adding RLS to a finished report is possible, but designing the Market dimension with security in mind saves a lot of rework.",
+      text: "When I set up Power BI reporting for a brand that sells in several countries, access is part of the model design from day one, together with the KPI definitions described in my article on [DAX measures for retail dashboards](post:dax-measures). Adding RLS to a finished report is possible, but designing the Market dimension with security in mind saves a lot of rework.",
     },
   ],
   faqTitle: "Row-Level Security in Power BI: Common Questions",

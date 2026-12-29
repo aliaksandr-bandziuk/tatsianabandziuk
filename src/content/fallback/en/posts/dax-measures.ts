@@ -136,7 +136,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "These five, together with sell-through, cover most of what a weekly trading review needs. My article on sell-through rate shows that measure in DAX, and the one on Power BI dashboard examples shows how I lay these KPIs out on a page.",
+      text: "These five, together with sell-through, cover most of what a weekly trading review needs. My article on [sell-through rate](post:sell-through-rate) shows that measure in DAX, and the one on [Power BI dashboard examples](post:dashboard-examples) shows how I lay these KPIs out on a page.",
     },
   ],
   faqTitle: "DAX Measures for Retail KPIs: Common Questions",

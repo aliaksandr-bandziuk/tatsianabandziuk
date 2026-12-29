@@ -137,7 +137,7 @@ N2  gotowy do publikacji:  =JEŻELI(ORAZ(L2=1;M2="OK");"tak";"nie")`,
     },
     {
       type: "p",
-      text: "Średnia kompletność w podziale na kategorie i sezony szybko pokazuje, gdzie dane się rozjeżdżają. O tym, jak zbudować sam słownik atrybutów, by działał na kilku rynkach, piszę w osobnym artykule o standardach atrybutów produktu w PLM.",
+      text: "Średnia kompletność w podziale na kategorie i sezony szybko pokazuje, gdzie dane się rozjeżdżają. O tym, jak zbudować sam słownik atrybutów, by działał na kilku rynkach, piszę w osobnym artykule o [standardach atrybutów produktu w PLM](post:product-attributes).",
     },
     {
       type: "p",

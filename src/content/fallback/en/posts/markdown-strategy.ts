@@ -21,7 +21,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "Because the bases differ, the percentages cannot be added or subtracted. A 150% markup followed by a 30% markdown does not leave 120% of anything; it leaves a price of 35 and a margin of 15 per unit. I explain the markup side in detail in my article on markup vs margin.",
+      text: "Because the bases differ, the percentages cannot be added or subtracted. A 150% markup followed by a 30% markdown does not leave 120% of anything; it leaves a price of 35 and a margin of 15 per unit. I explain the markup side in detail in my article on [markup vs margin](post:markup-vs-margin).",
     },
     {
       type: "p",
@@ -145,7 +145,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "The flag only proposes. A buyer may know that a delayed delivery explains a slow start, or that a style is about to feature in a campaign. But when the default is agreed and written down, markdowns stop being decided by who argues hardest in the meeting. For the sell-through measure behind the flag, see my article on how to calculate sell-through rate.",
+      text: "The flag only proposes. A buyer may know that a delayed delivery explains a slow start, or that a style is about to feature in a campaign. But when the default is agreed and written down, markdowns stop being decided by who argues hardest in the meeting. For the sell-through measure behind the flag, see my article on [how to calculate sell-through rate](post:sell-through-rate).",
     },
   ],
   faqTitle: "Markdown Strategy: Common Questions",

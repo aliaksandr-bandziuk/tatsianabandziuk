@@ -138,7 +138,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "Price architecture is one of the first things I look at when a brand says its margin is under pressure. Quite often the problem is not a price that is too low, but a ladder where the range sits on rungs customers do not buy. My article on range planning shows where this check fits in the season’s timeline.",
+      text: "Price architecture is one of the first things I look at when a brand says its margin is under pressure. Quite often the problem is not a price that is too low, but a ladder where the range sits on rungs customers do not buy. My article on [range planning](post:range-planning) shows where this check fits in the season’s timeline.",
     },
   ],
   faqTitle: "Retail Price Architecture: Common Questions",

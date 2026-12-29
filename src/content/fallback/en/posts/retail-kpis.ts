@@ -37,7 +37,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "Sell-through, full-price share and weeks of cover belong on the Monday dashboard. Stock turn and GMROI move slowly, so I review them monthly and by category, but they sit in the same model and use the same stock figures. Sell-through has its own detailed article on this blog, so below I focus on the other three stock KPIs.",
+      text: "Sell-through, full-price share and weeks of cover belong on the Monday dashboard. Stock turn and GMROI move slowly, so I review them monthly and by category, but they sit in the same model and use the same stock figures. Sell-through has [its own detailed article](post:sell-through-rate) on this blog, so below I focus on the other three stock KPIs.",
     },
     {
       type: "p",

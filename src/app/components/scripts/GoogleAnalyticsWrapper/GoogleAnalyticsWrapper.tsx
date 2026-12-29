@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { afterInteraction } from "@/lib/afterInteraction";
+import { trackPageActions } from "@/lib/track";
 
 const GA_ID = "G-2RJCDFRSJH";
 
@@ -39,5 +40,6 @@ export default function GoogleAnalyticsWrapper() {
       }),
     [],
   );
+  useEffect(trackPageActions, []);
   return null;
 }

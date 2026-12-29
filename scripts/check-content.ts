@@ -10,12 +10,13 @@
  * - the margin calculator returns the figures the articles quote
  * Exit code 1 on any error. Warnings (placeholders) are listed but do not fail.
  */
+import { existsSync } from "node:fs";
 import { en } from "../src/content/fallback/en";
 import { pl } from "../src/content/fallback/pl";
 import { ru } from "../src/content/fallback/ru";
 import { CALCULATORS, CASE_SLUGS, CATEGORY_SLUGS, POSTS, SERVICE_SLUGS } from "../src/content/fallback/registry";
 import { dayToIso, lastYear, retailWeek, weeksInYear, yearStart } from "../src/content/retailCalendar";
-import { abcXyz, averageStock, CALCULATOR_FIELDS, likeForLike, type StoreRow, solveMargin, type MarginInput } from "../src/content/calculators";
+import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, type StoreRow, solveMargin, type MarginInput } from "../src/content/calculators";
 import type { AccentHeading, Locale, SiteContent } from "../src/content/types";
 
 const errors: string[] = [];
@@ -40,6 +41,18 @@ function walk(value: unknown, where: string, lang: Locale) {
   if (Array.isArray(value)) return value.forEach((v, i) => walk(v, `${where}[${i}]`, lang));
   if (value && typeof value === "object") {
     for (const [k, v] of Object.entries(value)) walk(v, where ? `${where}.${k}` : k, lang);
+  }
+}
+
+/** In-text links, [label](post:key): the key must exist in this language. */
+function linkCheck(texts: string[], where: string, c: SiteContent) {
+  const known: Record<string, { key: string }[]> = { post: c.posts, case: c.caseStudies, service: c.services, tool: c.calculators };
+  const pages = ["free-templates", "courses", "about", "contact", "blog", "tools", "services", "case-studies"];
+  for (const m of texts.join("\n").matchAll(/\]\(([^)\n]*)\)/g)) {
+    const [kind, key] = m[1].split(":");
+    const ok = kind === "file" ? existsSync(`public/downloads/${key}`) : kind === "page" ? pages.includes(key) : known[kind]?.some((x) => x.key === key);
+    if (!ok) err(`${c.locale} ${where}: in-text link to unknown "${m[1]}"`);
+    if (where === `post ${key}`) err(`${c.locale} ${where}: links to itself`);
   }
 }
 
@@ -140,6 +153,22 @@ for (const patch of [{ mode: "priceFromMargin", targetMargin: 100 }, { cost: NaN
   if (classes([1, 1], [90, 100, 110]) !== "AX,AX" || classes([1, 1], [1, NaN, 2]) !== "A,A" || classes([1, 1], [0, 0, 0]) !== "A,A") err("XYZ: wrong class, or a class from too little data");
 }
 
+/** WSSI planner: the closing stock, cover and changes printed in the article (the Excel template gives the same). */
+{
+  const on = [60, 60, 60, 60, 60, 60, 50, 50, 40, 20, 0, 0];
+  const weeks = [40, 42, 45, 48, 52, 58, 64, 70, 78, 90, 84, 60].map((sales, i) => ({ sales, intake: on[i] }));
+  const full = wssi({ opening: 250, trend: 1, target: 5, after: 45, first: 1, weeks });
+  const less = wssi({ opening: 250, trend: 0.85, target: 5, after: 45, first: 1, weeks });
+  const row = (r: (typeof full)[number]) => [r.closing, r.cover, r.change].map((n) => n.toFixed(2)).join();
+  if (row(full[0]) !== "270.00,5.39,-25.00" || row(full[11]) !== "39.00,0.87,45.00" || row(less[0]) !== "276.00,6.22,-60.00" || row(less[11]) !== "148.65,3.89,38.25") err("WSSI: figures differ from the article");
+  const end = wssi({ opening: 100, trend: 1, target: 2, after: 0, first: 1, weeks: [{ sales: 10, intake: 0 }, { sales: 0, intake: 0 }, { sales: 200, intake: 0 }] });
+  if (!end[0].cover || end[0].open || end[2].cover !== 0 || end[2].closing !== -110) err("WSSI: wrong cover at the end of a range or in a week without sales");
+  const late = wssi({ opening: 250, trend: 0.85, target: 5, after: 45, first: 7, weeks });
+  const sum = (sign: number) => Math.round(late.reduce((n, r) => n + Math.max(0, sign * r.change), 0));
+  if (late.slice(0, 6).some((r) => r.change) || sum(1) !== 95 || sum(-1) !== 52) err(`WSSI with a six-week lead time: order ${sum(1)}, cancel ${sum(-1)}`);
+  if (wssi({ opening: 2000, trend: 1, target: 5, after: 45, first: 1, weeks })[11].excess !== 1044) err("WSSI: wrong stock above target");
+}
+
 /** The 4-5-4 calendar: dates printed in the article, 53-week years, and both ways to pick last year's week. */
 {
   const span = (y: number) => `${dayToIso(yearStart(y))} ${dayToIso(yearStart(y + 1) - 1)} ${weeksInYear(y)}`;
@@ -164,6 +193,7 @@ for (const lang of Object.keys(CONTENT) as Locale[]) {
   for (const s of c.caseStudies) if (CASE_SLUGS[s.key]?.[lang] !== s.slug) err(`${lang} case ${s.key}: slug "${s.slug}" differs from registry`);
   for (const s of c.categories) if (CATEGORY_SLUGS[s.key]?.[lang] !== s.slug) err(`${lang} category ${s.key}: slug "${s.slug}" differs from registry`);
   const planned = POSTS.filter((p) => p.slugs[lang]);
+  for (const t of c.calculators) linkCheck(t.body.flatMap((b) => (b.type === "p" ? [b.text] : b.type === "list" ? b.items : [])), `tool ${t.key}`, c);
   for (const p of planned) if (!c.posts.some((x) => x.key === p.key)) err(`${lang}: planned article "${p.key}" is missing`);
   for (const p of c.posts) {
     const plan = POSTS.find((x) => x.key === p.key);
@@ -172,6 +202,10 @@ for (const lang of Object.keys(CONTENT) as Locale[]) {
     if (!c.services.some((x) => x.key === p.serviceKey)) err(`${lang} post ${p.key}: unknown service "${p.serviceKey}"`);
     if (!p.excerpt.trim() || !p.lead.trim()) err(`${lang} post ${p.key}: empty excerpt or lead`);
 
+    linkCheck(p.body.flatMap((b) => (b.type === "p" ? [b.text] : b.type === "list" ? b.items : [])), `post ${p.key}`, c);
+    // Links work in paragraphs and lists only; anywhere else the brackets would be printed.
+    const plain = JSON.stringify({ ...p, body: p.body.filter((b) => b.type !== "p" && b.type !== "list") });
+    if (/\]\((post|case|service|tool|page|file):/.test(plain)) err(`${lang} post ${p.key}: in-text link outside a paragraph or list`);
     const ids = new Set<string>();
     let count = words(p.lead);
     for (const b of p.body) {

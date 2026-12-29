@@ -57,7 +57,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "W modzie rzadko wybiera się jedną strategię dla całej oferty. Marka łączy je w obrębie kolekcji: produkty bazowe mają ceny bliskie konkurencji, bo klient łatwo je porównuje, a modele sezonowe i linia premium mają ceny wyższe, z zapasem na późniejsze obniżki. Porządek w tych poziomach zapewnia architektura cenowa, czyli podział kategorii na progi cenowe typu podstawowy, średni i wyższy. Szerzej opisuję ją w osobnym artykule.",
+      text: "W modzie rzadko wybiera się jedną strategię dla całej oferty. Marka łączy je w obrębie kolekcji: produkty bazowe mają ceny bliskie konkurencji, bo klient łatwo je porównuje, a modele sezonowe i linia premium mają ceny wyższe, z zapasem na późniejsze obniżki. Porządek w tych poziomach zapewnia architektura cenowa, czyli podział kategorii na progi cenowe typu podstawowy, średni i wyższy. Szerzej opisuję ją w [artykule o architekturze cenowej](post:price-architecture).",
     },
     { type: "h2", id: "metody-ustalania-cen", text: "Metody ustalania cen" },
     {
@@ -75,7 +75,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "Na cenę składają się więc koszt zakupu (z transportem, cłem i różnicami kursowymi), marża pokrywająca koszty sklepu, zespołu i obniżek oraz VAT. Pomylenie marży z narzutem przy tym rachunku to jeden z najczęstszych błędów; wyjaśniam go w artykule o marży i narzucie.",
+      text: "Na cenę składają się więc koszt zakupu (z transportem, cłem i różnicami kursowymi), marża pokrywająca koszty sklepu, zespołu i obniżek oraz VAT. Pomylenie marży z narzutem przy tym rachunku to jeden z najczęstszych błędów; wyjaśniam go w artykule o [marży i narzucie](post:markup-vs-margin).",
     },
     { type: "h2", id: "obnizki-cen-i-wyprzedaz", text: "Obniżki cen i wyprzedaż sezonowa" },
     {

@@ -127,7 +127,7 @@ Open to buy w cenach zakupu (wiersz 12):
     },
     {
       type: "p",
-      text: "Budżet open-to-buy aktualizuję co tydzień w trakcie sezonu, po zamknięciu danych o sprzedaży i dostawach, a prognozę pozostałych miesięcy – co miesiąc. Jeśli sprzedaż wyprzedza plan, rośnie OTB na kolejne miesiące; jeśli zostaje w tyle, budżet maleje. Kupiec powinien o tym wiedzieć przed złożeniem kolejnego zamówienia, a nie po nim. Przy rzadszej aktualizacji zespół kupuje według nieaktualnych liczb.",
+      text: "Budżet open-to-buy aktualizuję co tydzień w trakcie sezonu, po zamknięciu danych o sprzedaży i dostawach, a prognozę pozostałych miesięcy – co miesiąc. Jeśli sprzedaż wyprzedza plan, rośnie OTB na kolejne miesiące; jeśli zostaje w tyle, budżet maleje. Kupiec powinien o tym wiedzieć przed złożeniem kolejnego zamówienia, a nie po nim. Przy rzadszej aktualizacji zespół kupuje według nieaktualnych liczb. Te same dane tydzień po tygodniu zbiera [plan sprzedaży, zapasów i dostaw](post:wssi).",
     },
     {
       type: "p",
@@ -136,7 +136,7 @@ Open to buy w cenach zakupu (wiersz 12):
     { type: "h2", id: "szablon-open-to-buy", text: "Darmowy szablon open-to-buy w Excelu" },
     {
       type: "p",
-      text: "Jeśli nie chcesz budować skoroszytu od zera, na stronie z darmowymi szablonami można pobrać szablon Excel open-to-buy, wysyłany e-mailem. Działa według logiki opisanej w tym artykule: rozkłada zakupy na miesiące, kategorie i rynki, liczy marżę i zawiera trzy kontrole przeciw rozjazdowi budżetu, z gotowymi formułami. Wystarczy zmienić nazwy kategorii i rynków na własne, wpisać plan i wkleić eksport zamówień.",
+      text: "Jeśli nie chcesz budować skoroszytu od zera, na stronie z [darmowymi szablonami](page:free-templates) można pobrać szablon Excel open-to-buy, wysyłany e-mailem. Działa według logiki opisanej w tym artykule: rozkłada zakupy na miesiące, kategorie i rynki, liczy marżę i zawiera trzy kontrole przeciw rozjazdowi budżetu, z gotowymi formułami. Wystarczy zmienić nazwy kategorii i rynków na własne, wpisać plan i wkleić eksport zamówień.",
     },
     {
       type: "p",

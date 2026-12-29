@@ -3,6 +3,7 @@
 import { useId, useMemo, useState } from "react";
 import type { CalculatorKind } from "@/content/types";
 import { CALCULATOR_FIELDS, type Result } from "@/content/calculators";
+import ResultValue from "./ResultValue";
 import s from "./calculator.module.scss";
 
 export const LOCALE: Record<string, string> = { en: "en-GB", pl: "pl-PL", ru: "ru-RU" };
@@ -69,7 +70,7 @@ export default function Calculator({ kind, title, labels, note, hint, lang }: Pr
             <span key={r.id} className={s.result}>
               <span className={s.addr}>B{i + 1}</span>
               <span className={s.label}>{labels[r.id] ?? r.id}</span>
-              <strong>{show(r)}</strong>
+              <ResultValue value={show(r)} lang={lang} />
             </span>
           ))}
         </output>

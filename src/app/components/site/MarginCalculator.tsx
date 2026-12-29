@@ -4,6 +4,7 @@ import { useId, useMemo, useState } from "react";
 import { MARGIN_MODES, solveMargin, type MarginMode } from "@/content/calculators";
 import { DEFAULT_VAT, MARGIN_CALCULATOR_TEXT } from "@/content/marginCalculatorText";
 import { LOCALE, parse } from "./Calculator";
+import ResultValue from "./ResultValue";
 import s from "./calculator.module.scss";
 
 type FieldId = "cost" | "price" | "targetMargin" | "markup" | "vat" | "discount";
@@ -114,7 +115,7 @@ export default function MarginCalculator({ title, note, hint, lang }: Props) {
         <span key={x.id} className={s.result}>
           <span className={s.addr}>B{from + i}</span>
           <span className={s.label}>{x.label}</span>
-          <strong>{x.value}</strong>
+          <ResultValue value={x.value} lang={lang} />
         </span>
       ))}
     </output>

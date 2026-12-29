@@ -70,7 +70,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "W praktyce w modzie powstają więc dwie prognozy o różnym horyzoncie. Prognoza przedsezonowa, przygotowywana kilka miesięcy przed startem kolekcji, wyznacza budżet zakupów kategorii i opiera się na historii kategorii oraz analogach. Prognoza w sezonie jest aktualizowana co tydzień na podstawie pierwszych tygodni sprzedaży nowych modeli: jeśli model po trzech tygodniach sprzedaje się dwa razy szybciej niż jego analog, prognozę do końca sezonu podnosi się i sprawdza, czy da się dokupić towar. Ta druga prognoza decyduje o uzupełnieniach, przesunięciach między sklepami i momencie obniżek.",
+      text: "W praktyce w modzie powstają więc dwie prognozy o różnym horyzoncie. Prognoza przedsezonowa, przygotowywana kilka miesięcy przed startem kolekcji, wyznacza budżet zakupów kategorii i opiera się na historii kategorii oraz analogach. Prognoza w sezonie jest aktualizowana co tydzień na podstawie pierwszych tygodni sprzedaży nowych modeli: jeśli model po trzech tygodniach sprzedaje się dwa razy szybciej niż jego analog, prognozę do końca sezonu podnosi się i sprawdza, czy da się dokupić towar. Ta druga prognoza decyduje o uzupełnieniach, przesunięciach między sklepami i momencie obniżek. Jak przełożyć ją na dostawy, pokazuje [tygodniowy plan sprzedaży, zapasów i dostaw](post:wssi).",
     },
     { type: "h2", id: "prognoza-sprzedazy-w-excelu", text: "Prognoza sprzedaży w Excelu krok po kroku" },
     {
@@ -141,7 +141,7 @@ D15  obciążenie (bias):   =SUMA(C2:C13)/SUMA(B2:B13)-1`,
     },
     {
       type: "p",
-      text: "Prognoza kategorii to punkt wyjścia do planu zakupów i budżetu open to buy, a jej podział na rozmiary opisuję w artykule o krzywej rozmiarów. Jeśli chcesz zbudować model prognozy sprzedaży dla swojej marki w Excelu lub Power BI, umów konsultację – odpowiadam w ciągu jednego dnia roboczego.",
+      text: "Prognoza kategorii to punkt wyjścia do planu zakupów i budżetu open to buy, a jej podział na rozmiary opisuję w artykule o [krzywej rozmiarów](post:size-curve). Jeśli chcesz zbudować model prognozy sprzedaży dla swojej marki w Excelu lub Power BI, umów konsultację – odpowiadam w ciągu jednego dnia roboczego.",
     },
   ],
   faqTitle: "Prognozowanie sprzedaży — najczęstsze pytania",

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
-import { crossLanguageHref, bySlug, categoryByKey, categoryHref, dateLabel, getContent, itemMetadata, latestPosts, localizeHref, postHref, slugParams } from "@/content";
+import { crossLanguageHref, bySlug, categoryByKey, categoryHref, dateLabel, getContent, itemMetadata, localizeHref, postHref, slugParams } from "@/content";
 import type { ArticleBlock } from "@/content/types";
 import { Accent, Breadcrumbs, FaqSection, accentText } from "@/app/components/site/Blocks";
 import { RelatedCalculators, RelatedCase, RelatedPosts, serviceCase } from "@/app/components/site/Related";
@@ -53,8 +53,10 @@ export default async function PostPage(props: { params: Promise<Params> }) {
     notFound();
   }
   const cat = categoryByKey(c, post.category);
-  // Same category first, then finished articles, then newest.
-  const related = latestPosts(c, c.posts.length, post.key)
+  // The next three of the category in a circle: "the newest three" sent every
+  // link of a large category to the same articles. The rest fills up the same way.
+  const at = c.posts.findIndex((x) => x.key === post.key);
+  const related = [...c.posts.slice(at + 1), ...c.posts.slice(0, at)]
     .sort((x, y) => Number(y.category === post.category) - Number(x.category === post.category))
     .slice(0, 3);
   const url = `${SITE_URL}${postHref(lang, post.slug)}`;
@@ -119,7 +121,7 @@ export default async function PostPage(props: { params: Promise<Params> }) {
       </section>
       {post.faq && post.faq.length > 0 && <FaqSection title={post.faqTitle ?? accentText(post.h1)} items={post.faq} />}
       <RelatedCalculators lang={lang} items={calculators} />
-      <RelatedCase lang={lang} item={await serviceCase(lang, post.serviceKey, post.category)} />
+      <RelatedCase lang={lang} item={await serviceCase(lang, post.serviceKey, post.category, post.key)} />
       <RelatedPosts lang={lang} posts={related} />
     </>
   );

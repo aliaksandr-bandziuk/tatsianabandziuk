@@ -39,7 +39,9 @@ export default async function CaseStudyPage(props: { params: Promise<Params> }) 
     if (elsewhere) permanentRedirect(elsewhere);
     notFound();
   }
-  const others = c.caseStudies.filter((x) => x.key !== cs.key).slice(0, 3);
+  // The next three in a circle, so every case gets the same number of links.
+  const at = c.caseStudies.findIndex((x) => x.key === cs.key);
+  const others = [...c.caseStudies.slice(at + 1), ...c.caseStudies.slice(0, at)].slice(0, 3);
   const service = serviceByKey(c, cs.serviceKey);
   const url = `${SITE_URL}${caseHref(lang, cs.slug)}`;
 

@@ -108,7 +108,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "Pay varies widely by market, company size and seniority, and between commercial and IT-oriented roles, so I would not rely on any single figure. Automation and AI already take over routine report building; what remains valuable is knowing which question to ask and explaining what the answer means for the range. For the planning route in detail, see my article on the merchandise planner career.",
+      text: "Pay varies widely by market, company size and seniority, and between commercial and IT-oriented roles, so I would not rely on any single figure. Automation and AI already take over routine report building; what remains valuable is knowing which question to ask and explaining what the answer means for the range. For the planning route in detail, see my article on the [merchandise planner career](post:merchandise-planner-career).",
     },
   ],
   faqTitle: "Fashion Analyst Roles: Common Questions",

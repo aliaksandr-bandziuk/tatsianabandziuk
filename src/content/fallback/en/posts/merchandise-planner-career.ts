@@ -13,7 +13,7 @@ export const post: Post = {
   body: [
     {
       type: "p",
-      text: "Merchandise planning is one of the least visible careers in fashion business and one of the most influential. Customers never see the planner’s work, but it decides whether their size is on the shelf and whether the dress they wanted ends up in the sale. I have worked next to planning teams for most of my career, as a retail, category and pricing and now brand analyst, so this is a practical view of the role from close up.",
+      text: "Merchandise planning is one of the least visible careers in fashion business and one of the most influential. Customers never see the planner’s work, but it decides whether their size is on the shelf and whether the dress they wanted ends up in the sale. I have worked next to planning teams for most of my career, as a retail, category and pricing and now [brand analyst](post:analyst-roles), so this is a practical view of the role from close up.",
     },
     { type: "h2", id: "what-planner-does", text: "What a Merchandise Planner Does in a Fashion Brand" },
     {
@@ -28,7 +28,7 @@ export const post: Post = {
       type: "list",
       items: [
         "Monday: the weekly trading report. Sales, sell-through and stock cover by category against plan and last year.",
-        "Updating the WSSI, the weekly sales, stock and intake plan, with actual figures and a revised forecast for the rest of the season.",
+        "Updating the [WSSI](post:wssi), the weekly sales, stock and intake plan, with actual figures and a revised forecast for the rest of the season.",
         "Trading meeting with buyers: which styles to reorder, which to transfer between stores, which to mark down and when.",
         "Checking open-to-buy after new orders and cancellations, and flagging categories that are over-committed.",
         "Mid-week: preparing the next season’s plan, from last season’s review to budgets per category.",
@@ -81,7 +81,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "The formula planners use most is probably open-to-buy. If you want to test yourself, try building it from scratch as described in my article on the open-to-buy model, then compare it with a sell-through report.",
+      text: "The formula planners use most is probably open-to-buy. If you want to test yourself, try building it from scratch as described in my article on the [open-to-buy model](post:open-to-buy), then compare it with a [sell-through report](post:sell-through-rate).",
     },
     { type: "formula", text: "OTB = planned sales + planned markdowns + planned closing stock − opening stock − stock on order" },
     { type: "h2", id: "how-to-become", text: "How to Become a Merchandise Planner or Fashion Buyer" },

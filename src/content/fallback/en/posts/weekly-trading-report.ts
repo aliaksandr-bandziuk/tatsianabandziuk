@@ -152,7 +152,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "Week 53 needs its own rule. It has no matching week in the previous year, and subtracting 52 compares it with week 1 of the same year. Put an LY Week Index column in the calendar table, equal to Week Index minus 52 and blank in week 53, and have the measure read that column. The choice of method then sits in one place and every report uses the same one.",
+      text: "Week 53 needs its own rule. It has no matching week in the previous year, and subtracting 52 compares it with week 1 of the same year. Put an LY Week Index column in the [calendar table](post:retail-calendar-454), equal to Week Index minus 52 and blank in week 53, and have the measure read that column. The choice of method then sits in one place and every report uses the same one.",
     },
     {
       type: "h2",

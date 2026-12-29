@@ -415,7 +415,7 @@ CALCULATE (
     },
     {
       type: "p",
-      text: "Benchmarks, weekly targets and category goals are covered in my article on sell-through rate.",
+      text: "Benchmarks, weekly targets and category goals are covered in my article on [sell-through rate](post:sell-through-rate).",
     },
     { type: "h2", id: "sources", text: "Sources for the Definitions, Accounting Rules and Company Figures" },
     {

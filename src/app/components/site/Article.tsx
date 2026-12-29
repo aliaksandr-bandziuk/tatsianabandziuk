@@ -2,13 +2,17 @@ import Link from "next/link";
 import DataSheet from "./DataSheet";
 import { ConsultationButton } from "@/app/components/site/ConsultationModal";
 import type { ReactNode } from "react";
-import type { ArticleBlock, Post } from "@/content/types";
+import type { ArticleBlock, Post, SiteContent } from "@/content/types";
 import { todayIso } from "@/content/retailCalendar";
 import {
   calculatorByKind,
   calculatorHref,
+  caseByKey,
+  caseHref,
   getContent,
   localizeHref,
+  postByKey,
+  postHref,
   serviceByKey,
   serviceHref,
 } from "@/content";
@@ -19,6 +23,7 @@ import MarginCalculator from "./MarginCalculator";
 import LikeForLikeCalculator from "./LikeForLikeCalculator";
 import RetailCalendar from "./RetailCalendar";
 import StockTurnCalculator from "./StockTurnCalculator";
+import WssiPlanner from "./WssiPlanner";
 import VideoEmbed from "./VideoEmbed";
 import s from "./article.module.scss";
 
@@ -39,6 +44,47 @@ function highlight(code: string): ReactNode[] {
   return out;
 }
 
+/** Target of an in-text link: a content key, so one text works with each language's slugs. */
+function linkHref(c: SiteContent, kind: string, key: string): string | undefined {
+  const at = <T extends { slug: string }>(item: T | undefined, href: (lang: string, slug: string) => string) =>
+    item && href(c.locale, item.slug);
+  switch (kind) {
+    case "post":
+      return at(postByKey(c, key), postHref);
+    case "case":
+      return at(caseByKey(c, key), caseHref);
+    case "service":
+      return at(serviceByKey(c, key), serviceHref);
+    case "tool":
+      return at(c.calculators.find((x) => x.key === key), calculatorHref);
+    case "page":
+      return localizeHref(c.locale, `/${key}`);
+  }
+}
+
+/** Plain text with in-text links: [label](post:sell-through-rate), also case:, service:, tool:, page: and file: (public/downloads). */
+function inline(c: SiteContent, text: string): ReactNode {
+  return text.split(/(\[[^\]]+\]\((?:post|case|service|tool|page|file):[a-z0-9.-]+\))/).map((part, i) => {
+    const m = i % 2 ? /^\[([^\]]+)\]\((\w+):([a-z0-9.-]+)\)$/.exec(part) : null;
+    if (!m) return part;
+    if (m[2] === "file") {
+      return (
+        <a key={i} href={`/downloads/${m[3]}`} className="link" download>
+          {m[1]}
+        </a>
+      );
+    }
+    const href = linkHref(c, m[2], m[3]);
+    return href ? (
+      <Link key={i} href={href} className="link">
+        {m[1]}
+      </Link>
+    ) : (
+      m[1]
+    );
+  });
+}
+
 /** `standalone`: rendered on the calculator page itself, so no link to it. */
 export async function ArticleBody({
   blocks,
@@ -56,7 +102,7 @@ export async function ArticleBody({
       {blocks.map((b, i) => {
         switch (b.type) {
           case "p":
-            return <p key={i}>{b.text}</p>;
+            return <p key={i}>{inline(c, b.text)}</p>;
           case "h2":
             return (
               <h2 key={i} id={b.id}>
@@ -127,7 +173,7 @@ export async function ArticleBody({
             return (
               <ul key={i} className={s.list}>
                 {b.items.map((it) => (
-                  <li key={it}>{it}</li>
+                  <li key={it}>{inline(c, it)}</li>
                 ))}
               </ul>
             );
@@ -151,7 +197,7 @@ export async function ArticleBody({
           case "calculator": {
             const page = standalone ? undefined : calculatorByKind(c, b.kind);
             return (
-              <div key={i}>
+              <div key={i} data-calculator={b.kind}>
                 {b.kind === "marginMarkup" ? (
                   <MarginCalculator
                     title={b.title}
@@ -168,6 +214,8 @@ export async function ArticleBody({
                   />
                 ) : b.kind === "abcXyz" ? (
                   <AbcXyzTool title={b.title} note={b.note} hint={ui.calculatorHint} lang={lang} />
+                ) : b.kind === "wssi" ? (
+                  <WssiPlanner title={b.title} note={b.note} hint={ui.calculatorHint} lang={lang} />
                 ) : b.kind === "retailCalendar" ? (
                   <RetailCalendar title={b.title} note={b.note} today={todayIso()} />
                 ) : b.kind === "stockTurn" ? (

@@ -79,9 +79,18 @@ const CATEGORY_TOPIC: Record<string, string> = {
   "product-data": "product-data",
 };
 
-export async function serviceCase(lang: string, serviceKey: string | undefined, categoryKey?: string) {
+/** Articles about the subject of one particular case; without this two cases got a link only from the listing. */
+const POST_CASE: Record<string, string> = {
+  "size-curve": "menswear-size-curve-rebuild",
+  "product-attributes": "ecommerce-catalogue-attribute-cleaning",
+  "pim-vs-plm": "ecommerce-catalogue-attribute-cleaning",
+};
+
+export async function serviceCase(lang: string, serviceKey: string | undefined, categoryKey?: string, postKey?: string) {
   const c = await getContent(lang);
   if (!c.caseStudies.length) return undefined;
+  const own = postKey ? c.caseStudies.find((x) => x.key === POST_CASE[postKey]) : undefined;
+  if (own) return own;
   const exact = serviceKey ? c.caseStudies.find((x) => x.serviceKey === serviceKey) : undefined;
   if (exact) return exact;
   // The service page already shows a case (`caseStudyKey`), even one owned by

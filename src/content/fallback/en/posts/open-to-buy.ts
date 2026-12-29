@@ -56,7 +56,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "Late in the season OTB looks generous because nothing is on order yet. That money is usually meant for the next season’s early deliveries and for replenishing continuity lines, so the model should show it by delivery month, not as free budget. Try your own figures in the open-to-buy calculator.",
+      text: "Late in the season OTB looks generous because nothing is on order yet. That money is usually meant for the next season’s early deliveries and for replenishing continuity lines, so the model should show it by delivery month, not as free budget. Try your own figures in the [open-to-buy calculator](tool:open-to-buy-calculator).",
     },
     {
       type: "calculator",
@@ -125,12 +125,12 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "Update the model weekly during the season and re-forecast the remaining months monthly. When actual sales run ahead of plan, OTB for future months grows; when they lag, it shrinks, and the buyer should know before placing the next order, not after.",
+      text: "Update the model weekly during the season and re-forecast the remaining months monthly. When actual sales run ahead of plan, OTB for future months grows; when they lag, it shrinks, and the buyer should know before placing the next order, not after. The weekly plan behind these figures is called a [WSSI](post:wssi).",
     },
     { type: "h2", id: "template", text: "Free Open-to-Buy Excel Template" },
     {
       type: "p",
-      text: "If you would rather not build the workbook from scratch, the free templates page on this site offers an open-to-buy Excel template, sent by email. It follows the logic described here: monthly phasing by category and market, the margin calculation and the three checks against drift, with the formulas already in place. Rename the categories and markets to your own and it is ready for the next planning cycle.",
+      text: "If you would rather not build the workbook from scratch, the [free templates page](page:free-templates) on this site offers an open-to-buy Excel template, sent by email. It follows the logic described here: monthly phasing by category and market, the margin calculation and the three checks against drift, with the formulas already in place. Rename the categories and markets to your own and it is ready for the next planning cycle.",
     },
     {
       type: "p",

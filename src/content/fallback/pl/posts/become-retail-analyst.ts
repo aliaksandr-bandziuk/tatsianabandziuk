@@ -55,7 +55,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "Zakres tych ról bardzo różni się między firmami. W jednej marce merchandiser planuje budżet i alokację, w innej to samo stanowisko oznacza osobę, która układa ekspozycję w sklepie (visual merchandiser). Category manager w handlu spożywczym negocjuje z producentami, a w modzie jego zadania często przejmuje starszy kupiec. Dlatego przy szukaniu pierwszej pracy warto czytać opis obowiązków, a nie sam tytuł stanowiska. Więcej o samym zarządzaniu kategorią piszę w artykule o category management w handlu modowym.",
+      text: "Zakres tych ról bardzo różni się między firmami. W jednej marce merchandiser planuje budżet i alokację, w innej to samo stanowisko oznacza osobę, która układa ekspozycję w sklepie (visual merchandiser). Category manager w handlu spożywczym negocjuje z producentami, a w modzie jego zadania często przejmuje starszy kupiec. Dlatego przy szukaniu pierwszej pracy warto czytać opis obowiązków, a nie sam tytuł stanowiska. Więcej o samym zarządzaniu kategorią piszę w artykule o [category management w handlu modowym](post:category-management).",
     },
     { type: "h2", id: "umiejetnosci-analityka-w-handlu", text: "Umiejętności analityka w handlu: Excel, Power BI, SQL" },
     {

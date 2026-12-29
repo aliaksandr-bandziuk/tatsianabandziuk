@@ -12,6 +12,7 @@ import { post as markupVsMargin } from "./markup-vs-margin";
 import { post as dashboardExamples } from "./dashboard-examples";
 import { post as pricingStrategy } from "./pricing-strategy";
 import { post as pimVsPlm } from "./pim-vs-plm";
+import { post as wssi } from "./wssi";
 import { post as retailKpis } from "./retail-kpis";
 import { post as abcXyz } from "./abc-xyz";
 import { post as rangePlanning } from "./range-planning";
@@ -51,4 +52,5 @@ export const posts: Post[] = [
   retailCalendar454,
   likeForLikeDax,
   retailStarSchema,
+  wssi,
 ];

@@ -427,7 +427,7 @@ CALCULATE (
     },
     {
       type: "p",
-      text: "Dobry poziom sell-through, plan tygodniowy i cel dla kategorii opisuje osobny artykuł o wskaźniku sell-through.",
+      text: "Dobry poziom sell-through, plan tygodniowy i cel dla kategorii opisuje osobny artykuł o [wskaźniku sell-through](post:sell-through-rate).",
     },
     { type: "h2", id: "zrodla", text: "Źródła definicji, zasad rachunkowości i danych firm" },
     {

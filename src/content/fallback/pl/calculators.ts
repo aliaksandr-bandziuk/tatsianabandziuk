@@ -374,7 +374,7 @@ export const calculators: CalculatorPage[] = [
       },
       {
         type: "p",
-        text: "Kalkulator sprawdza się przy pojedynczym modelu lub kategorii. Przy całej kolekcji ten sam wzór wpisuje się w Excelu jako kolumnę obliczeniową albo w Power BI jako miarę DAX, tak aby sell-through był liczony co tydzień według jednej definicji dla wszystkich zespołów. Przykłady formuł i miar zawiera artykuł o wskaźniku sell-through.",
+        text: "Kalkulator sprawdza się przy pojedynczym modelu lub kategorii. Przy całej kolekcji ten sam wzór wpisuje się w Excelu jako kolumnę obliczeniową albo w Power BI jako miarę DAX, tak aby sell-through był liczony co tydzień według jednej definicji dla wszystkich zespołów. Przykłady formuł i miar zawiera artykuł o [wskaźniku sell-through](post:sell-through-rate).",
       },
     ],
     faqTitle: "Kalkulator sell-through — najczęstsze pytania",
@@ -449,7 +449,7 @@ export const calculators: CalculatorPage[] = [
       { type: "formula", text: "Pokrycie zapasu w tygodniach = zapas w sztukach ÷ średnia sprzedaż tygodniowa w sztukach" },
       {
         type: "p",
-        text: "Rotacja w razach mówi, ile razy zapas „obrócił się” w okresie. Rotacja w dniach przekłada ten wynik na liczbę dni, przez które towar leży w firmie, zanim zostanie sprzedany. Im wyższa rotacja w razach i krótsza w dniach, tym mniej kapitału jest zamrożone w zapasie. Pełne omówienie wskaźnika i przykład w Excelu zawiera artykuł o rotacji zapasów.",
+        text: "Rotacja w razach mówi, ile razy zapas „obrócił się” w okresie. Rotacja w dniach przekłada ten wynik na liczbę dni, przez które towar leży w firmie, zanim zostanie sprzedany. Im wyższa rotacja w razach i krótsza w dniach, tym mniej kapitału jest zamrożone w zapasie. Pełne omówienie wskaźnika i przykład w Excelu zawiera artykuł o [rotacji zapasów](post:inventory-turnover).",
       },
       { type: "h2", id: "przyklad-rotacji-zapasow", text: "Przykład obliczenia rotacji zapasów w dniach" },
       {
@@ -904,7 +904,7 @@ export const calculators: CalculatorPage[] = [
       },
       {
         type: "p",
-        text: "W praktyce budżet liczy się dla każdego miesiąca i każdej kategorii osobno, a po każdym tygodniu sprzedaży aktualizuje go o rzeczywiste wyniki. Szablon takiego arkusza jest dostępny wśród darmowych szablonów Excel.",
+        text: "W praktyce budżet liczy się dla każdego miesiąca i każdej kategorii osobno, a po każdym tygodniu sprzedaży aktualizuje go o rzeczywiste wyniki. Szablon takiego arkusza jest dostępny wśród [darmowych szablonów Excel](page:free-templates).",
       },
       { type: "h2", id: "bledy-open-to-buy", text: "Najczęstsze błędy w budżecie open to buy" },
       {

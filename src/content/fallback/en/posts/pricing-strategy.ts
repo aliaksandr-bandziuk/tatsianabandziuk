@@ -126,12 +126,12 @@ export const post: Post = {
         "Key comparison items, such as core denim: competitive pricing against a named set of brands, reviewed every season.",
         "Trend and hero pieces: value-based pricing on round or threshold price points, with a markdown budget planned from the start.",
         "Entry prices in each category: psychological thresholds, because they carry the “from” price customers remember.",
-        "End-of-season stock: a planned markdown cadence rather than ad hoc promotions, as described in my article on markdown strategy.",
+        "End-of-season stock: a planned markdown cadence rather than ad hoc promotions, as described in my article on [markdown strategy](post:markdown-strategy).",
       ],
     },
     {
       type: "p",
-      text: "Two checks keep the mix consistent. First, every category should have a clear price ladder, so that the methods above land on the same set of price points; my article on price architecture covers that. Second, the planned margin per category must be high enough to fund its promotions and markdowns, which is the gap between intake and achieved margin explained in my article on markup vs margin.",
+      text: "Two checks keep the mix consistent. First, every category should have a clear price ladder, so that the methods above land on the same set of price points; my article on [price architecture](post:price-architecture) covers that. Second, the planned margin per category must be high enough to fund its promotions and markdowns, which is the gap between intake and achieved margin explained in my article on [markup vs margin](post:markup-vs-margin).",
     },
     {
       type: "p",

@@ -18,6 +18,7 @@ import { post as categoryManagement } from "./category-management";
 import { post as salesForecasting } from "./sales-forecasting";
 import { post as sizeCurve } from "./size-curve";
 import { post as becomeRetailAnalyst } from "./become-retail-analyst";
+import { post as wssi } from "./wssi";
 
 /** Articles in this language, newest first by date (the blog sorts by date). */
 export const posts: Post[] = [
@@ -40,4 +41,5 @@ export const posts: Post[] = [
   salesForecasting,
   sizeCurve,
   becomeRetailAnalyst,
+  wssi,
 ];

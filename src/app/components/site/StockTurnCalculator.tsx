@@ -4,6 +4,7 @@ import { useId, useMemo, useState } from "react";
 import { averageStock, STOCK_DAYS_RANGE } from "@/content/calculators";
 import { STOCK_TURN_CALCULATOR_TEXT } from "@/content/stockTurnCalculatorText";
 import { LOCALE, parse } from "./Calculator";
+import ResultValue from "./ResultValue";
 import s from "./calculator.module.scss";
 
 const MODES = ["known", "balances", "sales"] as const;
@@ -72,7 +73,7 @@ export default function StockTurnCalculator({ title, labels, note, hint, lang }:
         <span key={label} className={s.result}>
           <span className={s.addr}>B{from + i}</span>
           <span className={s.label}>{label}</span>
-          <strong>{value}</strong>
+          <ResultValue value={value} lang={lang} />
         </span>
       ))}
     </output>

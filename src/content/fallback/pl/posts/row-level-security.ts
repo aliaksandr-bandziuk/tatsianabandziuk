@@ -122,7 +122,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "RLS ogranicza wiersze, ale nie ukrywa tabel ani kolumn. Jeśli część zespołów nie powinna widzieć na przykład kosztu zakupu i marży, potrzebne są zabezpieczenia na poziomie obiektów (OLS) albo osobny model. To decyzja, którą warto podjąć razem z projektem raportu, a nie po jego publikacji. Więcej o tym, jak zaplanować strony raportu sprzedaży, piszę w artykule o dashboardach w Power BI.",
+      text: "RLS ogranicza wiersze, ale nie ukrywa tabel ani kolumn. Jeśli część zespołów nie powinna widzieć na przykład kosztu zakupu i marży, potrzebne są zabezpieczenia na poziomie obiektów (OLS) albo osobny model. To decyzja, którą warto podjąć razem z projektem raportu, a nie po jego publikacji. Więcej o tym, jak zaplanować strony raportu sprzedaży, piszę w artykule o [dashboardach w Power BI](post:dashboard-examples).",
     },
     {
       type: "p",

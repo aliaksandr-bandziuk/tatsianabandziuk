@@ -165,7 +165,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "Three measures. The model is a star schema: a Date table, a Sales fact at day or week grain, and a Stock snapshot with one row per product, location and date.",
+      text: "Three measures. The model is a [star schema](post:retail-star-schema): a Date table, a Sales fact at day or week grain, and a Stock snapshot with one row per product, location and date.",
     },
     {
       type: "p",
@@ -253,7 +253,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "Two anchors help. The first is arithmetic: a minimum cover below the replenishment lead time guarantees a stockout, so the floor is lead time plus a buffer, which Toolio's planning guidance puts at about 25% — an eight-week lead time gives a ten-week minimum. The second is the turn benchmark converted with 52 ÷ turns.",
+      text: "Two anchors help. The first is arithmetic: at a steady rate of sale, stock on hand plus orders on the way must last at least as long as the supplier takes to deliver. Toolio's planning guidance adds a buffer of about 25%, so an eight-week lead time means ten weeks of stock and orders together. Stock on hand alone can be lower: it has to last until the next delivery. The second is the turn benchmark converted with 52 ÷ turns.",
     },
     {
       type: "table",
@@ -316,7 +316,7 @@ export const post: Post = {
     {
       question: "What is a good weeks of cover?",
       answer:
-        "There is no universal figure. The floor is the replenishment lead time plus a buffer of around 25%, so an eight-week lead time means a ten-week minimum. Above that, the target follows the season: a twelve-week range should be approaching zero cover at week twelve, while a continuity line can sit at fifteen weeks all year. Converting a turn target with 52 ÷ turns gives a sanity check — three to four turns a year, typical of apparel, implies thirteen to seventeen weeks of average cover.",
+        "There is no universal figure. The floor for stock on hand plus orders on the way is the replenishment lead time and a buffer of around 25%, so an eight-week lead time means ten weeks. Stock on hand alone has to last until the next delivery. Above that, the target follows the season: a twelve-week range should be approaching zero cover at week twelve, while a continuity line can sit at fifteen weeks all year. Converting a turn target with 52 ÷ turns gives a sanity check — three to four turns a year, typical of apparel, implies thirteen to seventeen weeks of average cover.",
     },
     {
       question: "What is the difference between weeks of cover and stock turn?",

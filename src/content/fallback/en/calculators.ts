@@ -438,7 +438,7 @@ const sellThroughCalculator: CalculatorPage = {
     },
     {
       type: "p",
-      text: "The first formula is the one I use for seasonal fashion, because it counts every unit the business could have sold. The second is common for a single delivery or a new style. Both are only comparable if everyone agrees which one the report shows, so write the definition next to the number. My sell-through rate article covers typical ranges by category and how to build the measure in Excel and Power BI.",
+      text: "The first formula is the one I use for seasonal fashion, because it counts every unit the business could have sold. The second is common for a single delivery or a new style. Both are only comparable if everyone agrees which one the report shows, so write the definition next to the number. My [sell-through rate article](post:sell-through-rate) covers typical ranges by category and how to build the measure in Excel and Power BI.",
     },
     {
       type: "h2",
@@ -1339,7 +1339,7 @@ const openToBuyCalculator: CalculatorPage = {
     },
     {
       type: "p",
-      text: "The first three items are what the period needs: stock to sell, value lost to price reductions and stock to carry into the next period. The last two are what you already have or have committed to. The difference is how much you can still buy. In a real plan this runs month by month and category by category, with the closing stock of one month becoming the opening stock of the next. My article on the open-to-buy model in Excel shows that structure and the checks I build into it.",
+      text: "The first three items are what the period needs: stock to sell, value lost to price reductions and stock to carry into the next period. The last two are what you already have or have committed to. The difference is how much you can still buy. In a real plan this runs month by month and category by category, with the closing stock of one month becoming the opening stock of the next. My article on the [open-to-buy model in Excel](post:open-to-buy) shows that structure and the checks I build into it.",
     },
     {
       type: "h2",

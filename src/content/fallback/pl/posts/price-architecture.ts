@@ -21,7 +21,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "Architektura cenowa różni się od strategii cenowej. Strategia odpowiada na pytanie, jak marka chce konkurować ceną (na przykład niska cena na co dzień albo pozycja premium), a architektura przekłada tę decyzję na konkretne progi w każdej kategorii. Strategie cenowe i metody ustalania cen omawiam szerzej w osobnym artykule na tym blogu.",
+      text: "Architektura cenowa różni się od strategii cenowej. Strategia odpowiada na pytanie, jak marka chce konkurować ceną (na przykład niska cena na co dzień albo pozycja premium), a architektura przekłada tę decyzję na konkretne progi w każdej kategorii. [Strategie cenowe](post:pricing-strategy) i metody ustalania cen omawiam szerzej w osobnym artykule na tym blogu.",
     },
     { type: "h2", id: "progi-cenowe", text: "Progi cenowe: wejście, środek i najwyższa półka" },
     {

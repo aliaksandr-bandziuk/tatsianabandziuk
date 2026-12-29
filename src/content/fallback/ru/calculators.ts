@@ -362,7 +362,7 @@ const sellThrough: CalculatorPage = {
     },
     {
       type: "p",
-      text: "Какой уровень sell-through считается хорошим и как построить меры DAX в Power BI, разобрано в статье по ссылке ниже.",
+      text: "Какой уровень sell-through считается хорошим и как построить меры DAX в Power BI, разобрано в [статье о sell-through](post:sell-through-rate).",
     },
   ],
   faqTitle: "Вопросы о калькуляторе sell-through",
@@ -471,7 +471,7 @@ const stockTurn: CalculatorPage = {
     },
     {
       type: "p",
-      text: "Расчёт в Excel, мера для Power BI и причины, по которым нормы в гайдах расходятся, разобраны в статье по ссылке ниже.",
+      text: "Расчёт в Excel, мера для Power BI и причины, по которым нормы в гайдах расходятся, разобраны в [статье об оборачиваемости запасов](post:inventory-turnover).",
     },
     { type: "h2", id: "istochniki", text: "Источники данных об оборачиваемости" },
     {
@@ -941,7 +941,7 @@ const openToBuy: CalculatorPage = {
     },
     {
       type: "p",
-      text: "Как собрать модель open-to-buy в Excel, которую команда ведёт весь сезон, разобрано в статье по ссылке ниже.",
+      text: "Как собрать модель open-to-buy в Excel, которую команда ведёт весь сезон, разобрано в [статье об open-to-buy](post:open-to-buy).",
     },
   ],
   faqTitle: "Вопросы о калькуляторе бюджета закупок open-to-buy",

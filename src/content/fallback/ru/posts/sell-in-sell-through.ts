@@ -414,7 +414,7 @@ CALCULATE (
     },
     {
       type: "p",
-      text: "Нормы sell-through, расчёт по неделям и цель для категории разобраны в отдельной статье о sell-through.",
+      text: "Нормы sell-through, расчёт по неделям и цель для категории разобраны в отдельной [статье о sell-through](post:sell-through-rate).",
     },
     { type: "h2", id: "istochniki", text: "Источники определений, правил учёта и данных компаний" },
     {

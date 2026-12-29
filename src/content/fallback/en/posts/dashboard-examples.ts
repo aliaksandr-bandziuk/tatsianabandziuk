@@ -141,6 +141,10 @@ export const post: Post = {
     },
     {
       type: "p",
+      text: "Before a report goes to the team, check it against the retail KPI dashboard checklist, one of the [free templates](page:free-templates) on this site.",
+    },
+    {
+      type: "p",
       text: "If your team already has data in Power BI but still prepares the Monday numbers by hand, the gap is usually the page design and the definitions rather than the data. That is the part I focus on when I build Power BI dashboards for retail brands.",
     },
   ],

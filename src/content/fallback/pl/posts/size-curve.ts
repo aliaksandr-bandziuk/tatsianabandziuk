@@ -125,7 +125,7 @@ M2  zakup w sztukach:  =ZAOKR(L2*$N$1;0)                                        
     },
     {
       type: "p",
-      text: "Krzywe aktualizuje się zwykle raz na sezon, przed planowaniem zakupów, na danych z ostatniego porównywalnego sezonu. Nową krzywą zawsze porównuję z poprzednią: jeśli udział rozmiaru zmienia się o kilka punktów procentowych, szukam przyczyny w danych, zanim zmienię zamówienie. Więcej o sell-through na poziomie rozmiaru i prognozie, z której wynika całkowita ilość zakupu, piszę w artykułach o sell-through i o prognozowaniu sprzedaży.",
+      text: "Krzywe aktualizuje się zwykle raz na sezon, przed planowaniem zakupów, na danych z ostatniego porównywalnego sezonu. Nową krzywą zawsze porównuję z poprzednią: jeśli udział rozmiaru zmienia się o kilka punktów procentowych, szukam przyczyny w danych, zanim zmienię zamówienie. Więcej o sell-through na poziomie rozmiaru i prognozie, z której wynika całkowita ilość zakupu, piszę w artykułach o [sell-through](post:sell-through-rate) i o [prognozowaniu sprzedaży](post:sales-forecasting).",
     },
     {
       type: "p",
