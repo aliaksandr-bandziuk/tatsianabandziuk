@@ -153,6 +153,7 @@ export const post: Post = {
       caption: "C is the new price, D units sold, E income, F the growth needed. With the example, 40% and growth of 2.6 give 312 units and 10,240.",
       code: "C9: =B$4*(1-A9)\nD9: =MIN(B$1,B$2*B9*B$3)\nE9: =D9*C9+(B$1-D9)*B$5\nF9: =IF(C9>B$5,(B$4-B$5)/(C9-B$5),\"none\")",
     },
+    { type: "p", text: "The same plan is ready as an [Excel template](file:markdown-plan-template.xlsx), no email needed. It also has a weekly review for 200 styles and a markdown log." },
     { type: "p", text: "For the weekly review, put stock in H, average weekly sales in I and weeks left in J:" },
     {
       type: "code",

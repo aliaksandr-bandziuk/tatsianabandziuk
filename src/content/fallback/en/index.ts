@@ -716,14 +716,14 @@ export const en: SiteContent = {
   },
   templates: {
     seo: {
-      title: "Free Open-to-Buy Excel Template and KPI Checklist",
+      title: "Free Retail Planning Excel Templates: OTB, WSSI, Markdown",
       description:
-        "Free open-to-buy Excel template for retail planners and a retail KPI dashboard checklist for Power BI. Structured, documented, ready to adapt.",
+        "Free Excel templates for retail planning: open to buy, weekly sales and stock (WSSI), markdown plan, 4-5-4 calendar, plus a KPI dashboard checklist.",
     },
     eyebrow: "Free templates",
-    h1: "Free Open-to-Buy Excel Template and Retail KPI Dashboard Checklist",
+    h1: "Free Excel Templates for Retail Planning: Open to Buy, WSSI and Markdowns",
     intro:
-      "Two free working files for retail and fashion planners: an open-to-buy Excel template with monthly phasing and a checklist for a retail KPI dashboard in Power BI. Both are sent by email and ready to adapt to your categories and markets.",
+      "Five free working files for retail and fashion planners. The open-to-buy Excel template and the KPI dashboard checklist for Power BI are sent by email. The weekly stock plan (WSSI), the markdown plan and the 4-5-4 calendar can be downloaded below without email.",
     items: [
       {
         title: "Open-to-Buy Excel Template for Retail Planning",
@@ -754,7 +754,7 @@ export const en: SiteContent = {
       "A definitions tab that says how and by whom each figure is calculated",
       "A one-page guide on using the template in a seasonal planning cycle and handing it over",
     ],
-    formTitle: "Download the Free Retail Planning Templates",
+    formTitle: "Get the Open-to-Buy Template and KPI Checklist by Email",
     formText:
       "Leave your email and both files arrive in one message. No newsletter, and your address is never shared.",
     panelTitle: "Free Open-to-Buy Excel Template and Retail KPI Dashboard Checklist",
@@ -764,13 +764,44 @@ export const en: SiteContent = {
     button: "Send me both templates",
     courseNote:
       "Power BI and Excel courses for retail analysts are in preparation. No newsletter, and your address is never shared.",
+    downloadsTitle: "Retail Planning Excel Templates to Download Without Email",
+    downloadsText: "Standard Excel formulas, no macros. Yellow cells are for your figures.",
+    downloadLabel: "Download",
+    downloads: [
+      {
+        title: "WSSI Template: Weekly Sales, Stock and Intake Plan",
+        text: "Plan up to 26 weeks. The sheet shows closing stock, forward cover and how much of each delivery to add or cancel.",
+        files: ["wssi-template.xlsx"],
+        postKey: "wssi",
+        postLabel: "How to use the WSSI",
+      },
+      {
+        title: "Markdown Plan Template: Depth, Timing and Weekly Review",
+        text: "Compares up to eight markdowns now and later, flags slow styles every week and keeps a log that shows your own sales growth by markdown depth.",
+        files: ["markdown-plan-template.xlsx"],
+        postKey: "markdown-strategy",
+        postLabel: "How to plan markdowns",
+      },
+      {
+        title: "4-5-4 Retail Calendar 2026–2028",
+        text: "Weeks, months, quarters and holidays for three retail years. The CSV has one row per day for Power BI or a database.",
+        files: ["4-5-4-retail-calendar-2026-2028.xlsx", "4-5-4-retail-calendar-2026-2028.pdf", "4-5-4-retail-calendar-days.csv"],
+        postKey: "retail-calendar-454",
+        postLabel: "How the 4-5-4 calendar works",
+      },
+    ],
     relatedTitle: "Retail Planning Articles Related to the Free Templates",
-    faqTitle: "Free Open-to-Buy Template and KPI Checklist FAQ",
+    faqTitle: "Free Retail Planning Templates FAQ",
     faq: [
       {
         question: "Is the open-to-buy Excel template free?",
         answer:
           "Yes. Both the open-to-buy Excel template and the retail KPI dashboard checklist are free. Leave your email and both files arrive in one message, with no newsletter.",
+      },
+      {
+        question: "Which templates can I download without email?",
+        answer:
+          "The WSSI template, the markdown plan and the 4-5-4 retail calendar. They download straight from this page. The open-to-buy template and the KPI dashboard checklist are sent by email.",
       },
       {
         question: "Which Excel version does the template need?",

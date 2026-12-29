@@ -472,6 +472,11 @@ export type TemplatesContent = Dated & {
   chips: string[];
   button: string;
   courseNote: string;
+  /** Files that need no email: names in public/downloads, the button shows the format. */
+  downloadsTitle?: string;
+  downloadsText?: string;
+  downloadLabel?: string;
+  downloads?: { title: string; text: string; files: string[]; postKey: string; postLabel: string }[];
   relatedTitle: string;
   faqTitle?: string;
   faq?: FaqItem[];

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getContent, latestPosts, localeParams, pageMetadata } from "@/content";
+import Link from "next/link";
+import { getContent, latestPosts, localeParams, pageMetadata, postByKey, postHref } from "@/content";
 import { FaqSection, PostCard, SectionHead } from "@/app/components/site/Blocks";
 import DataSheet, { type SheetColumn, type SheetRow } from "@/app/components/site/DataSheet";
 import { EmailSignup } from "@/app/components/site/Forms";
@@ -11,6 +12,8 @@ export async function generateMetadata(props: { params: Promise<{ lang: string }
   const params = await props.params;
   return pageMetadata(params.lang, (await getContent(params.lang)).templates.seo, () => "/free-templates");
 }
+
+const FORMAT: Record<string, string> = { xlsx: "Excel", pdf: "PDF", csv: "CSV" };
 
 /** Preview of the open-to-buy sheet (placeholder figures). */
 const OTB_COLUMNS: Record<string, SheetColumn[]> = {
@@ -113,6 +116,39 @@ export default async function FreeTemplatesPage(props: { params: Promise<{ lang:
           </div>
         </div>
       </section>
+
+      {p.downloads && p.downloads.length > 0 && (
+        <section className="container section" id="download">
+          <SectionHead title={p.downloadsTitle ?? p.h1} aside={<p className="body">{p.downloadsText}</p>} />
+          <div className={p.downloads.length === 3 ? "grid-3" : "grid-2"}>
+            {p.downloads.map((d, i) => {
+              const post = postByKey(c, d.postKey);
+              return (
+                <article key={d.title} className={s.download} data-reveal data-reveal-delay={String(i * 100)}>
+                  <h3 className="h3">{d.title}</h3>
+                  <p className="body">{d.text}</p>
+                  <ul>
+                    {d.files.map((f) => (
+                      <li key={f}>
+                        <a className="link" href={`/downloads/${f}`} download>
+                          {p.downloadLabel} {FORMAT[f.split(".").pop() ?? ""] ?? f}
+                        </a>
+                      </li>
+                    ))}
+                    {post && (
+                      <li>
+                        <Link className="link" href={postHref(lang, post.slug)}>
+                          {d.postLabel}
+                        </Link>
+                      </li>
+                    )}
+                  </ul>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       <section className="container section">
         <SectionHead title={p.relatedTitle} />

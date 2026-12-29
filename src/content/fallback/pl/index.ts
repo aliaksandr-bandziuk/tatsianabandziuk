@@ -693,14 +693,14 @@ export const pl: SiteContent = {
   },
   templates: {
     seo: {
-      title: "Darmowy szablon Excel open-to-buy i checklista dashboardu",
+      title: "Darmowe szablony Excel dla handlu: zakupy, zapas, obniżki",
       description:
-        "Darmowy szablon Excel do budżetu zakupów open-to-buy i checklista dashboardu KPI w Power BI. Gotowe do dostosowania dla zespołów w handlu.",
+        "Darmowe szablony Excel dla handlu: budżet zakupów open to buy, plan sprzedaży i zapasów według tygodni, plan obniżek cen oraz checklista dashboardu KPI.",
     },
     eyebrow: "Darmowe szablony",
-    h1: "Darmowy szablon Excel open-to-buy i checklista dashboardu KPI",
+    h1: "Darmowe szablony Excel dla handlu: budżet zakupów, plan zapasów i plan obniżek",
     intro:
-      "Darmowy szablon Excel do budżetu zakupów open-to-buy i checklista dashboardu KPI w Power BI, przygotowane na podstawie praktyki w handlu modowym. Oba pliki wysyłam e-mailem; można je od razu dostosować do własnych kategorii i rynków.",
+      "Cztery darmowe pliki dla zespołów planowania w handlu. Szablon budżetu zakupów open-to-buy i checklista dashboardu KPI w Power BI przychodzą e-mailem. Plan sprzedaży i zapasów według tygodni oraz plan obniżek cen można pobrać poniżej bez podawania adresu.",
     items: [
       {
         title: "Szablon Excel open-to-buy do planowania zakupów",
@@ -730,7 +730,7 @@ export const pl: SiteContent = {
       "Checklista dashboardu z dwunastoma punktami kontroli przed udostępnieniem",
       "Jednostronicowa instrukcja przekazania modelu zespołowi planowania",
     ],
-    formTitle: "Pobierz darmowe szablony Excel dla handlu",
+    formTitle: "Otrzymaj szablon open-to-buy i checklistę dashboardu e-mailem",
     formText: "Jedna wiadomość e-mail z dwoma plikami. Bez newslettera i bez przekazywania adresu innym firmom.",
     panelTitle: "Darmowe szablony Excel i Power BI do analityki sprzedaży",
     panelText:
@@ -738,6 +738,25 @@ export const pl: SiteContent = {
     chips: ["Szablon Excel open-to-buy", "Checklista dashboardu KPI"],
     button: "Wyślij mi oba szablony",
     courseNote: "Kursy Power BI i Excel dla analityków w handlu — wkrótce. Bez newslettera i bez przekazywania adresu.",
+    downloadsTitle: "Szablony Excel do pobrania bez podawania e-maila",
+    downloadsText: "Zwykłe formuły Excela, bez makr. Własne liczby wpisuje się w żółte komórki.",
+    downloadLabel: "Pobierz",
+    downloads: [
+      {
+        title: "Szablon planu sprzedaży, zapasów i dostaw według tygodni (WSSI)",
+        text: "Plan na maksymalnie 26 tygodni. Arkusz pokazuje zapas końcowy, pokrycie i to, o ile zwiększyć lub zmniejszyć każdą dostawę.",
+        files: ["szablon-plan-sprzedazy-zapasow-dostaw.xlsx"],
+        postKey: "wssi",
+        postLabel: "Jak korzystać z planu tygodniowego",
+      },
+      {
+        title: "Szablon planu obniżek cen: głębokość, termin i przegląd modeli",
+        text: "Porównuje do ośmiu obniżek teraz i później, co tydzień wskazuje wolno sprzedające się modele i prowadzi dziennik, z którego wychodzi własny wzrost sprzedaży.",
+        files: ["szablon-plan-obnizek-cen.xlsx"],
+        postKey: "markdown-strategy",
+        postLabel: "Jak zaplanować obniżki cen",
+      },
+    ],
     relatedTitle: "Artykuły o planowaniu zakupów i raportowaniu sprzedaży",
     faqTitle: "Darmowe szablony Excel — pytania",
     faq: [
@@ -745,6 +764,11 @@ export const pl: SiteContent = {
         question: "Czy szablon jest darmowy?",
         answer:
           "Tak. Szablon Excel open-to-buy i checklista dashboardu KPI są bezpłatne. Wystarczy podać adres e-mail, na który zostaną wysłane oba pliki; adres nie jest używany do newslettera ani przekazywany innym firmom.",
+      },
+      {
+        question: "Które szablony można pobrać bez podawania e-maila?",
+        answer:
+          "Plan sprzedaży, zapasów i dostaw według tygodni oraz plan obniżek cen. Pobiera się je bezpośrednio z tej strony. Szablon open-to-buy i checklista dashboardu KPI przychodzą e-mailem.",
       },
       {
         question: "Jaka wersja Excela jest potrzebna?",

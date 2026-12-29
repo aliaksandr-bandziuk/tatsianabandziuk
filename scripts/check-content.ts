@@ -285,6 +285,10 @@ for (const lang of Object.keys(CONTENT) as Locale[]) {
   ];
   for (const [name, page] of faqPages) if (!page.faq || page.faq.length < 3) err(`${lang} ${name}: needs a FAQ block with at least 3 items`);
 
+  for (const d of c.templates.downloads ?? []) {
+    if (!c.posts.some((x) => x.key === d.postKey)) err(`${lang} template "${d.title}": unknown post "${d.postKey}"`);
+    for (const f of d.files) if (!existsSync(`public/downloads/${f}`)) err(`${lang} template "${d.title}": no file "${f}"`);
+  }
   for (const s of c.services) if (s.caseStudyKey && !c.caseStudies.some((x) => x.key === s.caseStudyKey)) err(`${lang} service ${s.key}: unknown case "${s.caseStudyKey}"`);
   for (const s of c.caseStudies) if (!c.services.some((x) => x.key === s.serviceKey)) err(`${lang} case ${s.key}: unknown service "${s.serviceKey}"`);
 

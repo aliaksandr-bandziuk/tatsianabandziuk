@@ -455,6 +455,26 @@
   overflow: hidden;
 }
 
+/* A file to download without email */
+.download {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px 24px;
+  background: var(--sand);
+  border-radius: 12px;
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin: auto 0 0;
+    padding: 8px 0 0;
+    list-style: none;
+    font-size: 14.5px;
+  }
+}
+
 .previewMedia {
   padding: 24px 24px 18px;
   background: var(--sand-2);

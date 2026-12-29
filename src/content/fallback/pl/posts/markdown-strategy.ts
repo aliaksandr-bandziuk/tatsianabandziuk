@@ -161,6 +161,7 @@ export const post: Post = {
       caption: "C to nowa cena, D sprzedane sztuki, E wpływy, F potrzebny wzrost. W przykładzie obniżka 40% i wzrost 2,6 dają 312 sztuk i 10 240 zł.",
       code: "C9: =B$4*(1-A9)\nD9: =MIN(B$1;B$2*B9*B$3)\nE9: =D9*C9+(B$1-D9)*B$5\nF9: =JEŻELI(C9>B$5;(B$4-B$5)/(C9-B$5);\"brak\")",
     },
+    { type: "p", text: "Ten sam plan jest gotowy jako [szablon Excel](file:szablon-plan-obnizek-cen.xlsx), do pobrania bez e-maila. Zawiera też tygodniowy przegląd 200 modeli i dziennik obniżek." },
     { type: "p", text: "Do przeglądu tygodniowego wpisz zapas w H, średnią sprzedaż tygodniową w I, a tygodnie do końca sezonu w J:" },
     {
       type: "code",
