@@ -438,6 +438,7 @@ export const calculators: CalculatorPage[] = [
         items: [
           "Koszt sprzedanych towarów i przeciętny zapas wpisuje się w tych samych cenach, najczęściej w cenach zakupu.",
           "Przeciętny zapas wpisuje się w cenach zakupu. Jeśli nie jest znany, zakładka „Policz ze stanów miesięcznych” obliczy go ze stanu początkowego i stanów na koniec każdego miesiąca.",
+          "Jeśli znane są tylko sprzedaż i marża, zakładka „Znam tylko sprzedaż i marżę” obliczy koszt sprzedanych towarów ze sprzedaży netto i marży.",
           "Liczba dni okresu to 365 dla roku, 90 dla kwartału lub długość sezonu.",
           "Pokrycie zapasu liczy się osobno, w sztukach: obecny zapas i średnia sprzedaż z ostatnich tygodni.",
         ],

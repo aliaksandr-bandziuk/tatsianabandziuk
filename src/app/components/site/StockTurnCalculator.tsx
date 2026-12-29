@@ -6,12 +6,13 @@ import { STOCK_TURN_CALCULATOR_TEXT } from "@/content/stockTurnCalculatorText";
 import { LOCALE, parse } from "./Calculator";
 import s from "./calculator.module.scss";
 
-type Mode = "known" | "balances";
-type FieldId = "cogs" | "avgInventory" | "periodDays" | "stock" | "weeklySales";
+const MODES = ["known", "balances", "sales"] as const;
+type Mode = (typeof MODES)[number];
+type FieldId = "cogs" | "sales" | "margin" | "avgInventory" | "periodDays" | "stock" | "weeklySales";
 
 /** Example year with a season: the average is 150,000, the opening and closing balances alone give 115,000. */
 const BALANCES = [110, 120, 155, 170, 160, 145, 135, 140, 165, 180, 170, 145, 120].map((n) => n * 1000);
-const START: Record<FieldId, number> = { cogs: 600000, avgInventory: 150000, periodDays: 365, stock: 1200, weeklySales: 150 };
+const START: Record<FieldId, number> = { cogs: 600000, sales: 1200000, margin: 50, avgInventory: 150000, periodDays: 365, stock: 1200, weeklySales: 150 };
 
 type Props = { title: string; labels: Record<string, string>; note?: string; hint: string; lang: string };
 
@@ -28,9 +29,9 @@ export default function StockTurnCalculator({ title, labels, note, hint, lang }:
 
   const num = (id: FieldId) => parse(raw[id], lang);
   const list = stocks.map((x) => parse(x, lang));
-  const cogs = num("cogs");
+  const cogs = mode === "sales" ? (num("margin") < 100 ? num("sales") * (1 - num("margin") / 100) : NaN) : num("cogs");
   const days = num("periodDays");
-  const avg = mode === "known" ? num("avgInventory") : averageStock(list);
+  const avg = mode === "balances" ? averageStock(list) : num("avgInventory");
 
   const daysOf = (stock: number | null) => (stock !== null && stock > 0 && cogs > 0 && days > 0 ? (stock * days) / cogs : null);
   const result = daysOf(avg);
@@ -54,7 +55,7 @@ export default function StockTurnCalculator({ title, labels, note, hint, lang }:
   const field = (id: FieldId, n: number) => (
     <label key={id} className={s.cell} htmlFor={`${uid}-${id}`}>
       <span className={s.addr}>A{n}</span>
-      <span className={s.label}>{labels[id] ?? id}</span>
+      <span className={s.label}>{id === "sales" ? t.salesField : id === "margin" ? t.marginField : (labels[id] ?? id)}</span>
       <input
         id={`${uid}-${id}`}
         inputMode="decimal"
@@ -77,8 +78,13 @@ export default function StockTurnCalculator({ title, labels, note, hint, lang }:
     </output>
   );
 
-  const fields: FieldId[] = mode === "known" ? ["cogs", "avgInventory", "periodDays"] : ["cogs", "periodDays"];
+  const fields: FieldId[] = {
+    known: ["cogs", "avgInventory", "periodDays"] as FieldId[],
+    balances: ["cogs", "periodDays"] as FieldId[],
+    sales: ["sales", "margin", "avgInventory", "periodDays"] as FieldId[],
+  }[mode];
   const main: [string, string][] = [
+    ...(mode === "sales" ? ([[t.cogs, show(cogs)]] as [string, string][]) : []),
     ...(mode === "balances" ? ([[t.average, show(avg)]] as [string, string][]) : []),
     [labels.days ?? "days", show(result, nf1)],
     [labels.turns ?? "turns", turns === null ? "—" : `${nf.format(turns)}×`],
@@ -88,9 +94,9 @@ export default function StockTurnCalculator({ title, labels, note, hint, lang }:
   return (
     <figure className={s.calc} data-reveal>
       <figcaption className={s.head}>{title}</figcaption>
-      <fieldset className={`${s.tabs} ${s.two}`}>
+      <fieldset className={`${s.tabs} ${s.three}`}>
         <legend className={s.srOnly}>{t.modes}</legend>
-        {(["known", "balances"] as const).map((m) => (
+        {MODES.map((m) => (
           <label key={m} className={s.tab}>
             <input type="radio" name={`${uid}-mode`} value={m} checked={mode === m} onChange={() => setMode(m)} />
             <span>{t[m]}</span>

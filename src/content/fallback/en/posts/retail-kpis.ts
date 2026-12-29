@@ -161,7 +161,7 @@ export const post: Post = {
     },
     {
       question: "What is a good stock turnover ratio?",
-      answer: "It depends on the category. As a rule of thumb, seasonal fashion apparel often turns 3 to 6 times a year, while footwear and slow-moving categories turn less. The best benchmark is your own brand’s trend by category over several seasons.",
+      answer: "Clothing stores usually turn their stock two to three times a year when both cost of goods sold and stock are at cost. US clothing stores stayed between 2.6 and 3.1 in every year from 1993 to 2025 except 2020. The best benchmark is your own brand’s trend by category over several seasons.",
     },
     {
       question: "How do I calculate GMROI in Excel?",

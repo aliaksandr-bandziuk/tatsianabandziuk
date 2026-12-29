@@ -242,11 +242,7 @@
   }
 }
 
-/* Stock turn calculator: two tabs, a strip of monthly balances, reading of the result. */
-.two {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
+/* Stock turn calculator: three tabs, a strip of monthly balances, reading of the result. */
 .three {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
