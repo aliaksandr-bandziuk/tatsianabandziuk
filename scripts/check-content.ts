@@ -16,7 +16,7 @@ import { pl } from "../src/content/fallback/pl";
 import { ru } from "../src/content/fallback/ru";
 import { CALCULATORS, CASE_SLUGS, CATEGORY_SLUGS, POSTS, SERVICE_SLUGS } from "../src/content/fallback/registry";
 import { dayToIso, lastYear, retailWeek, weeksInYear, yearStart } from "../src/content/retailCalendar";
-import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, markdownPlan, openToBuy, promotionGrowth, type StoreRow, solveMargin, type MarginInput } from "../src/content/calculators";
+import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, markdownPlan, median, openToBuy, priceLadder, promotionGrowth, type StoreRow, solveMargin, type MarginInput } from "../src/content/calculators";
 import type { AccentHeading, Locale, SiteContent } from "../src/content/types";
 
 const errors: string[] = [];
@@ -188,6 +188,16 @@ for (const patch of [{ mode: "priceFromMargin", targetMargin: 100 }, { cost: NaN
   const need = [0.2, 0.3, 0.4, 0.5].map((m) => [10, 20].map((f) => promotionGrowth(50, f, m)?.toFixed(2)).join("/")).join();
   if (need !== "1.33/1.50,1.60/2.00,2.00/3.00,2.67/6.00") err(`markdown break-even: ${need}`);
   if (markdownPlan({ ...input, stock: 50 })[4].income !== 1250 || promotionGrowth(50, 30, 0.4) !== null) err("markdown plan: sold-out stock or a price at the floor is wrong");
+}
+
+/** Price ladder: the figures printed in the articles and the median of an even and an odd list. */
+{
+  const rows = [[29, 6, 240], [39, 5, 220], [49, 12, 310], [69, 9, 130], [89, 4, 100]].map(([price, styles, units]) => ({ price, styles, units }));
+  const l = priceLadder(rows, { entry: 0.8, top: 1.3 });
+  const got = l && `${l.typical} ` + l.rows.map((r) => [r.tier, r.index?.toFixed(2), r.step === null ? "-" : Math.round(r.step * 100)].join("/")).join();
+  if (got !== "49 0/1.44/-,0/1.58/34,1/0.93/26,2/0.52/41,2/0.90/29") err(`price ladder: ${got}`);
+  if (Math.abs(median([69.99, 134.99, 144, 149.99, 209.99, 299, 450, 489]) - 179.99) > 1e-9 || median([3, 1, 2]) !== 2) err("price ladder: wrong median");
+  if (priceLadder([{ price: 10, styles: 1, units: 0 }, { price: 20, styles: 1, units: 0 }], { entry: 0.8, top: 1.3 })?.typical !== 15) err("price ladder: wrong typical price for two styles");
 }
 
 /** The 4-5-4 calendar: dates printed in the article, 53-week years, and both ways to pick last year's week. */

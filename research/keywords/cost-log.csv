@@ -630,3 +630,15 @@ timestamp,endpoint,cache_name,tasks,cost_usd
 2026-12-29T13:42:46.906Z,/v3/serp/google/organic/live/advanced,mdserp-pl-wyprzedaż-sezonowa-2026-12-29,1,0.00415
 2026-12-29T13:42:50.685Z,/v3/serp/google/organic/live/advanced,mdserp-kz-уценка-товара-2026-12-29,1,0.00415
 2026-12-29T13:42:57.177Z,/v3/serp/google/organic/live/advanced,mdserp-kz-влияние-скидки-на-прибыль-2026-12-29,1,0.00415
+2026-12-29T14:31:54.653Z,/v3/dataforseo_labs/google/keyword_overview/live,psvol-us-2026-12-29,1,0.01548
+2026-12-29T14:31:55.140Z,/v3/dataforseo_labs/google/keyword_overview/live,psvol-uk-2026-12-29,1,0.01512
+2026-12-29T14:31:55.345Z,/v3/dataforseo_labs/google/keyword_overview/live,psvol-pl-2026-12-29,1,0.01236
+2026-12-29T14:31:55.633Z,/v3/dataforseo_labs/google/keyword_overview/live,psvol-ua-2026-12-29,1,0.01404
+2026-12-29T14:31:56.051Z,/v3/dataforseo_labs/google/keyword_overview/live,psvol-kz-2026-12-29,1,0.01308
+2026-12-29T14:32:03.293Z,/v3/serp/google/organic/live/advanced,psserp-us-price-ladder-2026-12-29,1,0.00415
+2026-12-29T14:32:06.336Z,/v3/serp/google/organic/live/advanced,psserp-us-price-architecture-2026-12-29,1,0.00415
+2026-12-29T14:32:13.691Z,/v3/serp/google/organic/live/advanced,psserp-us-price-lining-2026-12-29,1,0.00415
+2026-12-29T14:32:17.101Z,/v3/serp/google/organic/live/advanced,psserp-kz-ценовой-сегмент-это-2026-12-29,1,0.00415
+2026-12-29T14:32:20.529Z,/v3/serp/google/organic/live/advanced,psserp-ua-ценовые-сегменты-одежды-2026-12-29,1,0.00415
+2026-12-29T14:32:24.861Z,/v3/serp/google/organic/live/advanced,psserp-pl-półka-cenowa-2026-12-29,1,0.004
+2026-12-29T14:32:29.506Z,/v3/serp/google/organic/live/advanced,psserp-pl-segmenty-cenowe-2026-12-29,1,0.00415

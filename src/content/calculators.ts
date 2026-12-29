@@ -74,6 +74,8 @@ export const CALCULATOR_FIELDS: Record<CalculatorKind, { inputs: Field[]; result
   openToBuy: { inputs: [], results: [] },
   // Own component (MarkdownPlanner.tsx): computed by markdownPlan below, the texts are in markdownPlanText.ts.
   markdownPlan: { inputs: [], results: [] },
+  // Own component (PriceLadderTool.tsx): computed by priceLadder below, the texts are in priceLadderText.ts.
+  priceLadder: { inputs: [], results: [] },
 };
 
 /* ---------- margin calculator ---------- */
@@ -367,4 +369,50 @@ export function markdownPlan({ stock, weekly, weeks, price, salvage, wait, steps
 export function promotionGrowth(price: number, floor: number, markdown: number): number | null {
   const low = price * (1 - markdown);
   return low - floor > 1e-9 && price > floor ? (price - floor) / (low - floor) : null;
+}
+
+/* ---------- price ladder ---------- */
+
+export function median(values: number[]): number {
+  const v = [...values].sort((a, b) => a - b);
+  const half = v.length >> 1;
+  return v.length % 2 ? v[half] : (v[half - 1] + v[half]) / 2;
+}
+
+/** Price ÷ market median at which the next brand segment starts: lower middle, upper middle, premium. Our own cut-offs, not a standard. */
+export const SEGMENT_LIMITS = [0.6, 1, 2];
+
+export type LadderRow = { price: number; styles: number; units: number };
+/** Tier limits as shares of the typical price: up to `entry` is the entry tier, from `top` the top one. */
+export type LadderLimits = { entry: number; top: number };
+
+/** Rows come back in the order given. `typical`: median price of the styles. `step`: distance from the next lower price that has styles. */
+export function priceLadder(rows: LadderRow[], { entry, top }: LadderLimits) {
+  const styles = rows.reduce((n, r) => n + r.styles, 0);
+  const units = rows.reduce((n, r) => n + r.units, 0);
+  if (!styles) return null;
+  const sorted = [...rows].filter((r) => r.styles > 0).sort((a, b) => a.price - b.price);
+  const at = (share: number) => {
+    let sum = 0;
+    for (const r of sorted) if ((sum += r.styles) >= share - 1e-9) return r.price;
+    return sorted[sorted.length - 1].price;
+  };
+  // Middle of the list of styles; with an even number, the mean of the two in the middle.
+  const typical = styles % 2 === 0 ? (at(styles / 2) + at(styles / 2 + 1)) / 2 : at((styles + 1) / 2);
+  return {
+    typical,
+    rows: rows.map((r) => {
+      const below = sorted.filter((x) => x.price < r.price).pop();
+      const styleShare = r.styles / styles;
+      const unitShare = units ? r.units / units : null;
+      return {
+        price: r.price,
+        tier: r.price <= typical * entry ? 0 : r.price >= typical * top ? 2 : 1,
+        styleShare,
+        unitShare,
+        index: unitShare !== null && styleShare > 0 ? unitShare / styleShare : null,
+        step: below ? r.price / below.price - 1 : null,
+      };
+    }),
+  };
 }
