@@ -642,3 +642,9 @@ timestamp,endpoint,cache_name,tasks,cost_usd
 2026-12-29T14:32:20.529Z,/v3/serp/google/organic/live/advanced,psserp-ua-ценовые-сегменты-одежды-2026-12-29,1,0.00415
 2026-12-29T14:32:24.861Z,/v3/serp/google/organic/live/advanced,psserp-pl-półka-cenowa-2026-12-29,1,0.004
 2026-12-29T14:32:29.506Z,/v3/serp/google/organic/live/advanced,psserp-pl-segmenty-cenowe-2026-12-29,1,0.00415
+2026-12-29T15:31:19.687Z,/v3/dataforseo_labs/google/keyword_overview/live,pbvol-pl-2026-12-29,1,0.01428
+2026-12-29T15:31:20.687Z,/v3/dataforseo_labs/google/keyword_overview/live,pbvol-us-2026-12-29,1,0.01416
+2026-12-29T15:31:20.870Z,/v3/dataforseo_labs/google/keyword_overview/live,pbvol-kz-2026-12-29,1,0.01248
+2026-12-29T15:31:24.114Z,/v3/serp/google/organic/live/advanced,pbserp-pl-power-bi-dla-handlu-2026-12-29,1,0.00415
+2026-12-29T15:31:28.809Z,/v3/serp/google/organic/live/advanced,pbserp-pl-raport-sprzedaży-power-bi-2026-12-29,1,0.00415
+2026-12-29T15:31:40.635Z,/v3/serp/google/organic/live/advanced,pbserp-pl-power-bi-dashboard-przykłady-2026-12-29,1,0.00415

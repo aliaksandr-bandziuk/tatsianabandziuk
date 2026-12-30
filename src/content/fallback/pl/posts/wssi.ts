@@ -118,7 +118,7 @@ export const post: Post = {
       ],
     },
     { type: "p", text: "Cała branża ma równiejszą sprzedaż niż jedna firma, dlatego we własnym planie trzeba się liczyć z większym błędem. Pokazują to dwa ostatnie wiersze, policzone na otwartych danych pojedynczych firm. W sklepie z upominkami prognoza była wyraźnie lepsza. W sieci odzieżowej prawie nie pomogła." },
-    { type: "p", text: "Powód leży prawdopodobnie w danych. Plik sieci zawiera próbkę 338 produktów, które w 2025 roku sprzedawały się łącznie po około 220 sztuk tygodniowo, a ich sprzedaż z czasem wygasa. Przy tak małych liczbach jeden nietypowy tydzień z zeszłego roku psuje całą prognozę." },
+    { type: "p", text: "Powód leży prawdopodobnie w danych. Plik sieci zawiera tylko 338 produktów, które w 2025 roku sprzedawały się łącznie po około 220 sztuk tygodniowo, a ich sprzedaż z czasem wygasa. Przy tak małych liczbach jeden nietypowy tydzień z zeszłego roku psuje całą prognozę." },
     { type: "p", text: "Pokrycie jest więc tak dobre jak prognoza, z której powstało. Zanim zaczniesz na nim polegać, zrób taki sam test na własnych minionych tygodniach. Jeśli sprzedaż z zeszłego roku nie daje lepszego wyniku niż ostatnie cztery tygodnie, planuj na poziomie większej kategorii, a znane wydarzenia dopisz ręcznie." },
     { type: "p", text: "Test ma ograniczenia. Dane branżowe są miesięczne i w wartości, więc tygodnie jednego miesiąca są w nich jednakowe. Porównywalny szereg Eurostatu dla Polski kończy się w 2020 roku, a rok pandemii pominięto. Dla nowej kategorii nie ma zeszłorocznej sprzedaży, wtedy bierze się sezon podobnej." },
     { type: "h2", id: "plan-w-excelu", text: "Plan sprzedaży i dostaw w Excelu krok po kroku" },

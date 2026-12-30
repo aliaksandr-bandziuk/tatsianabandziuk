@@ -10,13 +10,13 @@
  * - the margin calculator returns the figures the articles quote
  * Exit code 1 on any error. Warnings (placeholders) are listed but do not fail.
  */
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { en } from "../src/content/fallback/en";
 import { pl } from "../src/content/fallback/pl";
 import { ru } from "../src/content/fallback/ru";
 import { CALCULATORS, CASE_SLUGS, CATEGORY_SLUGS, POSTS, SERVICE_SLUGS } from "../src/content/fallback/registry";
 import { dayToIso, lastYear, retailWeek, weeksInYear, yearStart } from "../src/content/retailCalendar";
-import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, markdownPlan, median, openToBuy, priceLadder, promotionGrowth, type StoreRow, solveMargin, type MarginInput } from "../src/content/calculators";
+import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, markdownPlan, median, openToBuy, priceLadder, promotionGrowth, salesReport, salesTotals, type SalesSample, type StoreRow, solveMargin, type MarginInput } from "../src/content/calculators";
 import type { AccentHeading, Locale, SiteContent } from "../src/content/types";
 
 const errors: string[] = [];
@@ -198,6 +198,18 @@ for (const patch of [{ mode: "priceFromMargin", targetMargin: 100 }, { cost: NaN
   if (got !== "49 0/1.44/-,0/1.58/34,1/0.93/26,2/0.52/41,2/0.90/29") err(`price ladder: ${got}`);
   if (Math.abs(median([69.99, 134.99, 144, 149.99, 209.99, 299, 450, 489]) - 179.99) > 1e-9 || median([3, 1, 2]) !== 2) err("price ladder: wrong median");
   if (priceLadder([{ price: 10, styles: 1, units: 0 }, { price: 20, styles: 1, units: 0 }], { entry: 0.8, top: 1.3 })?.typical !== 15) err("price ladder: wrong typical price for two styles");
+}
+
+/** Sales report example: the figures printed in the articles, from the file the page loads. */
+{
+  const sample = JSON.parse(readFileSync("public/downloads/sales-report-sample.json", "utf8")) as SalesSample;
+  const year = salesReport(sample.rows, { end: 103, span: 52 });
+  const show = (t: ReturnType<typeof salesTotals> | null) => t && [t.sales, t.units, t.price?.toFixed(2), ((t.margin ?? 0) * 100).toFixed(1), ((t.discount ?? 0) * 100).toFixed(1)].join("/");
+  if (show(year.now) !== "386860/11403/33.93/50.6/4.3" || show(year.before) !== "623464/19465/32.03/50.2/6.6") err(`sales report: ${show(year.now)} ${show(year.before)}`);
+  const parts = year.byCategory(sample.categories);
+  if (parts.reduce((n, p) => n + p.now.sales, 0) !== year.now.sales || parts[10].now.margin?.toFixed(3) !== "-0.234") err("sales report: categories do not add up");
+  if (salesReport(sample.rows, { end: 102, span: 52 }).before !== null || salesReport(sample.rows, { end: 52, span: 1 }).before?.sales !== 5228) err("sales report: wrong last-year period");
+  if (year.trend.length !== 52 || year.trend.reduce((n, w) => n + w.now, 0) !== year.now.sales) err("sales report: the chart does not match the card");
 }
 
 /** The 4-5-4 calendar: dates printed in the article, 53-week years, and both ways to pick last year's week. */

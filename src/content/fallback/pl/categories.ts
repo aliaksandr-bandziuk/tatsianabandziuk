@@ -5,7 +5,7 @@ export const categories: Category[] = [
   {
     ...categoryPlan("power-bi", "pl"),
     label: "Power BI",
-    h1: "Power BI w analityce handlu: artykuły i poradniki",
+    h1: "Artykuły o Power BI: miary DAX, model danych i uprawnienia",
     intro:
       "Artykuły o Power BI dla zespołów w handlu i modzie: miary DAX, raport sprzedaży, sell-through, pokrycie zapasu, RLS dla wielu rynków i przykłady dashboardów, które zespół handlowy naprawdę otwiera.",
     faqTitle: "Power BI w raportowaniu sprzedaży — pytania",
@@ -27,9 +27,9 @@ export const categories: Category[] = [
       },
     ],
     seo: {
-      title: "Blog Power BI: raporty i miary DAX dla handlu",
+      title: "Artykuły o Power BI: miary DAX, model danych i RLS",
       description:
-        "Artykuły o Power BI dla handlu: miary DAX, raporty sprzedaży, sell-through, RLS i przykłady dashboardów dla marek modowych.",
+        "Lista artykułów o Power BI: miary DAX, model danych, sell-through, LFL i RLS dla wielu rynków. Wzory i przykłady do skopiowania.",
     },
   },
   {

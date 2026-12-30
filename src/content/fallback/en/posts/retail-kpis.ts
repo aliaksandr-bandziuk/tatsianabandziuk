@@ -129,7 +129,7 @@ export const post: Post = {
     { type: "h2", id: "definitions-sheet", text: "Retail KPI Definitions Sheet" },
     {
       type: "p",
-      text: "Every argument about numbers I have seen in a trading meeting came back to definitions. A KPI definitions sheet settles them once. It is a simple table, kept next to the report, that nobody changes without agreement.",
+      text: "Every argument about numbers I have seen in a trading meeting came back to definitions. A KPI definitions sheet settles them once. It is a simple table, kept next to the report, that nobody changes without agreement. The [Power BI dashboard example](post:dashboard-examples) shows these KPIs on one page.",
     },
     {
       type: "table",

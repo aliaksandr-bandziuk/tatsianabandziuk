@@ -142,9 +142,10 @@ export type CaseStudy = {
  * - openToBuy: no labels; OpenToBuyPlanner.tsx takes its texts from openToBuyText.ts
  * - markdownPlan: no labels; MarkdownPlanner.tsx takes its texts from markdownPlanText.ts (articles only, no page)
  * - priceLadder: no labels; PriceLadderTool.tsx takes its texts from priceLadderText.ts (articles only, no page)
+ * - salesReport: no labels; SalesReportExample.tsx takes its texts from salesReportText.ts and its data from public/downloads/sales-report-sample.json
  */
 export type CalculatorKind =
-  "marginMarkup" | "sellThrough" | "gmroi" | "stockTurn" | "openToBuy" | "channelStock" | "retailCalendar" | "likeForLike" | "abcXyz" | "wssi" | "markdownPlan" | "priceLadder";
+  "marginMarkup" | "sellThrough" | "gmroi" | "stockTurn" | "openToBuy" | "channelStock" | "retailCalendar" | "likeForLike" | "abcXyz" | "wssi" | "markdownPlan" | "priceLadder" | "salesReport";
 
 export type ArticleBlock =
   | { type: "p"; text: string }

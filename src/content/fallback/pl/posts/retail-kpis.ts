@@ -171,7 +171,7 @@ GMROI = DIVIDE ( [Marża brutto], [Przeciętny zapas] )`,
     },
     {
       type: "p",
-      text: "Miara przeciętnego zapasu liczy średnią ze stanów tygodniowych w wybranym okresie, dlatego tabela zapasu powinna zawierać stan na koniec każdego tygodnia. Tak przygotowany model obsłuży jednocześnie raport sklepowy i raport towarowy dla zespołu produktu.",
+      text: "Miara przeciętnego zapasu liczy średnią ze stanów tygodniowych w wybranym okresie, dlatego tabela zapasu powinna zawierać stan na koniec każdego tygodnia. Tak przygotowany model obsłuży jednocześnie raport sklepowy i raport towarowy dla zespołu produktu. Gotowy układ strony jest w artykule o [raporcie sprzedaży w Power BI](post:dashboard-examples).",
     },
     {
       type: "p",

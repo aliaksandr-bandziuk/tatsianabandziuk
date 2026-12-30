@@ -756,6 +756,13 @@ export const pl: SiteContent = {
         postKey: "markdown-strategy",
         postLabel: "Jak zaplanować obniżki cen",
       },
+      {
+        title: "Wzór raportu sprzedaży w Excelu",
+        text: "Porównuje okres z tymi samymi tygodniami rok wcześniej i planem, pokazuje kategorie, sklepy i wykres 52 tygodni oraz sprawdza błędy w danych.",
+        files: ["raport-sprzedazy-wzor.xlsx"],
+        postKey: "dashboard-examples",
+        postLabel: "Jak czytać raport sprzedaży",
+      },
     ],
     relatedTitle: "Artykuły o planowaniu zakupów i raportowaniu sprzedaży",
     faqTitle: "Darmowe szablony Excel — pytania",
@@ -768,7 +775,7 @@ export const pl: SiteContent = {
       {
         question: "Które szablony można pobrać bez podawania e-maila?",
         answer:
-          "Plan sprzedaży, zapasów i dostaw według tygodni oraz plan obniżek cen. Pobiera się je bezpośrednio z tej strony. Szablon open-to-buy i checklista dashboardu KPI przychodzą e-mailem.",
+          "Raport sprzedaży, plan sprzedaży, zapasów i dostaw według tygodni oraz plan obniżek cen. Pobiera się je bezpośrednio z tej strony. Szablon open-to-buy i checklista dashboardu KPI przychodzą e-mailem.",
       },
       {
         question: "Jaka wersja Excela jest potrzebna?",

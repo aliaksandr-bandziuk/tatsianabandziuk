@@ -164,7 +164,7 @@ DIVIDE ( [Marża], [Sprzedaż netto] )`,
     { type: "h2", id: "sprawdzenie-miar-dax-w-excelu", text: "Jak sprawdzić miary DAX w Excelu" },
     {
       type: "p",
-      text: "Każdą nową miarę sprawdzam, zanim trafi do raportu. Najprościej użyć funkcji „Analizuj w programie Excel”, która łączy tabelę przestawną z modelem semantycznym Power BI. Wybieram mały, dobrze znany wycinek, na przykład jedną kategorię w jednym tygodniu, i liczę ten sam wskaźnik zwykłymi formułami z wierszy danych. Jeśli wyniki się różnią, przyczyną są zwykle relacje w modelu, puste wiersze wymiaru albo brak filtra dat.",
+      text: "Każdą nową miarę sprawdzam, zanim trafi do raportu. Jak miary układają się na stronie, pokazuje [interaktywny raport sprzedaży](post:dashboard-examples). Najprościej użyć funkcji „Analizuj w programie Excel”, która łączy tabelę przestawną z modelem semantycznym Power BI. Wybieram mały, dobrze znany wycinek, na przykład jedną kategorię w jednym tygodniu, i liczę ten sam wskaźnik zwykłymi formułami z wierszy danych. Jeśli wyniki się różnią, przyczyną są zwykle relacje w modelu, puste wiersze wymiaru albo brak filtra dat.",
     },
     {
       type: "p",

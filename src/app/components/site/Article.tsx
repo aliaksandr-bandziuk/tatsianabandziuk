@@ -24,6 +24,7 @@ import LikeForLikeCalculator from "./LikeForLikeCalculator";
 import OpenToBuyPlanner from "./OpenToBuyPlanner";
 import MarkdownPlanner from "./MarkdownPlanner";
 import PriceLadderTool from "./PriceLadderTool";
+import SalesReportExample from "./SalesReportExample";
 import RetailCalendar from "./RetailCalendar";
 import StockTurnCalculator from "./StockTurnCalculator";
 import WssiPlanner from "./WssiPlanner";
@@ -223,6 +224,8 @@ export async function ArticleBody({
                   <MarkdownPlanner title={b.title} note={b.note} hint={ui.calculatorHint} lang={lang} />
                 ) : b.kind === "priceLadder" ? (
                   <PriceLadderTool title={b.title} note={b.note} hint={ui.calculatorHint} lang={lang} />
+                ) : b.kind === "salesReport" ? (
+                  <SalesReportExample title={b.title} note={b.note} hint={ui.calculatorHint} lang={lang} />
                 ) : b.kind === "wssi" ? (
                   <WssiPlanner title={b.title} note={b.note} hint={ui.calculatorHint} lang={lang} />
                 ) : b.kind === "retailCalendar" ? (

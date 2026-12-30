@@ -187,7 +187,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "A trading report is a scheduled obligation, not a dashboard somebody opens when curious. Three things have to be written down next to it, and all three are organisational rather than technical.",
+      text: "A trading report is a scheduled obligation, not a dashboard somebody opens when curious. Three things have to be written down next to it, and all three are organisational rather than technical. For the page itself see the [interactive sales dashboard example](post:dashboard-examples).",
     },
     {
       type: "list",

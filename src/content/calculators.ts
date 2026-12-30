@@ -76,6 +76,7 @@ export const CALCULATOR_FIELDS: Record<CalculatorKind, { inputs: Field[]; result
   markdownPlan: { inputs: [], results: [] },
   // Own component (PriceLadderTool.tsx): computed by priceLadder below, the texts are in priceLadderText.ts.
   priceLadder: { inputs: [], results: [] },
+  salesReport: { inputs: [], results: [] },
 };
 
 /* ---------- margin calculator ---------- */
@@ -414,5 +415,43 @@ export function priceLadder(rows: LadderRow[], { entry, top }: LadderLimits) {
         step: below ? r.price / below.price - 1 : null,
       };
     }),
+  };
+}
+
+/* ---------- sales report example ---------- */
+
+/** One week of one category in one store: week number, category, store, units, net sales, cost of goods, discounts given. */
+export type SaleRow = [week: number, category: number, store: number, units: number, sales: number, cost: number, discount: number];
+export type SalesSample = { start: string; weeks: number; categories: string[]; stores: string[]; rows: SaleRow[] };
+/** `end`: last week of the period, `span`: its length in weeks. `category` and `store` are left out for all of them. */
+export type SalesFilter = { end: number; span: number; category?: number; store?: number };
+
+export function salesTotals(rows: SaleRow[]) {
+  const [units, sales, cost, discount] = [3, 4, 5, 6].map((i) => rows.reduce((n, r) => n + r[i], 0));
+  return {
+    units,
+    sales,
+    price: units ? sales / units : null,
+    margin: sales ? 1 - cost / sales : null,
+    discount: sales + discount ? discount / (sales + discount) : null,
+  };
+}
+export type SalesTotals = ReturnType<typeof salesTotals>;
+
+/** Last year is the same weeks 364 days earlier. It is null when the data does not cover all of them. */
+export function salesReport(rows: SaleRow[], { end, span, category, store }: SalesFilter) {
+  const inStore = rows.filter((r) => store === undefined || r[2] === store);
+  const inCategory = (list: SaleRow[]) => list.filter((r) => category === undefined || r[1] === category);
+  const period = (list: SaleRow[], back: number) => list.filter((r) => r[0] > end - back - span && r[0] <= end - back);
+  const covered = end - span - 51 >= 0;
+  const compare = (list: SaleRow[]) => ({ now: salesTotals(period(list, 0)), before: covered ? salesTotals(period(list, 52)) : null });
+  const chosen = inCategory(inStore);
+  const week = (w: number) => (w < 0 ? null : chosen.reduce((n, r) => (r[0] === w ? n + r[4] : n), 0));
+  const first = Math.max(0, end - 51);
+  return {
+    ...compare(chosen),
+    /** Every category in the chosen store: the table stays whole when one category is picked. */
+    byCategory: (names: string[]) => names.map((name, i) => ({ name, ...compare(inStore.filter((r) => r[1] === i)) })),
+    trend: Array.from({ length: end - first + 1 }, (_, i) => ({ week: first + i, now: week(first + i) ?? 0, before: week(first + i - 52) })),
   };
 }
