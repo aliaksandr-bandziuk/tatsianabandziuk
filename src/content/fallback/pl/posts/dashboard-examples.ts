@@ -175,7 +175,7 @@ export const post: Post = {
         "Po miesiącu usuń wykresy, których nikt nie używa.",
       ],
     },
-    { type: "p", text: "Definicje, model i pierwszą stronę można też zlecić: zakres i terminy opisuje usługa [raportowanie sprzedaży w Power BI](service:power-bi-dashboards)." },
+    { type: "p", text: "Definicje, model i pierwszą stronę można też zlecić: zakres i terminy opisuje usługa [raportowanie sprzedaży w Power BI](service:power-bi-dashboards). Raporty według modelu, rozmiaru i sezonu są na stronie [Power BI dla branży modowej](service:power-bi-for-fashion)." },
     { type: "h2", id: "power-bi-cena-gotowe-pliki", text: "Power BI dla handlu: cena, odświeżanie i gotowe przykłady" },
     {
       type: "list",

@@ -39,6 +39,11 @@ export const SERVICE_SLUGS: Record<string, Slugs> = {
     pl: "procesy-raportowania",
     ru: "otchetnost-v-ritejle",
   },
+  "power-bi-for-fashion": {
+    en: "power-bi-for-fashion",
+    pl: "power-bi-dla-branzy-modowej",
+    ru: "power-bi-dlya-brenda-odezhdy",
+  },
 };
 
 export const CASE_SLUGS: Record<string, Slugs> = {

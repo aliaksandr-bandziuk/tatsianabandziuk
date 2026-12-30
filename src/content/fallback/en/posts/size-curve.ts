@@ -66,7 +66,7 @@ export const post: Post = {
     { type: "h2", id: "clean-sales-data", text: "Three Steps to Clean Sales Data Before Size Curve Analysis" },
     {
       type: "p",
-      text: "You do not need a forecasting tool to fix most of this. You need sales and stock by size, store and week, which most retailers already have.",
+      text: "You do not need a forecasting tool to fix most of this. You need sales and stock by size, store and week, which most retailers already have. During the season, a [Power BI report by style and size](service:power-bi-for-fashion) shows which sizes have already sold out.",
     },
     {
       type: "list",

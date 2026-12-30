@@ -26,6 +26,7 @@ import MarkdownPlanner from "./MarkdownPlanner";
 import PriceLadderTool from "./PriceLadderTool";
 import RetailMathTool from "./RetailMathTool";
 import SalesReportExample from "./SalesReportExample";
+import SizeReportExample from "./SizeReportExample";
 import RetailCalendar from "./RetailCalendar";
 import StockTurnCalculator from "./StockTurnCalculator";
 import WssiPlanner from "./WssiPlanner";
@@ -95,15 +96,18 @@ export async function ArticleBody({
   blocks,
   lang = "en",
   standalone = false,
+  wide = false,
 }: {
   blocks: ArticleBlock[];
   lang?: string;
   standalone?: boolean;
+  /** Full-width tools and tables, for pages without a sidebar. */
+  wide?: boolean;
 }) {
   const c = await getContent(lang);
   const ui = c.ui;
   return (
-    <div className={s.body}>
+    <div className={wide ? `${s.body} ${s.wide}` : s.body}>
       {blocks.map((b, i) => {
         switch (b.type) {
           case "p":
@@ -227,6 +231,8 @@ export async function ArticleBody({
                   <PriceLadderTool title={b.title} note={b.note} hint={ui.calculatorHint} lang={lang} />
                 ) : b.kind === "salesReport" ? (
                   <SalesReportExample title={b.title} note={b.note} hint={ui.calculatorHint} lang={lang} />
+                ) : b.kind === "sizeReport" ? (
+                  <SizeReportExample title={b.title} note={b.note} hint={ui.calculatorHint} lang={lang} />
                 ) : b.kind === "retailMath" ? (
                   <RetailMathTool title={b.title} note={b.note} hint={ui.calculatorHint} />
                 ) : b.kind === "wssi" ? (

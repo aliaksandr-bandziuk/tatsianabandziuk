@@ -78,6 +78,7 @@ export const CALCULATOR_FIELDS: Record<CalculatorKind, { inputs: Field[]; result
   priceLadder: { inputs: [], results: [] },
   salesReport: { inputs: [], results: [] },
   retailMath: { inputs: [], results: [] },
+  sizeReport: { inputs: [], results: [] },
 };
 
 /* ---------- margin calculator ---------- */
@@ -455,4 +456,46 @@ export function salesReport(rows: SaleRow[], { end, span, category, store }: Sal
     byCategory: (names: string[]) => names.map((name, i) => ({ name, ...compare(inStore.filter((r) => r[1] === i)) })),
     trend: Array.from({ length: end - first + 1 }, (_, i) => ({ week: first + i, now: week(first + i) ?? 0, before: week(first + i - 52) })),
   };
+}
+
+/* ---------- style and size report example ---------- */
+
+export const SIZES = ["XS", "S", "M", "L", "XL"];
+/** Sizes whose absence calls for a decision in the example: S, M and L. */
+const CORE = [1, 2, 3];
+
+/** Units per size: received this season, sold after returns, sold in the last four weeks. */
+export type SizeStyle = { received: number[]; sold: number[]; recent: number[] };
+
+/** An invented season, week 8. Style names are in sizeReportText.ts, in the same order. */
+export const SIZE_SAMPLE: SizeStyle[] = [
+  { received: [12, 30, 42, 24, 12], sold: [5, 20, 42, 16, 4], recent: [2, 8, 10, 8, 2] },
+  { received: [15, 40, 55, 35, 15], sold: [8, 24, 40, 35, 9], recent: [4, 11, 18, 9, 5] },
+  { received: [10, 25, 35, 20, 10], sold: [5, 14, 20, 11, 5], recent: [2, 5, 8, 4, 2] },
+  { received: [10, 25, 35, 20, 10], sold: [5, 13, 18, 10, 5], recent: [3, 7, 9, 5, 3] },
+  { received: [8, 20, 28, 16, 8], sold: [8, 13, 9, 4, 2], recent: [3, 5, 4, 2, 1] },
+  { received: [10, 25, 35, 20, 10], sold: [2, 6, 8, 5, 2], recent: [1, 3, 3, 2, 1] },
+];
+
+const total = (list: number[]) => list.reduce((n, x) => n + x, 0);
+
+/** `cover` is in weeks at the pace of the last four; null when stock is left and nothing sells. */
+function sizeFigures(received: number, sold: number, recent: number, plan: number, weeksLeft: number) {
+  const stock = received - sold;
+  const sellThrough = received ? sold / received : 0;
+  const cover = stock <= 0 ? 0 : recent > 0 ? stock / (recent / 4) : null;
+  return { stock, sellThrough, cover, out: stock <= 0, slow: stock > 0 && sellThrough < plan && (cover === null || cover > weeksLeft) };
+}
+
+/** `plan` is a share (0.5), `weeksLeft` is the time before markdowns. */
+export function sizeReport(styles: SizeStyle[], { plan, weeksLeft }: { plan: number; weeksLeft: number }) {
+  const rows = styles.map((s) => {
+    const sizes = SIZES.map((_, i) => sizeFigures(s.received[i], s.sold[i], s.recent[i], plan, weeksLeft));
+    const all = sizeFigures(total(s.received), total(s.sold), total(s.recent), plan, weeksLeft);
+    const missing = CORE.filter((i) => sizes[i].out);
+    return { sizes, all, missing, decision: all.slow ? ("markdown" as const) : missing.length ? ("size" as const) : ("leave" as const) };
+  });
+  const sum = (key: keyof SizeStyle, size?: number) => total(styles.map((s) => (size === undefined ? total(s[key]) : s[key][size])));
+  const figures = (size?: number) => sizeFigures(sum("received", size), sum("sold", size), sum("recent", size), plan, weeksLeft);
+  return { rows, season: figures(), seasonSizes: SIZES.map((_, i) => figures(i)) };
 }

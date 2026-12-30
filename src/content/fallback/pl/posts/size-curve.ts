@@ -86,7 +86,7 @@ export const post: Post = {
     { type: "h2", id: "krzywa-rozmiarow-w-excelu", text: "Jak obliczyć krzywą rozmiarów w Excelu" },
     {
       type: "p",
-      text: "Wystarczy tabela z jednym wierszem na model, tydzień i rozmiar oraz kolumnami: sprzedaż w sztukach, zwroty w sztukach, zapas na początek tygodnia i znacznik promocji. Z tych danych liczy się znacznik pełnej dostępności, a potem sumuje sprzedaż netto tylko z tygodni, które przeszły oba filtry.",
+      text: "Wystarczy tabela z jednym wierszem na model, tydzień i rozmiar oraz kolumnami: sprzedaż w sztukach, zwroty w sztukach, zapas na początek tygodnia i znacznik promocji. Z tych danych liczy się znacznik pełnej dostępności, a potem sumuje sprzedaż netto tylko z tygodni, które przeszły oba filtry. W trakcie sezonu wyprzedane rozmiary pokazuje [raport Power BI według modelu i rozmiaru](service:power-bi-for-fashion).",
     },
     {
       type: "code",

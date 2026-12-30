@@ -16,7 +16,8 @@ import { pl } from "../src/content/fallback/pl";
 import { ru } from "../src/content/fallback/ru";
 import { CALCULATORS, CASE_SLUGS, CATEGORY_SLUGS, POSTS, SERVICE_SLUGS } from "../src/content/fallback/registry";
 import { dayToIso, lastYear, retailWeek, weeksInYear, yearStart } from "../src/content/retailCalendar";
-import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, markdownPlan, median, openToBuy, priceLadder, promotionGrowth, salesReport, salesTotals, type SalesSample, type StoreRow, solveMargin, type MarginInput } from "../src/content/calculators";
+import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, markdownPlan, median, openToBuy, priceLadder, promotionGrowth, salesReport, salesTotals, type SalesSample, type StoreRow, solveMargin, type MarginInput, SIZE_SAMPLE, sizeReport } from "../src/content/calculators";
+import { SIZE_REPORT_TEXT } from "../src/content/sizeReportText";
 import { formatRetailMath, isRightAnswer, RETAIL_MATH_INPUTS, RETAIL_MATH_METRICS, retailMathQuestions, type RetailMathInput } from "../src/content/retailMath";
 import type { AccentHeading, Locale, SiteContent } from "../src/content/types";
 
@@ -230,6 +231,16 @@ for (const patch of [{ mode: "priceFromMargin", targetMargin: 100 }, { cost: NaN
   if (year.trend.length !== 52 || year.trend.reduce((n, w) => n + w.now, 0) !== year.now.sales) err("sales report: the chart does not match the card");
 }
 
+/** Style and size report: the figures printed on the Power BI for fashion pages. */
+{
+  const r = sizeReport(SIZE_SAMPLE, { plan: 0.5, weeksLeft: 8 });
+  const show = [r.season, ...r.rows.map((x) => x.all)].map((x) => `${(x.sellThrough * 100).toFixed(1)}/${x.stock}/${x.cover?.toFixed(1)}`).join(" ");
+  if (show !== "55.8/292/7.8 72.5/33/4.4 72.5/44/3.7 55.0/45/8.6 51.0/49/7.3 45.0/44/11.7 23.0/77/30.8") err(`size report: ${show}`);
+  if (r.rows.map((x) => x.decision).join() !== "size,size,leave,leave,markdown,markdown" || r.rows.map((x) => x.missing.join()).join("|") !== "2|3||||") err("size report: wrong decisions");
+  for (const s of SIZE_SAMPLE) if (s.sold.some((n, i) => n > s.received[i] || s.recent[i] > n)) err("size report: more sold than received");
+  for (const t of Object.values(SIZE_REPORT_TEXT)) if (t.styles.length !== SIZE_SAMPLE.length) err("size report: a style name is missing");
+}
+
 /** The 4-5-4 calendar: dates printed in the article, 53-week years, and both ways to pick last year's week. */
 {
   const span = (y: number) => `${dayToIso(yearStart(y))} ${dayToIso(yearStart(y + 1) - 1)} ${weeksInYear(y)}`;
@@ -251,6 +262,11 @@ for (const lang of Object.keys(CONTENT) as Locale[]) {
 
   // Registry consistency
   for (const s of c.services) if (SERVICE_SLUGS[s.key]?.[lang] !== s.slug) err(`${lang} service ${s.key}: slug "${s.slug}" differs from registry`);
+  for (const s of c.services) {
+    linkCheck((s.body ?? []).flatMap((b) => (b.type === "p" ? [b.text] : b.type === "list" ? b.items : [])), `service ${s.key}`, c);
+    if (s.parentKey && !c.services.some((x) => x.key === s.parentKey && !x.parentKey)) err(`${lang} service ${s.key}: unknown main service "${s.parentKey}"`);
+    for (const key of s.postKeys ?? []) if (!c.posts.some((p) => p.key === key)) err(`${lang} service ${s.key}: unknown article "${key}"`);
+  }
   for (const s of c.caseStudies) if (CASE_SLUGS[s.key]?.[lang] !== s.slug) err(`${lang} case ${s.key}: slug "${s.slug}" differs from registry`);
   for (const s of c.categories) if (CATEGORY_SLUGS[s.key]?.[lang] !== s.slug) err(`${lang} category ${s.key}: slug "${s.slug}" differs from registry`);
   const planned = POSTS.filter((p) => p.slugs[lang]);

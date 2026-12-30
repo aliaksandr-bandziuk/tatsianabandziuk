@@ -1,4 +1,5 @@
 import type { ConsultingFormat, Recommendation, Service, Tool } from "../../types";
+import { powerBiFashion } from "./powerBiFashion";
 import { services as en } from "../en/services";
 import { SERVICE_SLUGS } from "../registry";
 
@@ -672,6 +673,7 @@ export const services: Service[] = [
         "Календарь отчётности, владельцы отчётов, определения KPI и еженедельные разборы продаж, после которых принимаются решения. Для ритейл-команд.",
     },
   },
+  powerBiFashion,
 ];
 
 export const formats: ConsultingFormat[] = [

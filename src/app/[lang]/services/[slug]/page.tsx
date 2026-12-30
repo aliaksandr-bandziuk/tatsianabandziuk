@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ConsultationButton } from "@/app/components/site/ConsultationModal";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { crossLanguageHref, bySlug, caseByKey, caseHref, getContent, itemMetadata, localizeHref, serviceHref, slugParams } from "@/content";
+import { crossLanguageHref, bySlug, caseByKey, caseHref, getContent, itemMetadata, localizeHref, postByKey, serviceByKey, serviceHref, slugParams } from "@/content";
 import {
   Accent,
   Breadcrumbs,
@@ -17,6 +17,7 @@ import {
   ToolRows,
   accentText,
 } from "@/app/components/site/Blocks";
+import { ArticleBody } from "@/app/components/site/Article";
 import JsonLd from "@/app/components/site/JsonLd";
 import { RelatedCalculators, RelatedPosts, serviceCalculators, servicePosts } from "@/app/components/site/Related";
 import { PERSON_ID, SERVICE_ID } from "@/lib/schema/identity";
@@ -52,6 +53,11 @@ export default async function ServicePage(props: { params: Promise<Params> }) {
     notFound();
   }
   const related = caseByKey(c, sv.caseStudyKey);
+  const parent = serviceByKey(c, sv.parentKey);
+  const industries = c.services.filter((x) => x.parentKey === sv.key);
+  const posts = sv.postKeys?.length
+    ? sv.postKeys.map((key) => postByKey(c, key)).filter((p) => p !== undefined)
+    : await servicePosts(lang, sv.key);
   const url = `${SITE_URL}${serviceHref(lang, sv.slug)}`;
 
   const schema = {
@@ -78,6 +84,7 @@ export default async function ServicePage(props: { params: Promise<Params> }) {
             lang={lang}
             items={[
               { label: c.ui.nav[0].label, href: localizeHref(lang, "/services") },
+              ...(parent ? [{ label: parent.breadcrumb, href: serviceHref(lang, parent.slug) }] : []),
               { label: sv.breadcrumb },
             ]}
           />
@@ -106,6 +113,12 @@ export default async function ServicePage(props: { params: Promise<Params> }) {
         <Problems items={sv.problems} />
       </section>
 
+      {!!sv.body?.length && (
+        <section className="container section">
+          <ArticleBody blocks={sv.body} lang={lang} wide />
+        </section>
+      )}
+
       <section className={`container section ${s.leadCol}`}>
         <div data-reveal>
           <h2 className="h2" style={{ marginBottom: 14 }}>
@@ -118,7 +131,7 @@ export default async function ServicePage(props: { params: Promise<Params> }) {
         <NumberedList items={sv.includes} />
       </section>
 
-      <MetricsBand title={sv.resultsTitle} items={sv.results} />
+      {sv.resultsTitle && sv.results.length > 0 && <MetricsBand title={sv.resultsTitle} items={sv.results} />}
 
       <section className={`container section ${s.twoCol}`}>
         <div>
@@ -137,9 +150,23 @@ export default async function ServicePage(props: { params: Promise<Params> }) {
         )}
       </section>
 
+      {industries.map((x) => (
+        <section key={x.key} className="container section">
+          <h2 className="h2-sm" style={{ marginBottom: 14 }} data-reveal>
+            {x.cardTitle}
+          </h2>
+          <p className="body" style={{ maxWidth: 640, marginBottom: 14 }}>
+            {x.cardText}
+          </p>
+          <Link href={serviceHref(lang, x.slug)} className="link">
+            {x.breadcrumb}
+          </Link>
+        </section>
+      ))}
+
       <RelatedCalculators lang={lang} items={await serviceCalculators(lang, sv.key)} />
 
-      <RelatedPosts lang={lang} posts={await servicePosts(lang, sv.key)} />
+      <RelatedPosts lang={lang} posts={posts} />
 
       {/* Recommendation: hidden until real ones arrive (owner, 2026-09-18).
       <RecommendationWide title={sv.recommendationTitle} note={c.ui.recommendationPlaceholder} item={sv.recommendation} />

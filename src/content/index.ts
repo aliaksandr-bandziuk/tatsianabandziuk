@@ -146,6 +146,9 @@ export const categoryPostCount = (c: SiteContent, key: string) =>
 export const categoryIsThin = (c: SiteContent, key: string) =>
   categoryPostCount(c, key) < MIN_CATEGORY_POSTS;
 
+/** Services for the cards: industry pages (`parentKey`) are linked from their main service instead. */
+export const mainServices = (c: SiteContent) => c.services.filter((x) => !x.parentKey);
+
 export const serviceByKey = (c: SiteContent, key?: string) =>
   key ? c.services.find((x) => x.key === key) : undefined;
 export const caseByKey = (c: SiteContent, key?: string) =>

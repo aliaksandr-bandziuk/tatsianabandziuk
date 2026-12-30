@@ -175,7 +175,7 @@ export const post: Post = {
         "After a month remove the visuals nobody uses.",
       ],
     },
-    { type: "p", text: "The definitions, the model and the first page can also be done for you: scope and timing are on the page of the [Power BI dashboard service](service:power-bi-dashboards)." },
+    { type: "p", text: "The definitions, the model and the first page can also be done for you: scope and timing are on the page of the [Power BI dashboard service](service:power-bi-dashboards). Reports by style, size and season are on the page about [Power BI for fashion brands](service:power-bi-for-fashion)." },
     { type: "h2", id: "power-bi-price-samples", text: "Power BI for Retail: Price, Refresh Limits and Ready-Made Files" },
     {
       type: "list",

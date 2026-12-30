@@ -70,13 +70,20 @@ export type Service = {
   includesTitle: string;
   includesLead: string;
   includes: TitledText[];
-  resultsTitle: string;
+  /** An industry page of another service: linked from it and from the menu, left out of the service cards. */
+  parentKey?: string;
+  /** Free part of an industry page: example, tables. Shown after the problems. */
+  body?: ArticleBlock[];
+  /** Articles shown on the page; by default the newest ones with this service key. */
+  postKeys?: string[];
+  resultsTitle?: string;
+  /** Empty: no results band. */
   results: Metric[];
   toolsTitle: string;
   tools: TitledText[]; // label = monogram
   caseStudyKey?: string;
-  recommendationTitle: string;
-  recommendation: Recommendation;
+  recommendationTitle?: string;
+  recommendation?: Recommendation;
   faqTitle: string;
   faq: FaqItem[];
   ctaTitle: string;
@@ -143,10 +150,11 @@ export type CaseStudy = {
  * - markdownPlan: no labels; MarkdownPlanner.tsx takes its texts from markdownPlanText.ts (articles only, no page)
  * - priceLadder: no labels; PriceLadderTool.tsx takes its texts from priceLadderText.ts (articles only, no page)
  * - salesReport: no labels; SalesReportExample.tsx takes its texts from salesReportText.ts and its data from public/downloads/sales-report-sample.json
+ * - sizeReport: no labels; SizeReportExample.tsx takes its texts from sizeReportText.ts, the invented season is SIZE_SAMPLE in calculators.ts
  * - retailMath: no labels; RetailMathTool.tsx takes everything from retailMath.ts (one English article)
  */
 export type CalculatorKind =
-  "marginMarkup" | "sellThrough" | "gmroi" | "stockTurn" | "openToBuy" | "channelStock" | "retailCalendar" | "likeForLike" | "abcXyz" | "wssi" | "markdownPlan" | "priceLadder" | "salesReport" | "retailMath";
+  "marginMarkup" | "sellThrough" | "gmroi" | "stockTurn" | "openToBuy" | "channelStock" | "retailCalendar" | "likeForLike" | "abcXyz" | "wssi" | "markdownPlan" | "priceLadder" | "salesReport" | "retailMath" | "sizeReport";
 
 export type ArticleBlock =
   | { type: "p"; text: string }

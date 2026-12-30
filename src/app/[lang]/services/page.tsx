@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getContent, localeParams, pageMetadata, serviceHref } from "@/content";
+import { getContent, localeParams, pageMetadata, serviceHref, mainServices } from "@/content";
 import { CtaPanel, FaqSection, FormatCards, RecommendationWide, ServicesGrid } from "@/app/components/site/Blocks";
 import JsonLd from "@/app/components/site/JsonLd";
 import { SERVICE_ID } from "@/lib/schema/identity";
@@ -22,7 +22,7 @@ export default async function ServicesPage(props: { params: Promise<{ lang: stri
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: p.h1,
-    itemListElement: c.services.map((sv, i) => ({
+    itemListElement: mainServices(c).map((sv, i) => ({
       "@type": "ListItem",
       position: i + 1,
       item: {
@@ -45,7 +45,7 @@ export default async function ServicesPage(props: { params: Promise<{ lang: stri
         <p className="lead">{p.intro}</p>
       </section>
       <section className="container section">
-        <ServicesGrid lang={lang} services={c.services} />
+        <ServicesGrid lang={lang} services={mainServices(c)} />
       </section>
       <section className="container section">
         <h2 className="h2" style={{ marginBottom: 34 }} data-reveal>

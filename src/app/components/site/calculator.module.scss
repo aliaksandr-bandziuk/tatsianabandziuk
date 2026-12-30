@@ -891,6 +891,126 @@
   max-height: none;
 }
 
+/* Style and size report: marks for a size that sold out and for one that sells too slowly. */
+.sizes {
+  [data-mark="out"] {
+    font-weight: 600;
+  }
+
+  td:last-child,
+  th:last-child {
+    min-width: 190px;
+    text-align: left;
+    white-space: normal;
+  }
+
+  tbody tr:last-child > * {
+    font-weight: 600;
+  }
+
+  th small {
+    display: none;
+  }
+}
+
+.sizes [data-mark],
+.marks [data-mark] {
+  &[data-mark="out"] {
+    background: #fbe9e7;
+    color: #9c1f16;
+  }
+
+  &[data-mark="slow"] {
+    background: #fdf1d8;
+    color: #6b4a00;
+  }
+}
+
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 12px 20px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--grey);
+
+  span {
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+}
+
+.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  input {
+    display: block;
+    width: 100%;
+    min-height: 40px;
+    margin-top: 4px;
+    padding: 4px 8px;
+    border: 1px solid var(--line, rgba(20, 38, 31, 0.2));
+    border-radius: 8px;
+    background: #fff;
+    font-size: 16px;
+    color: var(--text-primary);
+
+    &[aria-invalid="true"] {
+      border-color: #b3261e;
+    }
+  }
+}
+
+@media (max-width: 720px) {
+  .cards.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cards.four > div:first-child {
+    grid-column: auto;
+  }
+
+  .filters.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  /* The decision moves under the style name, so it is visible without scrolling. */
+  .sizes {
+    th,
+    td {
+      padding: 8px 7px;
+      font-size: 13px;
+    }
+
+    th:first-child {
+      min-width: 118px;
+      padding-left: 14px;
+      white-space: normal;
+    }
+
+    th small {
+      display: block;
+      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--grey);
+    }
+
+    th:last-child:not(:first-child),
+    td:last-child {
+      display: none;
+    }
+  }
+}
+
 .scroll {
   tr[aria-current] > * {
     background: var(--sand);

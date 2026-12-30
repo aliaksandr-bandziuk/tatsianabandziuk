@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ConsultationButton } from "@/app/components/site/ConsultationModal";
 import Link from "next/link";
-import { getContent, latestPosts, localeParams, localizeHref, pageMetadata } from "@/content";
+import { getContent, latestPosts, localeParams, localizeHref, pageMetadata, mainServices } from "@/content";
 import {
   Accent,
   CaseCard,
@@ -111,7 +111,7 @@ export default async function Home(props: { params: Promise<{ lang: string }> })
       {/* Services */}
       <section className="container section">
         <SectionHead title={h.servicesTitle} />
-        <ServicesGrid lang={lang} services={c.services} />
+        <ServicesGrid lang={lang} services={mainServices(c)} />
       </section>
 
       {/* About teaser */}

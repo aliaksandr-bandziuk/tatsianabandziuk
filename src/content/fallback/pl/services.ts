@@ -1,4 +1,5 @@
 import type { ConsultingFormat, Recommendation, Service, Tool } from "../../types";
+import { powerBiFashion } from "./powerBiFashion";
 import { services as en } from "../en/services";
 import { SERVICE_SLUGS } from "../registry";
 
@@ -672,6 +673,7 @@ export const services: Service[] = [
         "Kalendarz raportowy, właściciele raportów, definicje KPI i cotygodniowe przeglądy sprzedaży, które kończą się decyzjami. Dla zespołów w handlu.",
     },
   },
+  powerBiFashion,
 ];
 
 export const formats: ConsultingFormat[] = [
