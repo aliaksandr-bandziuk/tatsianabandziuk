@@ -72,7 +72,7 @@ export const post: Post = {
       type: "list",
       items: [
         "Advanced Excel: SUMIFS, lookups, pivot tables and building models that other people can follow. Planning models live and die by structure.",
-        "Retail maths: sell-through, stock cover, weeks of cover, margin and markup, open-to-buy, markdown effect on margin, size curves.",
+        "[Retail maths](post:retail-math): sell-through, stock cover, weeks of cover, margin and markup, open-to-buy, markdown effect on margin, size curves.",
         "A reporting tool, most often Power BI, to see trends across hundreds of options instead of scrolling through them.",
         "A planning or ERP system, depending on the company. You learn these on the job; employers rarely expect them from a newcomer.",
         "Commercial judgement: knowing when a number is noise and when it calls for action, for example when a slow start is just late weather.",

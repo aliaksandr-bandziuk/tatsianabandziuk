@@ -330,6 +330,13 @@ export const POSTS: PostPlan[] = [
     },
   },
   {
+    key: "retail-math",
+    category: "excel",
+    serviceKey: "excel-retail-planning-models",
+    cover: "bars",
+    slugs: { en: "retail-math-formulas" },
+  },
+  {
     key: "retail-kpis",
     category: "power-bi",
     serviceKey: "power-bi-dashboards",

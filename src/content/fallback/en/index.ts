@@ -790,6 +790,13 @@ export const en: SiteContent = {
         postLabel: "How to read a sales report",
       },
       {
+        title: "Retail Math Cheat Sheet and Calculator: 24 Formulas",
+        text: "AUR, UPT, IMU, sell-through, GMROI, open-to-buy and other formulas on one example store. The PDF is one page, the Excel file calculates your own figures.",
+        files: ["retail-math-cheat-sheet.pdf", "retail-math-calculator.xlsx"],
+        postKey: "retail-math",
+        postLabel: "Retail math formulas explained",
+      },
+      {
         title: "4-5-4 Retail Calendar 2026–2028",
         text: "Weeks, months, quarters and holidays for three retail years. The CSV has one row per day for Power BI or a database.",
         files: ["4-5-4-retail-calendar-2026-2028.xlsx", "4-5-4-retail-calendar-2026-2028.pdf", "4-5-4-retail-calendar-days.csv"],
@@ -808,7 +815,7 @@ export const en: SiteContent = {
       {
         question: "Which templates can I download without email?",
         answer:
-          "The sales report, the WSSI template, the markdown plan and the 4-5-4 retail calendar. They download straight from this page. The open-to-buy template and the KPI dashboard checklist are sent by email.",
+          "The sales report, the retail math cheat sheet, the WSSI template, the markdown plan and the 4-5-4 retail calendar. They download straight from this page. The open-to-buy template and the KPI dashboard checklist are sent by email.",
       },
       {
         question: "Which Excel version does the template need?",

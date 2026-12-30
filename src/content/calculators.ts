@@ -77,6 +77,7 @@ export const CALCULATOR_FIELDS: Record<CalculatorKind, { inputs: Field[]; result
   // Own component (PriceLadderTool.tsx): computed by priceLadder below, the texts are in priceLadderText.ts.
   priceLadder: { inputs: [], results: [] },
   salesReport: { inputs: [], results: [] },
+  retailMath: { inputs: [], results: [] },
 };
 
 /* ---------- margin calculator ---------- */

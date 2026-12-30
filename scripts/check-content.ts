@@ -17,6 +17,7 @@ import { ru } from "../src/content/fallback/ru";
 import { CALCULATORS, CASE_SLUGS, CATEGORY_SLUGS, POSTS, SERVICE_SLUGS } from "../src/content/fallback/registry";
 import { dayToIso, lastYear, retailWeek, weeksInYear, yearStart } from "../src/content/retailCalendar";
 import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, markdownPlan, median, openToBuy, priceLadder, promotionGrowth, salesReport, salesTotals, type SalesSample, type StoreRow, solveMargin, type MarginInput } from "../src/content/calculators";
+import { formatRetailMath, isRightAnswer, RETAIL_MATH_INPUTS, RETAIL_MATH_METRICS, retailMathQuestions, type RetailMathInput } from "../src/content/retailMath";
 import type { AccentHeading, Locale, SiteContent } from "../src/content/types";
 
 const errors: string[] = [];
@@ -198,6 +199,23 @@ for (const patch of [{ mode: "priceFromMargin", targetMargin: 100 }, { cost: NaN
   if (got !== "49 0/1.44/-,0/1.58/34,1/0.93/26,2/0.52/41,2/0.90/29") err(`price ladder: ${got}`);
   if (Math.abs(median([69.99, 134.99, 144, 149.99, 209.99, 299, 450, 489]) - 179.99) > 1e-9 || median([3, 1, 2]) !== 2) err("price ladder: wrong median");
   if (priceLadder([{ price: 10, styles: 1, units: 0 }, { price: 20, styles: 1, units: 0 }], { entry: 0.8, top: 1.3 })?.typical !== 15) err("price ladder: wrong typical price for two styles");
+}
+
+/** Retail math: every metric is in the article under the same name, formula and result; the practice answers are right. */
+{
+  const input = Object.fromEntries(RETAIL_MATH_INPUTS.map((i) => [i.id, i.initial])) as RetailMathInput;
+  const printed = new Map(
+    (en.posts.find((p) => p.key === "retail-math")?.body ?? []).flatMap((b) => (b.type === "table" ? b.rows.map((r): [string, string] => [`${r.cells[0]} = ${r.cells[1]}`, String(r.cells[2])]) : [])),
+  );
+  for (const m of RETAIL_MATH_METRICS) {
+    const got = formatRetailMath(m.value(input), m.format);
+    if (printed.get(`${m.name} = ${m.formula}`) !== got) err(`retail math: ${m.name} is ${got}, the article says ${printed.get(`${m.name} = ${m.formula}`)}`);
+  }
+  for (let seed = 1; seed <= 500; seed++)
+    for (const q of retailMathQuestions(seed)) {
+      const typed = parseFloat(formatRetailMath(q.answer, q.format).replace("−", "-").replace(/[$,%]/g, ""));
+      if (!Number.isFinite(q.answer) || !isRightAnswer(typed, q) || isRightAnswer(typed + 5, q) || (q.answer <= 0 && !/comp/.test(q.text))) err(`retail math question, seed ${seed}: ${q.text} ${q.how}`);
+    }
 }
 
 /** Sales report example: the figures printed in the articles, from the file the page loads. */

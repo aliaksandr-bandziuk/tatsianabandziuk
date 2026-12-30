@@ -92,7 +92,7 @@ export const post: Post = {
         "Excel at an advanced level: SUMIFS, lookups, pivot tables, clean table structure. Every role in the table uses it daily.",
         "A reporting tool, usually Power BI with DAX, or Tableau. Building a measure you can explain matters more than building a pretty dashboard.",
         "SQL to pull data yourself instead of waiting for extracts. Not always required, but it saves weeks over a year.",
-        "Retail maths: sell-through, stock cover, margin and markup, open-to-buy, size curves, markdown effect on margin.",
+        "[Retail maths](post:retail-math): sell-through, stock cover, margin and markup, open-to-buy, size curves, markdown effect on margin.",
         "Product knowledge: how a range is built, what drives a category, how the product calendar works.",
         "Communication: explaining a number to a buyer in two sentences, and saying clearly what you recommend.",
       ],

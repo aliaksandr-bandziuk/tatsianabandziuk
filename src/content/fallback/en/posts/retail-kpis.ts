@@ -13,7 +13,7 @@ export const post: Post = {
     { type: "h2", id: "weekly-kpis", text: "The Retail KPIs a Fashion Brand Should Track Weekly" },
     {
       type: "p",
-      text: "Sales alone do not tell a fashion brand whether a week was good. A strong week bought with deep discounts, or with stock that will run out in ten days, is a problem in disguise. That is why I group weekly retail metrics into three families: sales, margin and stock, and never show one without the others.",
+      text: "Sales alone do not tell a fashion brand whether a week was good. A strong week bought with deep discounts, or with stock that will run out in ten days, is a problem in disguise. That is why I group weekly retail metrics into three families: sales, margin and stock, and never show one without the others. The arithmetic behind all of them is on one page of [retail math formulas](post:retail-math).",
     },
     {
       type: "table",
