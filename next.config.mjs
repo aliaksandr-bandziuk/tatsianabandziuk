@@ -39,8 +39,10 @@ const nextConfig = {
   async headers() {
     const open =
       process.env.SITE_INDEXING === "on" || (process.env.SITE_INDEXING !== "off" && process.env.VERCEL_ENV === "production");
-    if (open) return [];
-    return [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noimageindex" }] }];
+    // A font file never changes under its name, see src/app/fonts.css.
+    const fonts = { source: "/fonts/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] };
+    if (open) return [fonts];
+    return [fonts, { source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noimageindex" }] }];
   },
 
   async redirects() {

@@ -648,3 +648,12 @@ timestamp,endpoint,cache_name,tasks,cost_usd
 2026-12-29T15:31:24.114Z,/v3/serp/google/organic/live/advanced,pbserp-pl-power-bi-dla-handlu-2026-12-29,1,0.00415
 2026-12-29T15:31:28.809Z,/v3/serp/google/organic/live/advanced,pbserp-pl-raport-sprzedaży-power-bi-2026-12-29,1,0.00415
 2026-12-29T15:31:40.635Z,/v3/serp/google/organic/live/advanced,pbserp-pl-power-bi-dashboard-przykłady-2026-12-29,1,0.00415
+2026-12-30T10:47:07.445Z,/v3/dataforseo_labs/google/keyword_overview/live,glvol-pl-2026-12-30,1,0.01416
+2026-12-30T10:47:08.465Z,/v3/dataforseo_labs/google/keyword_overview/live,glvol-us-2026-12-30,1,0.01608
+2026-12-30T10:47:08.863Z,/v3/dataforseo_labs/google/keyword_overview/live,glvol-kz-2026-12-30,1,0.01344
+2026-12-30T10:47:13.378Z,/v3/serp/google/organic/live/advanced,glserp-us-retail-glossary-2026-12-30,1,0.00415
+2026-12-30T10:47:28.476Z,/v3/serp/google/organic/live/advanced,glserp-pl-słownik-pojęć-handlowych-2026-12-30,1,0.004
+2026-12-30T10:47:44.065Z,/v3/serp/google/organic/live/advanced,glserp-kz-термины-ритейла-2026-12-30,1,0.00415
+2026-12-30T10:48:22.308Z,/v3/serp/google/organic/live/advanced,glserp-us-retail-math-2026-12-30,1,0.00415
+2026-12-30T10:48:37.940Z,/v3/serp/google/organic/live/advanced,glserp-pl-markdown-po-polsku-2026-12-30,1,0.00415
+2026-12-30T10:48:43.389Z,/v3/serp/google/organic/live/advanced,glserp-pl-sell-out-po-polsku-2026-12-30,1,0.00415

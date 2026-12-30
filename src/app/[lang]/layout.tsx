@@ -1,3 +1,4 @@
+import "@/app/fonts.css";
 import "@/app/globals.css";
 import DeferredWidgets from "@/app/components/site/DeferredWidgets";
 import CustomCookieConsent, { COOKIE_BANNER_HEAD_SCRIPT } from "@/app/components/shared/CustomCookieConsent/CustomCookieConsent";
@@ -6,7 +7,6 @@ import type { SiteContent } from "@/content/types";
 import { ConsultationModalProvider } from "@/app/components/site/ConsultationModal";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Playfair_Display, Inter_Tight, IBM_Plex_Mono, Caveat, Marck_Script } from "next/font/google";
 import GoogleAnalyticsWrapper from "../components/scripts/GoogleAnalyticsWrapper/GoogleAnalyticsWrapper";
 import MicrosoftClarity from "../components/scripts/MicrosoftClarity/MicrosoftClarity";
 import SchemaIdentity from "../components/seo/SchemaIdentity/SchemaIdentity";
@@ -15,55 +15,14 @@ import Footer from "../components/site/Footer";
 import Reveal from "../components/site/Reveal";
 import { INDEXING_ALLOWED, LOCALES, NOINDEX_ROBOTS, SITE_NAME, SITE_URL, isLocale } from "@/lib/site";
 
-// Every font carries Cyrillic and Polish diacritics: the site is EN / PL / RU.
-// The generated @font-face rules cover every subset through unicode-range.
+// Fonts: src/app/fonts.css and public/fonts. Every font carries Cyrillic and
+// Polish diacritics: the site is EN / PL / RU.
 //
 // No font is preloaded (PageSpeed, 2026-09-18). With preloads the font files
 // often arrived before the first paint, so mobile Lighthouse's simulation put
 // them on the critical path of the H1 (the LCP element) and the score swung
 // between ~88 and ~99 on identical code. Without preloads the H1 paints in the
-// size-adjusted fallback first and swaps to the web font a moment later
-// (display: swap, next/font's metric-matched fallback keeps the layout still).
-const fontHeading = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-heading",
-  display: "swap",
-  preload: false,
-});
-
-const fontBody = Inter_Tight({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-body",
-  display: "swap",
-  preload: false,
-});
-
-const fontMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-  display: "swap",
-  preload: false,
-});
-
-const fontSignature = Marck_Script({
-  subsets: ["latin", "latin-ext", "cyrillic"],
-  weight: "400",
-  variable: "--font-signature",
-  display: "swap",
-  preload: false,
-});
-
-const fontHand = Caveat({
-  subsets: ["latin", "latin-ext", "cyrillic"],
-  weight: ["500"],
-  variable: "--font-hand",
-  display: "swap",
-  preload: false,
-});
+// size-adjusted fallback first and swaps to the web font a moment later.
 
 // Default cache lifetime for every page under [lang]. Must be a literal; keep
 // equal to SANITY_REVALIDATE_SECONDS. Publishing refreshes pages earlier via
@@ -153,9 +112,7 @@ export default async function LangLayout(
       <head>
         <script dangerouslySetInnerHTML={{ __html: COOKIE_BANNER_HEAD_SCRIPT }} />
       </head>
-      <body
-        className={`${fontHeading.variable} ${fontBody.variable} ${fontMono.variable} ${fontHand.variable} ${fontSignature.variable}`}
-      >
+      <body>
         {/* Site-wide entity graph; other schema on the site references it by @id. */}
         <SchemaIdentity lang={params.lang} />
 
