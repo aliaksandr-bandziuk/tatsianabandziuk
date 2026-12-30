@@ -79,6 +79,7 @@ export const CALCULATOR_FIELDS: Record<CalculatorKind, { inputs: Field[]; result
   salesReport: { inputs: [], results: [] },
   retailMath: { inputs: [], results: [] },
   sizeReport: { inputs: [], results: [] },
+  priceVolumeMix: { inputs: [], results: [] },
 };
 
 /* ---------- margin calculator ---------- */
@@ -498,4 +499,66 @@ export function sizeReport(styles: SizeStyle[], { plan, weeksLeft }: { plan: num
   const sum = (key: keyof SizeStyle, size?: number) => total(styles.map((s) => (size === undefined ? total(s[key]) : s[key][size])));
   const figures = (size?: number) => sizeFigures(sum("received", size), sum("sold", size), sum("recent", size), plan, weeksLeft);
   return { rows, season: figures(), seasonSizes: SIZES.map((_, i) => figures(i)) };
+}
+
+/* ---------- price, volume, mix ---------- */
+
+/** One product in two periods. Discounts are optional: they split the price effect. */
+export type PvmRow = { name: string; units0: number; sales0: number; units1: number; sales1: number; discount0?: number; discount1?: number };
+
+/** Units and sales before, units and sales now. Names are in pvmText.ts, in the same order. */
+export const PVM_SAMPLE = [
+  [1000, 20000, 1400, 26600],
+  [400, 24000, 380, 23940],
+  [300, 15000, 310, 15500],
+  [100, 13000, 60, 8400],
+  [200, 14000, 0, 0],
+  [0, 0, 250, 11250],
+];
+
+/**
+ * Volume, mix and price are taken over the products sold in both periods; the rest are new or dropped.
+ * The five parts always add up to the change in sales. Null without a single product in both periods.
+ */
+export function priceVolumeMix(input: PvmRow[]) {
+  const byName = new Map<string, Required<PvmRow>>();
+  for (const r of input) {
+    const x = byName.get(r.name) ?? { name: r.name, units0: 0, sales0: 0, units1: 0, sales1: 0, discount0: 0, discount1: 0 };
+    for (const k of ["units0", "sales0", "units1", "sales1", "discount0", "discount1"] as const) x[k] += r[k] ?? 0;
+    byName.set(r.name, x);
+  }
+  const all = [...byName.values()];
+  const kind = (r: PvmRow) => (r.units0 > 0 && r.sales0 > 0 ? (r.units1 > 0 && r.sales1 > 0 ? ("both" as const) : ("dropped" as const)) : ("added" as const));
+  const both = all.filter((r) => kind(r) === "both");
+  if (!both.length) return null;
+  const add = (list: Required<PvmRow>[], f: (r: Required<PvmRow>) => number) => list.reduce((n, r) => n + f(r), 0);
+  const change = (list: Required<PvmRow>[]) => add(list, (r) => r.sales1 - r.sales0);
+
+  const [u0, s0, u1, s1] = [add(both, (r) => r.units0), add(both, (r) => r.sales0), add(both, (r) => r.units1), add(both, (r) => r.sales1)];
+  const atOldPrices = add(both, (r) => (r.units1 * r.sales0) / r.units0);
+  const price = s1 - atOldPrices;
+  // The ticket price is what the customer paid plus the discount.
+  const ticket = add(both, (r) => r.sales1 + r.discount1 - (r.units1 * (r.sales0 + r.discount0)) / r.units0);
+  const split = input.some((r) => r.discount0 || r.discount1);
+  const rows = all.map((r) => {
+    const quantity = kind(r) === "both" ? ((r.units1 - r.units0) * r.sales0) / r.units0 : 0;
+    return { name: r.name, kind: kind(r), change: r.sales1 - r.sales0, quantity, price: kind(r) === "both" ? r.sales1 - r.sales0 - quantity : 0 };
+  });
+  return {
+    before: add(all, (r) => r.sales0),
+    after: add(all, (r) => r.sales1),
+    units0: add(all, (r) => r.units0),
+    units1: add(all, (r) => r.units1),
+    volume: ((u1 - u0) * s0) / u0,
+    mix: atOldPrices - (u1 * s0) / u0,
+    price,
+    ticket: split ? ticket : null,
+    discount: split ? price - ticket : null,
+    added: change(all.filter((r) => kind(r) === "added")),
+    dropped: change(all.filter((r) => kind(r) === "dropped")),
+    /** Price change of the same products: at this period's quantities, as in `price`, and at the earlier ones. */
+    priceChange: price / atOldPrices,
+    priceChangeAtOldUnits: add(both, (r) => (r.units0 * r.sales1) / r.units1) / s0 - 1,
+    rows: rows.sort((a, b) => Math.abs(b.change) - Math.abs(a.change)),
+  };
 }

@@ -16,7 +16,8 @@ import { pl } from "../src/content/fallback/pl";
 import { ru } from "../src/content/fallback/ru";
 import { CALCULATORS, CASE_SLUGS, CATEGORY_SLUGS, POSTS, SERVICE_SLUGS } from "../src/content/fallback/registry";
 import { dayToIso, lastYear, retailWeek, weeksInYear, yearStart } from "../src/content/retailCalendar";
-import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, markdownPlan, median, openToBuy, priceLadder, promotionGrowth, salesReport, salesTotals, type SalesSample, type StoreRow, solveMargin, type MarginInput, SIZE_SAMPLE, sizeReport } from "../src/content/calculators";
+import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, markdownPlan, median, openToBuy, priceLadder, promotionGrowth, salesReport, salesTotals, type SalesSample, type StoreRow, solveMargin, type MarginInput, SIZE_SAMPLE, sizeReport, PVM_SAMPLE, priceVolumeMix } from "../src/content/calculators";
+import { PVM_TEXT } from "../src/content/pvmText";
 import { SIZE_REPORT_TEXT } from "../src/content/sizeReportText";
 import { formatRetailMath, isRightAnswer, RETAIL_MATH_INPUTS, RETAIL_MATH_METRICS, retailMathQuestions, type RetailMathInput } from "../src/content/retailMath";
 import type { AccentHeading, Locale, SiteContent } from "../src/content/types";
@@ -229,6 +230,18 @@ for (const patch of [{ mode: "priceFromMargin", targetMargin: 100 }, { cost: NaN
   if (parts.reduce((n, p) => n + p.now.sales, 0) !== year.now.sales || parts[10].now.margin?.toFixed(3) !== "-0.234") err("sales report: categories do not add up");
   if (salesReport(sample.rows, { end: 102, span: 52 }).before !== null || salesReport(sample.rows, { end: 52, span: 1 }).before?.sales !== 5228) err("sales report: wrong last-year period");
   if (year.trend.length !== 52 || year.trend.reduce((n, w) => n + w.now, 0) !== year.now.sales) err("sales report: the chart does not match the card");
+}
+
+/** Price-volume-mix tool: the figures printed in the articles, and the parts add up. */
+{
+  const rows = PVM_SAMPLE.map(([units0, sales0, units1, sales1], i) => ({ name: PVM_TEXT.en.names[i][0], group: PVM_TEXT.en.names[i][1], units0, sales0, units1, sales1 }));
+  const show = (r: ReturnType<typeof priceVolumeMix>) => r && [r.before, r.volume, r.mix, r.price, r.added, r.dropped, r.after].map(Math.round).join("/");
+  if (show(priceVolumeMix(rows)) !== "86000/14000/-11900/340/11250/-14000/85690") err(`pvm by product: ${show(priceVolumeMix(rows))}`);
+  const groups = show(priceVolumeMix(rows.map((r) => ({ ...r, name: r.group }))));
+  if (groups !== "86000/24000/-16900/6590/0/-14000/85690") err(`pvm by group: ${groups}`);
+  if (Math.round((priceVolumeMix(rows)?.priceChangeAtOldUnits ?? 0) * 72000) !== 1200) err("pvm: price effect at the units sold before");
+  const split = priceVolumeMix([{ name: "a", units0: 10, sales0: 90, units1: 10, sales1: 80, discount0: 10, discount1: 30 }]);
+  if (split?.ticket !== 10 || split.discount !== -20 || priceVolumeMix(rows.slice(4)) !== null) err("pvm: ticket price and discount");
 }
 
 /** Style and size report: the figures printed on the Power BI for fashion pages. */

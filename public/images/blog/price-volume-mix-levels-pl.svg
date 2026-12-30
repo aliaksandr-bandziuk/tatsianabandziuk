@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" width="720" height="560" role="img" aria-label="Dwa wykresy kaskadowe tej samej sprzedaży: wpływ ceny 9869 według kategorii i 2781 według produktu">
+<rect width="720" height="560" fill="#faf8f4"/>
+<text x="28.0" y="36.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#17181c" text-anchor="start">Jedna zmiana sprzedaży, dwie odpowiedzi o cenie</text>
+<text x="28.0" y="58.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#4f5a53" text-anchor="start">Sprzedaż netto 338 produktów jednej sieci, 52 tygodnie na tle 52 poprzednich</text>
+<text x="28.0" y="96.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#17181c" text-anchor="start">Obliczenia według kategorii: cena +9 869</text>
+<line x1="28" y1="274.0" x2="692" y2="274.0" stroke="#8a918c"/>
+<rect x="36" y="132.3" width="72" height="141.7" rx="2" fill="#b9c4bd"/>
+<text x="72.0" y="125.3" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="middle">623 489</text>
+<text x="72.0" y="292.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="middle">Wcześniej</text>
+<rect x="131" y="132.3" width="72" height="58.7" rx="2" fill="#c08a3e"/>
+<text x="167.0" y="125.3" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="middle">−258 236</text>
+<text x="167.0" y="292.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="middle">Ilość</text>
+<rect x="226" y="188.3" width="72" height="2.7" rx="2" fill="#0f5c4a"/>
+<text x="262.0" y="181.3" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="middle">+11 703</text>
+<text x="262.0" y="292.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="middle">Struktura</text>
+<rect x="321" y="186.1" width="72" height="2.2" rx="2" fill="#0f5c4a"/>
+<text x="357.0" y="179.1" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f5c4a" text-anchor="middle">+9 869</text>
+<text x="357.0" y="292.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#17181c" text-anchor="middle">Cena</text>
+<text x="452.0" y="179.1" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="middle">0</text>
+<text x="452.0" y="292.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="middle">Nowe</text>
+<text x="547.0" y="179.1" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="middle">0</text>
+<text x="547.0" y="292.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="middle">Wycofane</text>
+<rect x="606" y="186.1" width="72" height="87.9" rx="2" fill="#b9c4bd"/>
+<text x="642.0" y="179.1" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="middle">386 825</text>
+<text x="642.0" y="292.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="middle">Teraz</text>
+<text x="28.0" y="318.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#17181c" text-anchor="start">Obliczenia według produktu: cena +2 781</text>
+<line x1="28" y1="496.0" x2="692" y2="496.0" stroke="#8a918c"/>
+<rect x="36" y="354.3" width="72" height="141.7" rx="2" fill="#b9c4bd"/>
+<text x="72.0" y="347.3" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="middle">623 489</text>
+<text x="72.0" y="514.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="middle">Wcześniej</text>
+<rect x="131" y="354.3" width="72" height="55.6" rx="2" fill="#c08a3e"/>
+<text x="167.0" y="347.3" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="middle">−244 801</text>
+<text x="167.0" y="514.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="middle">Ilość</text>
+<rect x="226" y="404.1" width="72" height="5.8" rx="2" fill="#0f5c4a"/>
+<text x="262.0" y="397.1" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="middle">+25 714</text>
+<text x="262.0" y="514.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="middle">Struktura</text>
+<rect x="321" y="403.5" width="72" height="2.0" rx="2" fill="#0f5c4a"/>
+<text x="357.0" y="396.5" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f5c4a" text-anchor="middle">+2 781</text>
+<text x="357.0" y="514.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#17181c" text-anchor="middle">Cena</text>
+<rect x="416" y="402.3" width="72" height="2.0" rx="2" fill="#0f5c4a"/>
+<text x="452.0" y="395.3" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="middle">+5 111</text>
+<text x="452.0" y="514.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="middle">Nowe</text>
+<rect x="511" y="402.3" width="72" height="5.8" rx="2" fill="#c08a3e"/>
+<text x="547.0" y="395.3" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="middle">−25 469</text>
+<text x="547.0" y="514.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="middle">Wycofane</text>
+<rect x="606" y="408.1" width="72" height="87.9" rx="2" fill="#b9c4bd"/>
+<text x="642.0" y="401.1" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="middle">386 825</text>
+<text x="642.0" y="514.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="middle">Teraz</text>
+<text x="28.0" y="546.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#4f5a53" text-anchor="start">Wpływ ceny na sztukach sprzedanych teraz. Dane: Zenodo 19784493, CC BY 4.0. Waluta nie jest podana.</text>
+</svg>

@@ -32,7 +32,7 @@ export const post: Post = {
         "CAT-11 has a margin of −23.4%. That is a reason to check the data before the report goes out.",
       ],
     },
-    { type: "p", text: "The second, third and fifth points were calculated from products and stores in the source file, because the cards alone do not show them. The average price on a card can rise without any price increase, so compare the same products before drawing a conclusion." },
+    { type: "p", text: "The second, third and fifth points were calculated from products and stores in the source file, because the cards alone do not show them. The average price on a card can rise without any price increase, so compare the same products before drawing a conclusion. How to do it is shown in the article about [price volume mix analysis](post:price-volume-mix)." },
     { type: "p", text: "A sales report cannot tell whether stock ran out or customers did. That takes a page with stock, [sell-through](post:sell-through-rate) and [weeks of cover](post:weeks-of-cover). When a chain opens or closes stores, show [like-for-like sales](post:like-for-like-dax) next to the total change." },
     { type: "h2", id: "sales-dashboard-layout", text: "Sales Dashboard Layout: What Goes Where" },
     {

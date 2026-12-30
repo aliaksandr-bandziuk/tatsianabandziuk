@@ -35,8 +35,8 @@ function read(text: string, lang: string) {
     if (!line.trim()) return;
     const [name = "", sales = "", ...units] = line.split(line.includes("\t") ? "\t" : ";");
     const value = cell(sales, lang);
-    // The first line without a number in the second column is a header.
-    if (i === 0 && Number.isNaN(value)) return;
+    // The first line is a header if its second column has no number or has a word: "Sales 2025". Currency codes are shorter.
+    if (i === 0 && (Number.isNaN(value) || /\p{L}{4,}/u.test(sales))) return;
     if (!name.trim() || !(value > 0)) skipped++;
     else rows.push({ name: name.trim(), sales: value, units: units.map((u) => cell(u, lang)) });
   });

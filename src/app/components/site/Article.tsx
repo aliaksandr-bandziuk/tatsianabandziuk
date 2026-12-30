@@ -26,6 +26,7 @@ import MarkdownPlanner from "./MarkdownPlanner";
 import PriceLadderTool from "./PriceLadderTool";
 import RetailMathTool from "./RetailMathTool";
 import SalesReportExample from "./SalesReportExample";
+import PvmTool from "./PvmTool";
 import SizeReportExample from "./SizeReportExample";
 import RetailCalendar from "./RetailCalendar";
 import StockTurnCalculator from "./StockTurnCalculator";
@@ -231,6 +232,8 @@ export async function ArticleBody({
                   <PriceLadderTool title={b.title} note={b.note} hint={ui.calculatorHint} lang={lang} />
                 ) : b.kind === "salesReport" ? (
                   <SalesReportExample title={b.title} note={b.note} hint={ui.calculatorHint} lang={lang} />
+                ) : b.kind === "priceVolumeMix" ? (
+                  <PvmTool title={b.title} note={b.note} hint={ui.calculatorHint} lang={lang} />
                 ) : b.kind === "sizeReport" ? (
                   <SizeReportExample title={b.title} note={b.note} hint={ui.calculatorHint} lang={lang} />
                 ) : b.kind === "retailMath" ? (

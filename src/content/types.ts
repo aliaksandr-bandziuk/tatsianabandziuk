@@ -151,10 +151,11 @@ export type CaseStudy = {
  * - priceLadder: no labels; PriceLadderTool.tsx takes its texts from priceLadderText.ts (articles only, no page)
  * - salesReport: no labels; SalesReportExample.tsx takes its texts from salesReportText.ts and its data from public/downloads/sales-report-sample.json
  * - sizeReport: no labels; SizeReportExample.tsx takes its texts from sizeReportText.ts, the invented season is SIZE_SAMPLE in calculators.ts
+ * - priceVolumeMix: no labels; PvmTool.tsx takes its texts from pvmText.ts (articles only, no page)
  * - retailMath: no labels; RetailMathTool.tsx takes everything from retailMath.ts (one English article)
  */
 export type CalculatorKind =
-  "marginMarkup" | "sellThrough" | "gmroi" | "stockTurn" | "openToBuy" | "channelStock" | "retailCalendar" | "likeForLike" | "abcXyz" | "wssi" | "markdownPlan" | "priceLadder" | "salesReport" | "retailMath" | "sizeReport";
+  "marginMarkup" | "sellThrough" | "gmroi" | "stockTurn" | "openToBuy" | "channelStock" | "retailCalendar" | "likeForLike" | "abcXyz" | "wssi" | "markdownPlan" | "priceLadder" | "salesReport" | "retailMath" | "sizeReport" | "priceVolumeMix";
 
 export type ArticleBlock =
   | { type: "p"; text: string }

@@ -723,7 +723,7 @@ export const en: SiteContent = {
     eyebrow: "Free templates",
     h1: "Free Excel Templates for Retail Planning: Open to Buy, WSSI and Markdowns",
     intro:
-      "Five free working files for retail and fashion planners. The open-to-buy Excel template and the KPI dashboard checklist for Power BI are sent by email. The weekly stock plan (WSSI), the markdown plan and the 4-5-4 calendar can be downloaded below without email.",
+      "Free working files for retail and fashion planners. The open-to-buy Excel template and the KPI dashboard checklist for Power BI are sent by email. The other files, from the weekly stock plan (WSSI) to the 4-5-4 calendar, can be downloaded below without email.",
     items: [
       {
         title: "Open-to-Buy Excel Template for Retail Planning",
@@ -788,6 +788,13 @@ export const en: SiteContent = {
         files: ["sales-report-template.xlsx"],
         postKey: "dashboard-examples",
         postLabel: "How to read a sales report",
+      },
+      {
+        title: "Price Volume Mix Template: What Changed the Sales",
+        text: "Splits the change in sales into volume, mix, price, new and dropped products, by product and by group side by side. Shows ticket prices and discounts separately.",
+        files: ["price-volume-mix-template.xlsx"],
+        postKey: "price-volume-mix",
+        postLabel: "How price volume mix works",
       },
       {
         title: "Retail Math Cheat Sheet and Calculator: 24 Formulas",

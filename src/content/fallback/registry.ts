@@ -302,6 +302,17 @@ export const POSTS: PostPlan[] = [
     },
   },
   {
+    key: "price-volume-mix",
+    category: "pricing",
+    serviceKey: "retail-pricing-analysis",
+    cover: "bars",
+    slugs: {
+      en: "price-volume-mix-analysis",
+      pl: "analiza-sprzedazy-cena-ilosc-mix",
+      ru: "faktornyj-analiz-vyruchki",
+    },
+  },
+  {
     key: "dashboard-examples",
     category: "power-bi",
     serviceKey: "power-bi-dashboards",

@@ -926,6 +926,78 @@
   }
 }
 
+/* Price-volume-mix: a waterfall in the last column of the table. */
+.bridge {
+  th:last-child,
+  td:last-child {
+    width: 38%;
+    min-width: 150px;
+    text-align: left;
+  }
+
+  /* The track keeps the bars inside the padding of the cell. */
+  td:last-child span {
+    position: relative;
+    display: block;
+    height: 20px;
+  }
+
+  i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 3px;
+    background: var(--accent);
+  }
+
+  i[data-tone="total"] {
+    background: var(--text-primary);
+  }
+
+  i[data-tone="down"] {
+    background: #c08a3e;
+  }
+
+  tr[data-total] > * {
+    font-weight: 600;
+  }
+
+  tr[data-sub] > * {
+    font-size: 13px;
+    color: var(--grey);
+  }
+
+  tr[data-sub] th {
+    padding-left: 32px;
+    font-weight: 400;
+  }
+}
+
+@media (max-width: 720px) {
+  .compact th,
+  .compact td {
+    padding: 8px 6px;
+    font-size: 13px;
+  }
+
+  .compact th {
+    white-space: normal;
+  }
+
+  .compact th:first-child {
+    padding-left: 14px;
+  }
+
+  .compact td:last-child {
+    padding-right: 14px;
+  }
+
+  .bridge th:last-child:not(:first-child),
+  .bridge td:last-child {
+    min-width: 90px;
+  }
+}
+
 .marks {
   display: flex;
   flex-wrap: wrap;

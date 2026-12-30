@@ -763,6 +763,13 @@ export const pl: SiteContent = {
         postKey: "dashboard-examples",
         postLabel: "Jak czytać raport sprzedaży",
       },
+      {
+        title: "Szablon analizy sprzedaży: cena, ilość i struktura",
+        text: "Dzieli zmianę sprzedaży na ilość, strukturę, cenę oraz produkty nowe i wycofane, obok siebie według produktu i grupy. Osobno pokazuje ceny regularne i rabaty.",
+        files: ["analiza-sprzedazy-cena-ilosc-mix.xlsx"],
+        postKey: "price-volume-mix",
+        postLabel: "Jak działa ta analiza",
+      },
     ],
     relatedTitle: "Artykuły o planowaniu zakupów i raportowaniu sprzedaży",
     faqTitle: "Darmowe szablony Excel — pytania",

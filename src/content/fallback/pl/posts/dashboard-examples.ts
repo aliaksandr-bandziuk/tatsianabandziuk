@@ -32,7 +32,7 @@ export const post: Post = {
         "CAT-11 ma marżę −23,4%. To sygnał, żeby sprawdzić dane, zanim raport trafi do zespołu.",
       ],
     },
-    { type: "p", text: "Punkt drugi, trzeci i piąty policzono na poziomie produktów i sklepów w pliku źródłowym, bo same karty tego nie pokazują. Średnia cena na karcie rośnie także bez żadnej podwyżki, więc przed wnioskiem trzeba porównać te same produkty." },
+    { type: "p", text: "Punkt drugi, trzeci i piąty policzono na poziomie produktów i sklepów w pliku źródłowym, bo same karty tego nie pokazują. Średnia cena na karcie rośnie także bez żadnej podwyżki, więc przed wnioskiem trzeba porównać te same produkty. Jak to zrobić, pokazuje [analiza sprzedaży według ceny, ilości i struktury](post:price-volume-mix)." },
     { type: "p", text: "Raport sprzedaży nie odpowie, czy zabrakło towaru, czy klientów. Do tego potrzebna jest strona z zapasem, [sell-through](post:sell-through-rate) i pokryciem. Gdy sieć otwiera lub zamyka sklepy, obok zmiany całkowitej pokazuje się [sprzedaż LFL](post:like-for-like-dax)." },
     { type: "h2", id: "co-powinien-zawierac-raport-sprzedazy", text: "Co powinien zawierać raport sprzedaży: układ strony" },
     {
