@@ -804,6 +804,13 @@ export const en: SiteContent = {
         postLabel: "How to read an aging report",
       },
       {
+        title: "Store KPI Template: Conversion, UPT, AUR and ATV",
+        text: "Compares two periods for up to 200 stores and shows how much of the change in sales came from visitors, conversion, units per transaction and price.",
+        files: ["store-kpi-template.xlsx"],
+        postKey: "store-kpis",
+        postLabel: "How to read store KPIs",
+      },
+      {
         title: "Retail Math Cheat Sheet and Calculator: 24 Formulas",
         text: "AUR, UPT, IMU, sell-through, GMROI, open-to-buy and other formulas on one example store. The PDF is one page, the Excel file calculates your own figures.",
         files: ["retail-math-cheat-sheet.pdf", "retail-math-calculator.xlsx"],

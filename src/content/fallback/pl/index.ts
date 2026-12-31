@@ -777,6 +777,13 @@ export const pl: SiteContent = {
         postKey: "inventory-aging",
         postLabel: "Jak czytać wiekowanie zapasów",
       },
+      {
+        title: "Szablon wskaźników sprzedaży sklepu w Excelu",
+        text: "Porównuje dwa okresy w maksymalnie 200 sklepach i pokazuje, ile zmiany sprzedaży dały wejścia, konwersja, sztuki na paragon i cena.",
+        files: ["wskazniki-sprzedazy-sklepu-szablon.xlsx"],
+        postKey: "store-kpis",
+        postLabel: "Jak czytać wskaźniki sprzedaży",
+      },
     ],
     relatedTitle: "Artykuły o planowaniu zakupów i raportowaniu sprzedaży",
     faqTitle: "Darmowe szablony Excel — pytania",

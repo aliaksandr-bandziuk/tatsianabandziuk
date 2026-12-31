@@ -755,3 +755,15 @@ timestamp,endpoint,cache_name,tasks,cost_usd
 2026-12-31T10:00:33.908Z,/v3/serp/google/organic/live/advanced,invsvc-pl-optymalizacja-zapasów-2026-12-31,1,0.004
 2026-12-31T10:00:42.702Z,/v3/serp/google/organic/live/advanced,invsvc-pl-zarządzanie-zapasami-w-sklepie-odzieżowym-2026-12-31,1,0.004
 2026-12-31T10:00:46.400Z,/v3/serp/google/organic/live/advanced,invsvc-kz-оптимизация-товарных-запасов-2026-12-31,1,0.004
+2026-12-31T10:45:43.526Z,/v3/dataforseo_labs/google/keyword_overview/live,kpi-vol-us-2026-12-31,1,0.01716
+2026-12-31T10:45:44.009Z,/v3/dataforseo_labs/google/keyword_overview/live,kpi-vol-uk-2026-12-31,1,0.0168
+2026-12-31T10:45:44.346Z,/v3/dataforseo_labs/google/keyword_overview/live,kpi-vol-pl-2026-12-31,1,0.01332
+2026-12-31T10:45:44.678Z,/v3/dataforseo_labs/google/keyword_overview/live,kpi-vol-kz-2026-12-31,1,0.01272
+2026-12-31T10:45:59.131Z,/v3/serp/google/organic/live/advanced,kpi-us-atv-upt-retail-2026-12-31,1,0.004
+2026-12-31T10:46:04.008Z,/v3/serp/google/organic/live/advanced,kpi-us-aur-retail-2026-12-31,1,0.004
+2026-12-31T10:46:07.638Z,/v3/serp/google/organic/live/advanced,kpi-uk-average-transaction-value-formula-2026-12-31,1,0.004
+2026-12-31T10:46:11.735Z,/v3/serp/google/organic/live/advanced,kpi-us-retail-conversion-rate-formula-2026-12-31,1,0.004
+2026-12-31T10:46:19.958Z,/v3/serp/google/organic/live/advanced,kpi-pl-wskaźniki-sprzedaży-w-sklepie-odzieżowym-2026-12-31,1,0.004
+2026-12-31T10:46:44.750Z,/v3/serp/google/organic/live/advanced,kpi-pl-atv-upt-co-to-2026-12-31,1,0
+2026-12-31T10:47:04.670Z,/v3/serp/google/organic/live/advanced,kpi-kz-средний-чек-формула-2026-12-31,1,0.004
+2026-12-31T10:47:07.440Z,/v3/serp/google/organic/live/advanced,kpi-kz-upt-в-рознице-2026-12-31,1,0.004

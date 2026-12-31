@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" role="img" aria-label="Konwersja wzrosła w każdym z trzech sklepów, a razem spadła z 17,0% do 16,1%">
+<rect width="720" height="430" fill="#faf8f4"/>
+<text x="28.0" y="36.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#17181c" text-anchor="start">Konwersja wzrosła w każdym sklepie, a razem spadła</text>
+<text x="28.0" y="58.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#4f5a53" text-anchor="start">Paragony ÷ wejścia, dwa równe okresy. Przykład wymyślony.</text>
+<text x="28.0" y="105.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#17181c" text-anchor="start">Centrum miasta</text>
+<line x1="200" y1="100" x2="692" y2="100" stroke="#e9e6dd" stroke-width="2"/>
+<circle cx="493.2" cy="100" r="5" fill="#faf8f4" stroke="#0f5c4a" stroke-width="2"/>
+<circle cx="515.3" cy="100" r="6.5" fill="#0f5c4a"/>
+<rect x="434.2" y="91" width="50" height="18" fill="#faf8f4"/>
+<rect x="524.3" y="91" width="50" height="18" fill="#faf8f4"/>
+<text x="480.2" y="105.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="end">20,0%</text>
+<text x="528.3" y="105.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="start">21,0%</text>
+<text x="28.0" y="149.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#17181c" text-anchor="start">Galeria handlowa</text>
+<line x1="200" y1="144" x2="692" y2="144" stroke="#e9e6dd" stroke-width="2"/>
+<circle cx="272.3" cy="144" r="5" fill="#faf8f4" stroke="#0f5c4a" stroke-width="2"/>
+<circle cx="283.9" cy="144" r="6.5" fill="#0f5c4a"/>
+<rect x="213.3" y="135" width="50" height="18" fill="#faf8f4"/>
+<rect x="292.9" y="135" width="50" height="18" fill="#faf8f4"/>
+<text x="259.3" y="149.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="end">10,0%</text>
+<text x="296.9" y="149.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="start">10,5%</text>
+<text x="28.0" y="193.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#17181c" text-anchor="start">Outlet</text>
+<line x1="200" y1="188" x2="692" y2="188" stroke="#e9e6dd" stroke-width="2"/>
+<circle cx="603.6" cy="188" r="5" fill="#faf8f4" stroke="#0f5c4a" stroke-width="2"/>
+<circle cx="625.7" cy="188" r="6.5" fill="#0f5c4a"/>
+<rect x="544.6" y="179" width="50" height="18" fill="#faf8f4"/>
+<rect x="634.7" y="179" width="50" height="18" fill="#faf8f4"/>
+<text x="590.6" y="193.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="end">25,0%</text>
+<text x="638.7" y="193.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="start">26,0%</text>
+<line x1="28" y1="216" x2="692" y2="216" stroke="#d9d6cd"/>
+<text x="28.0" y="249.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">Wszystkie razem</text>
+<line x1="200" y1="244" x2="692" y2="244" stroke="#e9e6dd" stroke-width="2"/>
+<circle cx="426.9" cy="244" r="5" fill="#faf8f4" stroke="#c08a3e" stroke-width="2"/>
+<circle cx="408.0" cy="244" r="6.5" fill="#c08a3e"/>
+<rect x="349.0" y="235" width="50" height="18" fill="#faf8f4"/>
+<rect x="435.9" y="235" width="50" height="18" fill="#faf8f4"/>
+<text x="395.0" y="249.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="end">16,1%</text>
+<text x="439.9" y="249.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="start">17,0%</text>
+<circle cx="34" cy="272" r="5" fill="#faf8f4" stroke="#4f5a53" stroke-width="2"/><text x="46.0" y="277.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="start">Wcześniej</text><circle cx="126" cy="272" r="6" fill="#4f5a53"/><text x="138.0" y="277.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="start">Teraz</text>
+<text x="28.0" y="316.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#17181c" text-anchor="start">Udział w wejściach: galeria urosła z 40% do 55%</text>
+<text x="28.0" y="352.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#17181c" text-anchor="start">Wcześniej</text>
+<rect x="130.0" y="332" width="223.8" height="30" rx="3" fill="#9fb0a7"/>
+<text x="242.4" y="352.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#17181c" text-anchor="middle">Centrum 40%</text>
+<rect x="355.8" y="332" width="223.8" height="30" rx="3" fill="#c08a3e"/>
+<text x="467.2" y="352.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="middle">Galeria 40%</text>
+<rect x="580.6" y="332" width="111.4" height="30" rx="3" fill="#d9d6cd"/>
+<text x="635.8" y="352.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#17181c" text-anchor="middle">Outlet 20%</text>
+<text x="28.0" y="392.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#17181c" text-anchor="start">Teraz</text>
+<rect x="130.0" y="372" width="146.0" height="30" rx="3" fill="#9fb0a7"/>
+<text x="203.5" y="392.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#17181c" text-anchor="middle">26%</text>
+<rect x="278.0" y="372" width="309.4" height="30" rx="3" fill="#c08a3e"/>
+<text x="432.2" y="392.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="middle">55%</text>
+<rect x="588.4" y="372" width="103.6" height="30" rx="3" fill="#d9d6cd"/>
+<text x="639.7" y="392.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#17181c" text-anchor="middle">19%</text>
+</svg>

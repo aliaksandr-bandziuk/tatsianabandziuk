@@ -808,6 +808,13 @@ export const ru: SiteContent = {
         postKey: "inventory-aging",
         postLabel: "Как читать отчёт по возрасту запасов",
       },
+      {
+        title: "Шаблон показателей магазина в Excel",
+        text: "Сравнивает два периода для 200 магазинов и показывает, какую часть изменения выручки дали посетители, конверсия, товары в чеке и цена.",
+        files: ["pokazateli-magazina-shablon.xlsx"],
+        postKey: "store-kpis",
+        postLabel: "Как читать показатели магазина",
+      },
     ],
     relatedTitle: "Статьи о бюджете закупок и отчётах по продажам",
     faqTitle: "Вопросы о бесплатных шаблонах Excel для ритейла",

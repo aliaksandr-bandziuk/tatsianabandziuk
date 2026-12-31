@@ -43,7 +43,7 @@ export const post: Post = {
     },
     {
       type: "p",
-      text: "Wskaźniki te rozkładają obrót na czynniki. Sprzedaż to liczba wejść × konwersja × średnia wartość paragonu. Jeśli obrót spadł, a wejść było tyle samo, problem leży w sklepie: w obsłudze, dostępności rozmiarów albo w ekspozycji. Jeśli spadła liczba wejść, przyczyna jest zwykle na zewnątrz, na przykład w ruchu w galerii handlowej. UPT, czyli liczba sztuk na paragonie, pokazuje, jak skutecznie sklep sprzedaje zestawy i produkty uzupełniające.",
+      text: "Wskaźniki te rozkładają obrót na czynniki. Sprzedaż to liczba wejść × konwersja × średnia wartość paragonu. Jeśli obrót spadł, a wejść było tyle samo, problem leży w sklepie: w obsłudze, dostępności rozmiarów albo w ekspozycji. Jeśli spadła liczba wejść, przyczyna jest zwykle na zewnątrz, na przykład w ruchu w galerii handlowej. UPT, czyli liczba sztuk na paragonie, pokazuje, jak skutecznie sklep sprzedaje zestawy i produkty uzupełniające. Ile zmiany obrotu dał każdy z czynników, liczy kalkulator w artykule o [wskaźnikach sprzedaży w sklepie](post:store-kpis).",
     },
     {
       type: "p",

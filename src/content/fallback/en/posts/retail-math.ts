@@ -45,7 +45,7 @@ export const post: Post = {
       ],
     },
     { type: "p", text: "AUR is the price customers paid on average, after markdowns. Here the average ticket was $60 and the AUR is $50. ATV is also called ADS, average dollar sale. It always equals UPT × AUR: 2 × $50 = $100. Many POS reports count units before returns. Then UPT would be 6,600 ÷ 3,000 = 2.2, so check which version your report shows." },
-    { type: "p", text: "Return rate can be counted in units, as here, or in dollars. Published figures are usually in dollars. Conversion depends on the door counter: staff, children and couples who buy together all change it, so follow the trend of one store and do not rank stores by it." },
+    { type: "p", text: "Return rate can be counted in units, as here, or in dollars. Published figures are usually in dollars. Conversion depends on the door counter: staff, children and couples who buy together all change it, so follow the trend of one store and do not rank stores by it. What to do when these figures change, and why the average for all stores can mislead, is in the article about [ATV, UPT, AUR and conversion](post:store-kpis)." },
     { type: "p", text: "Comp compares only stores that were open in both periods. Last year this store sold $288,000. Companies set their own rules for which stores count, as shown in the article about [like-for-like sales](post:like-for-like-dax). Sales per square foot is usually quoted per year: here $120 × 4 = $480, if every quarter sells the same." },
     { type: "h2", id: "margin-formulas", text: "Retail Math Formulas for Margin: IMU, Markup and Markdown" },
     {

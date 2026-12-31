@@ -21,6 +21,7 @@ import { post as wssi } from "./wssi";
 import { post as markdownStrategy } from "./markdown-strategy";
 import { post as priceVolumeMix } from "./price-volume-mix";
 import { post as inventoryAging } from "./inventory-aging";
+import { post as storeKpis } from "./store-kpis";
 
 /** Articles in this language, newest first by date (the blog sorts by date). */
 export const posts: Post[] = [
@@ -46,4 +47,5 @@ export const posts: Post[] = [
   markdownStrategy,
   priceVolumeMix,
   inventoryAging,
+  storeKpis,
 ];

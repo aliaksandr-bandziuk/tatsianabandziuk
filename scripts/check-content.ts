@@ -16,8 +16,9 @@ import { pl } from "../src/content/fallback/pl";
 import { ru } from "../src/content/fallback/ru";
 import { CALCULATORS, CASE_SLUGS, CATEGORY_SLUGS, POSTS, SERVICE_SLUGS } from "../src/content/fallback/registry";
 import { dayToIso, lastYear, retailWeek, weeksInYear, yearStart } from "../src/content/retailCalendar";
-import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, markdownPlan, median, openToBuy, priceLadder, promotionGrowth, salesReport, salesTotals, type SalesSample, type StoreRow, solveMargin, type MarginInput, SIZE_SAMPLE, sizeReport, PVM_SAMPLE, priceVolumeMix, AGE_SAMPLE, AGE_SAMPLE_DATE, AGE_SAMPLE_PAST, AGE_LIMITS, STOCK_PLAN_SAMPLE, stockPlan, inventoryAge, readDays } from "../src/content/calculators";
+import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, markdownPlan, median, openToBuy, priceLadder, promotionGrowth, salesReport, salesTotals, type SalesSample, type StoreRow, solveMargin, type MarginInput, SIZE_SAMPLE, sizeReport, PVM_SAMPLE, priceVolumeMix, AGE_SAMPLE, AGE_SAMPLE_DATE, AGE_SAMPLE_PAST, AGE_LIMITS, STOCK_PLAN_SAMPLE, stockPlan, STORE_KPI_SAMPLE, storeKpi, inventoryAge, readDays } from "../src/content/calculators";
 import { INVENTORY_AGE_TEXT } from "../src/content/inventoryAgeText";
+import { STORE_KPI_TEXT } from "../src/content/storeKpiText";
 import { STOCK_PLAN_TEXT } from "../src/content/stockPlanText";
 import { PVM_TEXT } from "../src/content/pvmText";
 import { SIZE_REPORT_TEXT } from "../src/content/sizeReportText";
@@ -261,6 +262,19 @@ for (const patch of [{ mode: "priceFromMargin", targetMargin: 100 }, { cost: NaN
   if (days("05/11/2026", "5.11.26", "46331", "5 Nov 2026", "Date") !== "2026-11-05,2026-11-05,2026-11-05,2026-11-05,-") err(`inventory aging: dates ${days("05/11/2026", "5.11.26", "46331", "5 Nov 2026", "Date")}`);
   if (days("11/05/2026", "11/25/2026") !== "2026-11-05,2026-11-25") err("inventory aging: month first");
   if (Object.values(INVENTORY_AGE_TEXT).some((t) => t.names.length !== AGE_SAMPLE.length)) err("inventory aging: names of the example");
+}
+
+/** Store KPIs: the figures printed in the articles; both calculations add up to the change in sales. */
+{
+  const r = storeKpi(STORE_KPI_SAMPLE.map((x, i) => ({ name: String(i), ...x })));
+  const list = (f: Record<string, number>) => Object.values(f).map(Math.round).join("/");
+  if (!r || list(r.total.factors) !== "28161/-10614/592/-8539") err(`store kpi, stores as one: ${r && list(r.total.factors)}`);
+  if (!r || list(r.byStore) !== "-6178/9629/5033/1116") err(`store kpi, every store: ${r && list(r.byStore)}`);
+  if (r?.stores.map((x) => `${(x.noise * 100).toFixed(1)}${x.clear}`).join() !== "1.6false,1.0false,2.2false" || !r.total.clear) err("store kpi: chance");
+  const zero = { visitors: 0, receipts: 0, units: 0, sales: 0 };
+  const open = storeKpi([{ name: "a", ...STORE_KPI_SAMPLE[0] }, { name: "new", before: zero, now: STORE_KPI_SAMPLE[1].now }]);
+  if (open?.left.count !== 1 || open.left.now !== 62400 || storeKpi([{ name: "b", before: zero, now: zero }]) !== null) err("store kpi: a store that opened");
+  if (Object.values(STORE_KPI_TEXT).some((t) => t.names.length !== STORE_KPI_SAMPLE.length)) err("store kpi: names of the example");
 }
 
 /** Stock plan: the figures printed on the inventory service pages. */

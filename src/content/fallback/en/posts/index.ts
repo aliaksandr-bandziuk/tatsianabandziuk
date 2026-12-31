@@ -27,6 +27,7 @@ import { post as analystRoles } from "./analyst-roles";
 import { post as merchandisePlannerCareer } from "./merchandise-planner-career";
 import { post as priceVolumeMix } from "./price-volume-mix";
 import { post as inventoryAging } from "./inventory-aging";
+import { post as storeKpis } from "./store-kpis";
 
 /** Articles in this language, newest first by date (the blog sorts by date). */
 export const posts: Post[] = [
@@ -59,4 +60,5 @@ export const posts: Post[] = [
   retailMath,
   priceVolumeMix,
   inventoryAging,
+  storeKpis,
 ];

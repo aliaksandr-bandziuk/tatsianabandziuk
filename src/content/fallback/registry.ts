@@ -380,6 +380,17 @@ export const POSTS: PostPlan[] = [
     },
   },
   {
+    key: "store-kpis",
+    category: "power-bi",
+    serviceKey: "power-bi-dashboards",
+    cover: "bars",
+    slugs: {
+      en: "atv-upt-aur-conversion-rate-retail",
+      pl: "wskazniki-sprzedazy-w-sklepie",
+      ru: "srednij-chek-upt-konversiya-magazina",
+    },
+  },
+  {
     key: "abc-xyz",
     category: "assortment",
     serviceKey: "assortment-planning",

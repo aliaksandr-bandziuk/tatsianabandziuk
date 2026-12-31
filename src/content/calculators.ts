@@ -82,6 +82,7 @@ export const CALCULATOR_FIELDS: Record<CalculatorKind, { inputs: Field[]; result
   priceVolumeMix: { inputs: [], results: [] },
   inventoryAge: { inputs: [], results: [] },
   stockPlan: { inputs: [], results: [] },
+  storeKpi: { inputs: [], results: [] },
 };
 
 /* ---------- margin calculator ---------- */
@@ -731,5 +732,65 @@ export function stockPlan(styles: StockPlanStyle[], { weeksLeft, cover, lead, ch
     moveSales: total((r) => r.move * r.price),
     reorder: total((r) => r.reorder),
     reorderCost: total((r) => r.reorder * r.cost),
+  };
+}
+
+/* ---------- store KPIs: visitors, conversion, UPT, AUR ---------- */
+
+/** One store in two periods: visitors, receipts, units and net sales, each before and now. */
+export type StoreKpiRow = { name: string; before: StoreCounts; now: StoreCounts };
+export type StoreCounts = { visitors: number; receipts: number; units: number; sales: number };
+
+const counts = ([visitors, receipts, units, sales]: number[]): StoreCounts => ({ visitors, receipts, units, sales });
+/** Names are in storeKpiText.ts, in the same order. */
+export const STORE_KPI_SAMPLE = [
+  { before: counts([6000, 1200, 2400, 120000]), now: counts([4500, 945, 1890, 98280]) },
+  { before: counts([6000, 600, 900, 36000]), now: counts([9500, 1000, 1600, 62400]) },
+  { before: counts([3000, 750, 1800, 45000]), now: counts([3200, 832, 2080, 49920]) },
+];
+
+export function storeFigures(x: StoreCounts) {
+  const conversion = x.receipts / x.visitors;
+  const upt = x.units / x.receipts;
+  const aur = x.sales / x.units;
+  return { ...x, conversion, upt, aur, atv: x.sales / x.receipts };
+}
+
+/**
+ * Splits the change in sales between the four factors with logarithms: the parts add up exactly and do not depend
+ * on the order of the factors (the LMDI method). Each part is the logarithmic mean of sales × ln(now ÷ before).
+ */
+function salesFactors(before: StoreCounts, now: StoreCounts) {
+  const [a, b] = [storeFigures(before), storeFigures(now)];
+  const mean = a.sales === b.sales ? a.sales : (b.sales - a.sales) / Math.log(b.sales / a.sales);
+  const part = (k: "visitors" | "conversion" | "upt" | "aur") => mean * Math.log(b[k] / a[k]);
+  return { visitors: part("visitors"), conversion: part("conversion"), upt: part("upt"), aur: part("aur") };
+}
+
+const open = (x: StoreCounts) => x.visitors > 0 && x.receipts > 0 && x.units > 0 && x.sales > 0;
+
+/** Null without a single store that has all four figures in both periods. */
+export function storeKpi(input: StoreKpiRow[]) {
+  const same = input.filter((r) => open(r.before) && open(r.now));
+  if (!same.length) return null;
+  const other = input.filter((r) => !same.includes(r));
+  const add = (list: StoreKpiRow[], k: "before" | "now") =>
+    list.reduce((n, r) => ({ visitors: n.visitors + r[k].visitors, receipts: n.receipts + r[k].receipts, units: n.units + r[k].units, sales: n.sales + r[k].sales }), { visitors: 0, receipts: 0, units: 0, sales: 0 });
+  const view = (name: string, before: StoreCounts, now: StoreCounts) => {
+    const [a, b] = [storeFigures(before), storeFigures(now)];
+    // 95% range for the difference of two shares: a smaller change can be chance.
+    const noise = 1.96 * Math.sqrt((a.conversion * Math.max(0, 1 - a.conversion)) / a.visitors + (b.conversion * Math.max(0, 1 - b.conversion)) / b.visitors);
+    return { name, before: a, now: b, factors: salesFactors(before, now), noise, clear: Math.abs(b.conversion - a.conversion) > noise };
+  };
+  const stores = same.map((r) => view(r.name, r.before, r.now));
+  const sum = (k: "visitors" | "conversion" | "upt" | "aur") => stores.reduce((n, x) => n + x.factors[k], 0);
+  return {
+    stores,
+    total: view("", add(same, "before"), add(same, "now")),
+    /** Factors calculated in every store and added up: a shift between stores does not look like conversion or price. */
+    byStore: { visitors: sum("visitors"), conversion: sum("conversion"), upt: sum("upt"), aur: sum("aur") },
+    /** Stores without one of the periods: opened, closed or without a visitor count. */
+    left: { count: other.length, before: add(other, "before").sales, now: add(other, "now").sales },
+    impossible: same.some((r) => r.before.receipts > r.before.visitors || r.now.receipts > r.now.visitors || r.before.units < r.before.receipts || r.now.units < r.now.receipts),
   };
 }
