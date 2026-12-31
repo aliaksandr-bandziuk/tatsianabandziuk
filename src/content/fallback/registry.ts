@@ -364,6 +364,17 @@ export const POSTS: PostPlan[] = [
     },
   },
   {
+    key: "inventory-aging",
+    category: "assortment",
+    serviceKey: "assortment-planning",
+    cover: "table",
+    slugs: {
+      en: "inventory-aging-report",
+      pl: "wiekowanie-zapasow",
+      ru: "nelikvidy-otchet-po-vozrastu-zapasov",
+    },
+  },
+  {
     key: "abc-xyz",
     category: "assortment",
     serviceKey: "assortment-planning",

@@ -797,6 +797,13 @@ export const en: SiteContent = {
         postLabel: "How price volume mix works",
       },
       {
+        title: "Inventory Aging Report Template: How Old Is Your Stock",
+        text: "Shows the value of stock by season and age, average age and weeks of cover. Counts age by delivery, so a small reorder does not hide old goods.",
+        files: ["inventory-aging-report-template.xlsx"],
+        postKey: "inventory-aging",
+        postLabel: "How to read an aging report",
+      },
+      {
         title: "Retail Math Cheat Sheet and Calculator: 24 Formulas",
         text: "AUR, UPT, IMU, sell-through, GMROI, open-to-buy and other formulas on one example store. The PDF is one page, the Excel file calculates your own figures.",
         files: ["retail-math-cheat-sheet.pdf", "retail-math-calculator.xlsx"],

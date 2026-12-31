@@ -80,6 +80,7 @@ export const CALCULATOR_FIELDS: Record<CalculatorKind, { inputs: Field[]; result
   retailMath: { inputs: [], results: [] },
   sizeReport: { inputs: [], results: [] },
   priceVolumeMix: { inputs: [], results: [] },
+  inventoryAge: { inputs: [], results: [] },
 };
 
 /* ---------- margin calculator ---------- */
@@ -560,5 +561,118 @@ export function priceVolumeMix(input: PvmRow[]) {
     priceChange: price / atOldPrices,
     priceChangeAtOldUnits: add(both, (r) => (r.units0 * r.sales1) / r.units1) / s0 - 1,
     rows: rows.sort((a, b) => Math.abs(b.change) - Math.abs(a.change)),
+  };
+}
+
+/* ---------- inventory aging ---------- */
+
+/** Days are whole numbers counted from 1 January 1970. `recent` is units sold in the last four weeks. */
+export type AgeStock = { name: string; group: string; units: number; cost: number; recent?: number };
+export type AgeReceipt = { name: string; day: number; units: number };
+
+/** Season, units, unit cost, units sold in four weeks, receipts. Names are in inventoryAgeText.ts, in the same order. */
+export const AGE_SAMPLE: { season: string | null; units: number; cost: number; recent: number; receipts: [string, number][] }[] = [
+  { season: null, units: 400, cost: 6, recent: 120, receipts: [["2026-02-10", 600], ["2026-05-08", 600], ["2026-11-05", 300]] },
+  { season: null, units: 500, cost: 14, recent: 40, receipts: [["2025-02-01", 800], ["2026-10-12", 100]] },
+  { season: "AW26", units: 150, cost: 60, recent: 60, receipts: [["2026-09-10", 240], ["2026-11-05", 60]] },
+  { season: "AW26", units: 260, cost: 20, recent: 90, receipts: [["2026-08-20", 350], ["2026-11-01", 120]] },
+  { season: "AW25", units: 80, cost: 45, recent: 12, receipts: [["2025-09-05", 400]] },
+  { season: "SS26", units: 120, cost: 18, recent: 0, receipts: [["2026-03-05", 500], ["2026-07-10", 100]] },
+  { season: "SS26", units: 60, cost: 9, recent: 1, receipts: [["2026-04-20", 300]] },
+  { season: "SS25", units: 40, cost: 22, recent: 2, receipts: [["2025-03-14", 260]] },
+];
+export const AGE_SAMPLE_DATE = "2026-11-30";
+/** Seasons that are over on the report date of the example. */
+export const AGE_SAMPLE_PAST = ["AW25", "SS26", "SS25"];
+export const AGE_LIMITS = [90, 180, 365];
+
+/**
+ * Reads a column of dates: 2026-11-05, 05.11.2026, 05/11/2026, 5 Nov 2026 or an Excel serial number.
+ * Day and month are told apart by the whole column: the month comes first only if some second part is above 12.
+ */
+export function readDays(column: string[]): number[] {
+  const parts = column.map((v) => v.trim().match(/^(\d{1,4})[./-](\d{1,2})[./-](\d{1,4})(?!\d)/));
+  const monthFirst = parts.some((p) => p && p[1].length < 3 && +p[2] > 12);
+  return column.map((raw, i) => {
+    const v = raw.trim();
+    const p = parts[i];
+    if (p) {
+      const [y, m, d] = (p[1].length === 4 ? [p[1], p[2], p[3]] : monthFirst ? [p[3], p[1], p[2]] : [p[3], p[2], p[1]]).map(Number);
+      const date = new Date(Date.UTC(y < 100 ? y + 2000 : y, m - 1, d));
+      return date.getUTCMonth() === m - 1 && date.getUTCDate() === d ? date.getTime() / 864e5 : NaN;
+    }
+    if (/^\d{5}$/.test(v)) return +v - 25569;
+    return /^\d{1,2}[\s-][A-Za-z]{3}/.test(v) ? Math.floor(Date.parse(`${v.replace(/-/g, " ")} UTC`) / 864e5) : NaN;
+  });
+}
+
+/**
+ * The oldest goods are taken to be sold first, so what is left belongs to the latest receipts.
+ * Units above everything received stay in `unknown`. Null without stock.
+ */
+export function inventoryAge(stock: AgeStock[], receipts: AgeReceipt[], asOf: number, limits = AGE_LIMITS, past: string[] = []) {
+  const items = new Map<string, AgeStock>();
+  for (const r of stock) {
+    if (r.units <= 0) continue;
+    const x = items.get(r.name);
+    if (!x) items.set(r.name, { ...r });
+    else {
+      x.cost = (x.cost * x.units + r.cost * r.units) / (x.units + r.units);
+      x.units += r.units;
+      if (r.recent !== undefined) x.recent = (x.recent ?? 0) + r.recent;
+    }
+  }
+  if (!items.size) return null;
+  const received = new Map<string, AgeReceipt[]>();
+  for (const r of receipts) if (r.units > 0 && r.day <= asOf && items.has(r.name)) received.set(r.name, [...(received.get(r.name) ?? []), r]);
+
+  const rows = [...items.values()].map((r) => {
+    const list = (received.get(r.name) ?? []).sort((a, b) => b.day - a.day);
+    const bands = [...limits, 0].map(() => 0);
+    let left = r.units;
+    let days = 0;
+    for (const x of list) {
+      const take = Math.min(left, x.units);
+      const age = asOf - x.day;
+      const band = limits.findIndex((n) => age <= n);
+      bands[band < 0 ? limits.length : band] += take;
+      days += take * age;
+      left -= take;
+    }
+    const old = bands.slice(2).reduce((n, u) => n + u, 0);
+    const cover = r.recent === undefined ? null : r.recent > 0 ? r.units / (r.recent / 4) : Infinity;
+    return {
+      ...r,
+      value: r.units * r.cost,
+      bands: bands.map((u) => u * r.cost),
+      unknown: left * r.cost,
+      old: old * r.cost,
+      age: r.units > left ? days / (r.units - left) : null,
+      lastAge: list.length ? asOf - list[0].day : null,
+      firstAge: list.length ? asOf - list[list.length - 1].day : null,
+      cover,
+      signal: !list.length ? ("undated" as const) : cover === Infinity ? ("stuck" as const) : !old ? ("fresh" as const) : cover === null ? ("old" as const) : cover > 26 ? ("much" as const) : ("selling" as const),
+    };
+  });
+  type Row = (typeof rows)[number];
+  const add = (list: Row[], f: (r: Row) => number) => list.reduce((n, r) => n + f(r), 0);
+  const summary = (list: Row[]) => ({
+    value: add(list, (r) => r.value),
+    bands: [...limits, 0].map((_, i) => add(list, (r) => r.bands[i])),
+    unknown: add(list, (r) => r.unknown),
+  });
+  const total = summary(rows);
+  const dated = total.value - total.unknown;
+  return {
+    ...total,
+    old: add(rows, (r) => r.old),
+    /** Goods of past seasons at any age and everything else older than the second limit. */
+    problem: add(rows, (r) => (past.includes(r.group) ? r.value : r.old)),
+    age: dated > 0 ? add(rows, (r) => (r.age ?? 0) * (r.value - r.unknown)) / dated : null,
+    groups: [...new Set(rows.map((r) => r.group))].map((name) => ({ name, ...summary(rows.filter((r) => r.group === name)) })),
+    /** Value older than the second limit if all units got the age of the latest or of the first receipt. */
+    byLast: add(rows, (r) => (r.lastAge !== null && r.lastAge > limits[1] ? r.value : 0)),
+    byFirst: add(rows, (r) => (r.firstAge !== null && r.firstAge > limits[1] ? r.value : 0)),
+    rows: rows.sort((a, b) => b.old - a.old || b.value - a.value),
   };
 }

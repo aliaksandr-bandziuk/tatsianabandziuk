@@ -351,6 +351,14 @@
   strong {
     color: var(--accent);
   }
+
+  /* Inventory aging: what the figures mean, under the name of the product. */
+  th small {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--grey);
+  }
 }
 
 /* WSSI planner: the grid is typed into, so its cells look like the inputs above it. */

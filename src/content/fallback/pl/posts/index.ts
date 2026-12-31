@@ -21,6 +21,7 @@ import { post as becomeRetailAnalyst } from "./become-retail-analyst";
 import { post as wssi } from "./wssi";
 import { post as markdownStrategy } from "./markdown-strategy";
 import { post as priceVolumeMix } from "./price-volume-mix";
+import { post as inventoryAging } from "./inventory-aging";
 
 /** Articles in this language, newest first by date (the blog sorts by date). */
 export const posts: Post[] = [
@@ -46,4 +47,5 @@ export const posts: Post[] = [
   wssi,
   markdownStrategy,
   priceVolumeMix,
+  inventoryAging,
 ];

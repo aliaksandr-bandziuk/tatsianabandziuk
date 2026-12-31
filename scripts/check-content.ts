@@ -16,7 +16,8 @@ import { pl } from "../src/content/fallback/pl";
 import { ru } from "../src/content/fallback/ru";
 import { CALCULATORS, CASE_SLUGS, CATEGORY_SLUGS, POSTS, SERVICE_SLUGS } from "../src/content/fallback/registry";
 import { dayToIso, lastYear, retailWeek, weeksInYear, yearStart } from "../src/content/retailCalendar";
-import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, markdownPlan, median, openToBuy, priceLadder, promotionGrowth, salesReport, salesTotals, type SalesSample, type StoreRow, solveMargin, type MarginInput, SIZE_SAMPLE, sizeReport, PVM_SAMPLE, priceVolumeMix } from "../src/content/calculators";
+import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, markdownPlan, median, openToBuy, priceLadder, promotionGrowth, salesReport, salesTotals, type SalesSample, type StoreRow, solveMargin, type MarginInput, SIZE_SAMPLE, sizeReport, PVM_SAMPLE, priceVolumeMix, AGE_SAMPLE, AGE_SAMPLE_DATE, AGE_SAMPLE_PAST, AGE_LIMITS, inventoryAge, readDays } from "../src/content/calculators";
+import { INVENTORY_AGE_TEXT } from "../src/content/inventoryAgeText";
 import { PVM_TEXT } from "../src/content/pvmText";
 import { SIZE_REPORT_TEXT } from "../src/content/sizeReportText";
 import { formatRetailMath, isRightAnswer, RETAIL_MATH_INPUTS, RETAIL_MATH_METRICS, retailMathQuestions, type RetailMathInput } from "../src/content/retailMath";
@@ -242,6 +243,23 @@ for (const patch of [{ mode: "priceFromMargin", targetMargin: 100 }, { cost: NaN
   if (Math.round((priceVolumeMix(rows)?.priceChangeAtOldUnits ?? 0) * 72000) !== 1200) err("pvm: price effect at the units sold before");
   const split = priceVolumeMix([{ name: "a", units0: 10, sales0: 90, units1: 10, sales1: 80, discount0: 10, discount1: 30 }]);
   if (split?.ticket !== 10 || split.discount !== -20 || priceVolumeMix(rows.slice(4)) !== null) err("pvm: ticket price and discount");
+}
+
+/** Inventory aging tool: the figures printed in the articles, the bands add up to the stock, dates are read right. */
+{
+  const names = INVENTORY_AGE_TEXT.en.names;
+  const receipts = AGE_SAMPLE.flatMap((r, i) => r.receipts.map(([day, units]) => ({ name: names[i], day: readDays([day])[0], units })));
+  const stock = AGE_SAMPLE.map((r, i) => ({ ...r, name: names[i], group: r.season ?? "All year" }));
+  const asOf = readDays([AGE_SAMPLE_DATE])[0];
+  const r = inventoryAge(stock, receipts, asOf, AGE_LIMITS, AGE_SAMPLE_PAST);
+  const show = r && [r.value, ...r.bands, r.old, r.problem, r.byLast, r.byFirst, Math.round(r.age ?? 0)].join("/");
+  if (show !== "30780/14600/4600/1500/10080/11580/13380/5020/16580/244") err(`inventory aging: ${show}`);
+  const missing = inventoryAge([{ name: "a", group: "", units: 10, cost: 2 }], [{ name: "a", day: asOf - 91, units: 4 }], asOf);
+  if (missing?.unknown !== 12 || missing.bands.join() !== "0,8,0,0" || missing.rows[0].signal !== "fresh" || inventoryAge([{ name: "a", group: "", units: 1, cost: 1 }], [], asOf)?.rows[0].signal !== "undated") err("inventory aging: stock without a receipt");
+  const days = (...list: string[]) => readDays(list).map((n) => (Number.isNaN(n) ? "-" : new Date(n * 864e5).toISOString().slice(0, 10))).join();
+  if (days("05/11/2026", "5.11.26", "46331", "5 Nov 2026", "Date") !== "2026-11-05,2026-11-05,2026-11-05,2026-11-05,-") err(`inventory aging: dates ${days("05/11/2026", "5.11.26", "46331", "5 Nov 2026", "Date")}`);
+  if (days("11/05/2026", "11/25/2026") !== "2026-11-05,2026-11-25") err("inventory aging: month first");
+  if (Object.values(INVENTORY_AGE_TEXT).some((t) => t.names.length !== AGE_SAMPLE.length)) err("inventory aging: names of the example");
 }
 
 /** Style and size report: the figures printed on the Power BI for fashion pages. */

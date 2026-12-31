@@ -736,3 +736,12 @@ timestamp,endpoint,cache_name,tasks,cost_usd
 2026-12-30T13:22:31.143Z,/v3/serp/google/organic/live/advanced,pvmserp-pl-analiza-odchyleń-sprzedaży-2026-12-30,1,0.004
 2026-12-30T13:22:35.326Z,/v3/serp/google/organic/live/advanced,pvmserp-pl-przyczyny-spadku-sprzedaży-2026-12-30,1,0.004
 2026-12-30T13:22:38.186Z,/v3/serp/google/organic/live/advanced,pvmserp-kz-факторный-анализ-выручки-2026-12-30,1,0.004
+2026-12-30T14:32:52.410Z,/v3/dataforseo_labs/google/keyword_overview/live,age-vol-us-2026-12-30,1,0.01692
+2026-12-30T14:32:52.859Z,/v3/dataforseo_labs/google/keyword_overview/live,age-vol-uk-2026-12-30,1,0.01512
+2026-12-30T14:32:53.163Z,/v3/dataforseo_labs/google/keyword_overview/live,age-vol-pl-2026-12-30,1,0.01332
+2026-12-30T14:32:53.580Z,/v3/dataforseo_labs/google/keyword_overview/live,age-vol-kz-2026-12-30,1,0.01284
+2026-12-30T14:32:54.102Z,/v3/dataforseo_labs/google/keyword_overview/live,age-vol-ua-2026-12-30,1,0.01332
+2026-12-30T14:32:59.572Z,/v3/serp/google/organic/live/advanced,ageserp-us-inventory-aging-report-excel-2026-12-30,1,0.004
+2026-12-30T14:33:02.700Z,/v3/serp/google/organic/live/advanced,ageserp-uk-aged-stock-2026-12-30,1,0.004
+2026-12-30T14:33:09.293Z,/v3/serp/google/organic/live/advanced,ageserp-pl-zalegający-towar-w-magazynie-2026-12-30,1,0.004
+2026-12-30T14:33:13.826Z,/v3/serp/google/organic/live/advanced,ageserp-kz-неликвидный-товар-2026-12-30,1,0.004

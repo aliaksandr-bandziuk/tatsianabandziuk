@@ -770,6 +770,13 @@ export const pl: SiteContent = {
         postKey: "price-volume-mix",
         postLabel: "Jak działa ta analiza",
       },
+      {
+        title: "Szablon wiekowania zapasów w Excelu",
+        text: "Pokazuje wartość zapasu według sezonu i wieku, średni wiek i zapas w tygodniach sprzedaży. Liczy wiek według dostaw, więc małe domówienie nie ukrywa starego towaru.",
+        files: ["wiekowanie-zapasow-szablon.xlsx"],
+        postKey: "inventory-aging",
+        postLabel: "Jak czytać wiekowanie zapasów",
+      },
     ],
     relatedTitle: "Artykuły o planowaniu zakupów i raportowaniu sprzedaży",
     faqTitle: "Darmowe szablony Excel — pytania",

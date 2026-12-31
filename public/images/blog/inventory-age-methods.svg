@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" width="720" height="460" role="img" aria-label="Share of stock older than 180 days: 16% by last receipt, 38% by FIFO, 54% by first receipt">
+<rect width="720" height="460" fill="#faf8f4"/>
+<text x="28.0" y="36.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#17181c" text-anchor="start">One stock, three ages</text>
+<text x="28.0" y="58.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#4f5a53" text-anchor="start">Stock older than 180 days out of 30,780 at cost, 30 November 2026. Invented example.</text>
+<text x="28.0" y="88.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#17181c" text-anchor="start">Age from the last receipt</text>
+<rect x="28" y="97" width="664" height="22" rx="3" fill="#e9e6dd"/>
+<rect x="28" y="97" width="108.3" height="22" rx="3" fill="#9fb0a7"/>
+<text x="144.3" y="113.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="start">5,020 · 16%</text>
+<text x="692.0" y="88.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="end">too low if stock exceeds the last delivery</text>
+<text x="28.0" y="150.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">Age from the receipts still in stock (FIFO)</text>
+<rect x="28" y="159" width="664" height="22" rx="3" fill="#e9e6dd"/>
+<rect x="28" y="159" width="249.8" height="22" rx="3" fill="#0f5c4a"/>
+<text x="285.8" y="175.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="start">11,580 · 38%</text>
+<text x="692.0" y="150.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="end">the least it can be</text>
+<text x="28.0" y="212.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#17181c" text-anchor="start">Age from the first receipt</text>
+<rect x="28" y="221" width="664" height="22" rx="3" fill="#e9e6dd"/>
+<rect x="28" y="221" width="357.7" height="22" rx="3" fill="#9fb0a7"/>
+<text x="393.7" y="237.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="start">16,580 · 54%</text>
+<text x="692.0" y="212.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="end">the most it can be</text>
+<line x1="28" y1="276" x2="692" y2="276" stroke="#d9d6cd"/>
+<text x="28.0" y="304.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#17181c" text-anchor="start">Why the last receipt hides old goods: 500 pairs of jeans in stock</text>
+<text x="28.0" y="325.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="start">The last delivery brought 100 pairs. The other 400 can only be older.</text>
+<rect x="28" y="342" width="530.2" height="46" rx="3" fill="#c08a3e"/>
+<rect x="560.2" y="342" width="131.8" height="46" rx="3" fill="#0f5c4a"/>
+<text x="293.6" y="371.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="middle">400 pairs, 667 days old</text>
+<text x="625.6" y="371.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">100 pairs, 49 days</text>
+<text x="28.0" y="408.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="start">received 1 February 2025: 800 pairs</text>
+<text x="692.0" y="408.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="end">received 12 October 2026: 100 pairs</text>
+<text x="28.0" y="438.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#17181c" text-anchor="start">By the last receipt all 500 pairs are 49 days old.</text>
+</svg>

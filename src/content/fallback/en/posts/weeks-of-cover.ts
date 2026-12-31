@@ -306,7 +306,7 @@ export const post: Post = {
         "Summing stock over weeks. Without a semi-additive measure, a quarter column adds thirteen weekly snapshots together and reports cover of several years.",
         "Leaving out-of-stock weeks in the rate of sale. Demand is understated, cover is overstated, and the replenishment goes to the wrong styles.",
         "Mixing the windows. A four-week cover on one page and a season-to-date cover on another, both labelled cover, produce two true numbers and one argument.",
-        "Turning the blank into a zero. Non-sellers then sort with the best performers and disappear from the markdown list.",
+        "Turning the blank into a zero. Non-sellers then sort with the best performers and disappear from the markdown list. An [inventory aging report](post:inventory-aging) finds them by date instead.",
         "Averaging cover across styles. The average of a cover column is not the cover of the range: divide total stock by the total rate of sale instead, which is what these measures already do at every level.",
       ],
     },

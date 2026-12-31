@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" width="720" height="460" role="img" aria-label="Udział zapasu starszego niż 180 dni: 16% według ostatniej dostawy, 38% według FIFO, 54% według pierwszej dostawy">
+<rect width="720" height="460" fill="#faf8f4"/>
+<text x="28.0" y="36.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#17181c" text-anchor="start">Jeden zapas, trzy różne wieki</text>
+<text x="28.0" y="58.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#4f5a53" text-anchor="start">Zapas starszy niż 180 dni z 30 780 w cenach zakupu, 30 listopada 2026. Przykład wymyślony.</text>
+<text x="28.0" y="88.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#17181c" text-anchor="start">Wiek od ostatniej dostawy</text>
+<rect x="28" y="97" width="664" height="22" rx="3" fill="#e9e6dd"/>
+<rect x="28" y="97" width="108.3" height="22" rx="3" fill="#9fb0a7"/>
+<text x="144.3" y="113.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="start">5020 · 16%</text>
+<text x="692.0" y="88.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="end">zaniżony, gdy zapas jest większy niż dostawa</text>
+<text x="28.0" y="150.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="start">Wiek od dostaw, które jeszcze leżą (FIFO)</text>
+<rect x="28" y="159" width="664" height="22" rx="3" fill="#e9e6dd"/>
+<rect x="28" y="159" width="249.8" height="22" rx="3" fill="#0f5c4a"/>
+<text x="285.8" y="175.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="start">11 580 · 38%</text>
+<text x="692.0" y="150.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="end">mniej być nie może</text>
+<text x="28.0" y="212.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#17181c" text-anchor="start">Wiek od pierwszej dostawy</text>
+<rect x="28" y="221" width="664" height="22" rx="3" fill="#e9e6dd"/>
+<rect x="28" y="221" width="357.7" height="22" rx="3" fill="#9fb0a7"/>
+<text x="393.7" y="237.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#17181c" text-anchor="start">16 580 · 54%</text>
+<text x="692.0" y="212.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="end">więcej być nie może</text>
+<line x1="28" y1="276" x2="692" y2="276" stroke="#d9d6cd"/>
+<text x="28.0" y="304.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#17181c" text-anchor="start">Dlaczego ostatnia dostawa ukrywa stary towar: 500 par jeansów na stanie</text>
+<text x="28.0" y="325.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#4f5a53" text-anchor="start">Ostatnia dostawa miała 100 par. Pozostałe 400 musi być starsze.</text>
+<rect x="28" y="342" width="530.2" height="46" rx="3" fill="#c08a3e"/>
+<rect x="560.2" y="342" width="131.8" height="46" rx="3" fill="#0f5c4a"/>
+<text x="293.6" y="371.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#17181c" text-anchor="middle">400 par, 667 dni</text>
+<text x="625.6" y="371.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">100 par, 49 dni</text>
+<text x="28.0" y="408.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="start">przyjęte 1 lutego 2025: 800 par</text>
+<text x="692.0" y="408.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f5a53" text-anchor="end">przyjęte 12 października 2026: 100 par</text>
+<text x="28.0" y="438.0" font-family="Inter Tight, Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#17181c" text-anchor="start">Według ostatniej dostawy wszystkie 500 par ma 49 dni.</text>
+</svg>

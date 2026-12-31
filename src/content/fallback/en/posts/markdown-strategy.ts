@@ -62,7 +62,7 @@ export const post: Post = {
     { type: "h2", id: "markdown-timing", text: "When to Mark Down: Weeks of Cover and Sell-Through" },
     { type: "p", text: "The first signal is simple: the stock lasts longer than the season." },
     { type: "formula", text: "weeks of cover = units in stock ÷ average weekly sales of the last three weeks" },
-    { type: "p", text: "400 units at 20 a week are 20 weeks of cover. With six weeks left, the product needs a decision now. The second signal is [sell-through](post:sell-through-rate) below the plan for the same week since launch." },
+    { type: "p", text: "400 units at 20 a week are 20 weeks of cover. With six weeks left, the product needs a decision now. The second signal is [sell-through](post:sell-through-rate) below the plan for the same week since launch. Goods of past seasons are easier to find in an [inventory aging report](post:inventory-aging)." },
     {
       type: "table",
       caption: "Illustrative weekly markdown review of a summer range",

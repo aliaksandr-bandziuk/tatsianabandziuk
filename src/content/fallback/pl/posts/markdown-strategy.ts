@@ -61,7 +61,7 @@ export const post: Post = {
     { type: "h2", id: "kiedy-zaczac-wyprzedaz", text: "Kiedy zacząć wyprzedaż sezonową: sygnały dla każdego modelu" },
     { type: "p", text: "Pierwszy sygnał jest prosty: zapas wystarczy na dłużej niż do końca sezonu." },
     { type: "formula", text: "tygodnie zapasu = sztuki w magazynie ÷ średnia sprzedaż tygodniowa z ostatnich trzech tygodni" },
-    { type: "p", text: "400 sztuk przy sprzedaży 20 tygodniowo to 20 tygodni zapasu. Jeśli do końca sezonu zostało sześć, decyzja jest potrzebna teraz. Drugi sygnał to [sell-through](post:sell-through-rate) niższy niż plan na ten sam tydzień od premiery." },
+    { type: "p", text: "400 sztuk przy sprzedaży 20 tygodniowo to 20 tygodni zapasu. Jeśli do końca sezonu zostało sześć, decyzja jest potrzebna teraz. Drugi sygnał to [sell-through](post:sell-through-rate) niższy niż plan na ten sam tydzień od premiery. Towar z minionych sezonów łatwiej znaleźć w [raporcie wiekowania zapasów](post:inventory-aging)." },
     {
       type: "table",
       caption: "Przykładowy tygodniowy przegląd kolekcji letniej",
