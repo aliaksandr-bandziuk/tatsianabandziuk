@@ -154,7 +154,7 @@ export const post: Post = {
     },
     { type: "p", text: "The full KPI dashboard checklist is one of the [free templates](page:free-templates)." },
     { type: "h2", id: "excel-sales-report-template", text: "Sales Report Template in Excel: Free Download" },
-    { type: "p", text: "Download the [sales report template for Excel](file:sales-report-template.xlsx), no email needed. It holds the same data and gives the same figures as the example above. Paste your sales into the Data sheet and set the period. The report compares it with last year and the plan and shows categories, stores and a 52-week chart. A separate sheet checks the data for errors. The main formulas:" },
+    { type: "p", text: "Download the [sales report template for Excel](file:sales-report-template.xlsx), no email needed. It holds the same data and gives the same figures as the example above. Paste your sales into the Data sheet and set the period. The report compares it with last year and the plan and shows categories, stores and a 52-week chart. A separate sheet checks the data for errors. For a single store the [Excel store dashboard](post:excel-store-dashboard) with a month forecast is simpler. The main formulas:" },
     {
       type: "code",
       caption: "Formulas for English-language Excel.",

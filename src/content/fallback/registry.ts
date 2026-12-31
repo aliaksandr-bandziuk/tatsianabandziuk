@@ -391,6 +391,17 @@ export const POSTS: PostPlan[] = [
     },
   },
   {
+    key: "excel-store-dashboard",
+    category: "excel",
+    serviceKey: "excel-retail-planning-models",
+    cover: "bars",
+    slugs: {
+      en: "excel-sales-dashboard-retail-store",
+      pl: "dashboard-w-excelu-dla-sklepu",
+      ru: "dashbord-v-excel-dlya-magazina",
+    },
+  },
+  {
     key: "abc-xyz",
     category: "assortment",
     serviceKey: "assortment-planning",

@@ -815,6 +815,13 @@ export const ru: SiteContent = {
         postKey: "store-kpis",
         postLabel: "Как читать показатели магазина",
       },
+      {
+        title: "Дашборд продаж магазина в Excel",
+        text: "Показывает для одного магазина план и прогноз с диапазоном, выручку по дням недели и часам, лучшие товары с запасом в неделях и товары без продаж.",
+        files: ["dashbord-magazina-excel-shablon.xlsx"],
+        postKey: "excel-store-dashboard",
+        postLabel: "Как пользоваться дашбордом",
+      },
     ],
     relatedTitle: "Статьи о бюджете закупок и отчётах по продажам",
     faqTitle: "Вопросы о бесплатных шаблонах Excel для ритейла",

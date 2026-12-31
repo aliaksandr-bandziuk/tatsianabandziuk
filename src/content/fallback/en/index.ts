@@ -811,6 +811,13 @@ export const en: SiteContent = {
         postLabel: "How to read store KPIs",
       },
       {
+        title: "Store Sales Dashboard in Excel",
+        text: "Shows for one store the plan and a forecast with its range, sales by weekday and hour, best sellers with weeks of cover and products without sales.",
+        files: ["excel-store-dashboard-template.xlsx"],
+        postKey: "excel-store-dashboard",
+        postLabel: "How to use the dashboard",
+      },
+      {
         title: "Retail Math Cheat Sheet and Calculator: 24 Formulas",
         text: "AUR, UPT, IMU, sell-through, GMROI, open-to-buy and other formulas on one example store. The PDF is one page, the Excel file calculates your own figures.",
         files: ["retail-math-cheat-sheet.pdf", "retail-math-calculator.xlsx"],

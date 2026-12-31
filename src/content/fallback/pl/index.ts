@@ -784,6 +784,13 @@ export const pl: SiteContent = {
         postKey: "store-kpis",
         postLabel: "Jak czytać wskaźniki sprzedaży",
       },
+      {
+        title: "Dashboard sprzedaży sklepu w Excelu",
+        text: "Pokazuje dla jednego sklepu plan i prognozę z zakresem, sprzedaż według dni tygodnia i godzin, najlepsze produkty z zapasem w tygodniach i towar bez sprzedaży.",
+        files: ["dashboard-sklepu-excel-szablon.xlsx"],
+        postKey: "excel-store-dashboard",
+        postLabel: "Jak korzystać z dashboardu",
+      },
     ],
     relatedTitle: "Artykuły o planowaniu zakupów i raportowaniu sprzedaży",
     faqTitle: "Darmowe szablony Excel — pytania",

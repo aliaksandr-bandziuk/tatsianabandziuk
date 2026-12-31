@@ -154,7 +154,7 @@ export const post: Post = {
     },
     { type: "p", text: "Pełna lista kontrolna dashboardu KPI jest wśród [darmowych szablonów](page:free-templates)." },
     { type: "h2", id: "raport-sprzedazy-excel", text: "Raport sprzedaży w Excelu: wzór do pobrania" },
-    { type: "p", text: "Pobierz [wzór raportu sprzedaży w Excelu](file:raport-sprzedazy-wzor.xlsx), bez podawania e-maila. Zawiera te same dane i daje te same liczby co przykład powyżej. Wklej własną sprzedaż do arkusza Dane i ustaw okres. Raport porówna go z rokiem ubiegłym i planem, pokaże kategorie, sklepy i wykres 52 tygodni. Osobny arkusz sprawdza błędy w danych. Najważniejsze wzory:" },
+    { type: "p", text: "Pobierz [wzór raportu sprzedaży w Excelu](file:raport-sprzedazy-wzor.xlsx), bez podawania e-maila. Zawiera te same dane i daje te same liczby co przykład powyżej. Wklej własną sprzedaż do arkusza Dane i ustaw okres. Raport porówna go z rokiem ubiegłym i planem, pokaże kategorie, sklepy i wykres 52 tygodni. Osobny arkusz sprawdza błędy w danych. Dla jednego sklepu prostszy będzie [dashboard w Excelu](post:excel-store-dashboard) z prognozą miesiąca. Najważniejsze wzory:" },
     {
       type: "code",
       caption: "Wzory dla polskiej wersji Excela.",

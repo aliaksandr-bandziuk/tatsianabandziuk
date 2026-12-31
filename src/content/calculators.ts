@@ -83,6 +83,7 @@ export const CALCULATOR_FIELDS: Record<CalculatorKind, { inputs: Field[]; result
   inventoryAge: { inputs: [], results: [] },
   stockPlan: { inputs: [], results: [] },
   storeKpi: { inputs: [], results: [] },
+  monthPace: { inputs: [], results: [] },
 };
 
 /* ---------- margin calculator ---------- */
@@ -792,5 +793,139 @@ export function storeKpi(input: StoreKpiRow[]) {
     /** Stores without one of the periods: opened, closed or without a visitor count. */
     left: { count: other.length, before: add(other, "before").sales, now: add(other, "now").sales },
     impossible: same.some((r) => r.before.receipts > r.before.visitors || r.now.receipts > r.now.visitors || r.before.units < r.before.receipts || r.now.units < r.now.receipts),
+  };
+}
+
+/* ---------- month pace: will the sales plan be met ---------- */
+
+/** Daily sales of the invented store in the dashboard workbook (scripts/templates/build_store_dashboard.py --days). */
+export const MONTH_PACE_SAMPLE: [string, number][] = [
+  ["2026-08-17", 701.2],
+  ["2026-08-18", 641.8],
+  ["2026-08-19", 1082.7],
+  ["2026-08-20", 969.4],
+  ["2026-08-21", 2238.9],
+  ["2026-08-22", 2895.4],
+  ["2026-08-24", 1145.4],
+  ["2026-08-25", 1053.8],
+  ["2026-08-26", 961.4],
+  ["2026-08-27", 1536],
+  ["2026-08-28", 1697.6],
+  ["2026-08-29", 2891],
+  ["2026-08-31", 1325.1],
+  ["2026-09-01", 790.7],
+  ["2026-09-02", 921],
+  ["2026-09-03", 727.8],
+  ["2026-09-04", 1651.7],
+  ["2026-09-05", 2697.7],
+  ["2026-09-07", 985.4],
+  ["2026-09-08", 1253.9],
+  ["2026-09-09", 1454.8],
+  ["2026-09-10", 1444.7],
+  ["2026-09-11", 1402.5],
+  ["2026-09-12", 2893.2],
+  ["2026-09-14", 782.2],
+  ["2026-09-15", 728.5],
+  ["2026-09-16", 1196.2],
+  ["2026-09-17", 910.4],
+  ["2026-09-18", 1346.7],
+  ["2026-09-19", 2903.8],
+  ["2026-09-21", 771.6],
+  ["2026-09-22", 1155.2],
+  ["2026-09-23", 779.5],
+  ["2026-09-24", 1348.8],
+  ["2026-09-25", 1593],
+  ["2026-09-26", 2932.7],
+  ["2026-09-28", 868.5],
+  ["2026-09-29", 1587.5],
+  ["2026-09-30", 1064.2],
+  ["2026-10-01", 1250],
+  ["2026-10-02", 1621.5],
+  ["2026-10-03", 2895.7],
+  ["2026-10-05", 823.3],
+  ["2026-10-06", 657.1],
+  ["2026-10-07", 1539.2],
+  ["2026-10-08", 1613.2],
+  ["2026-10-09", 1625],
+  ["2026-10-10", 2732.8],
+];
+export const MONTH_PACE_PLAN = 45000;
+
+/**
+ * How far four month forecasts out of five were from the result at most, by day of the month. Measured on sales of
+ * 29 real clothing and shoe stores (Zenodo 19784493): `small` is one store with 100–300 items a month, `large` all
+ * stores together, about 1,000 items a month.
+ */
+export const FORECAST_MISS: { day: number; small: number; large: number }[] = [
+  { day: 1, small: 0.6, large: 0.4 },
+  { day: 3, small: 0.52, large: 0.33 },
+  { day: 5, small: 0.44, large: 0.26 },
+  { day: 7, small: 0.34, large: 0.19 },
+  { day: 10, small: 0.26, large: 0.13 },
+  { day: 15, small: 0.23, large: 0.12 },
+  { day: 20, small: 0.13, large: 0.09 },
+  { day: 25, small: 0.09, large: 0.04 },
+  { day: 28, small: 0.06, large: 0.03 },
+];
+
+export function forecastMiss(day: number, size: "small" | "large") {
+  const i = FORECAST_MISS.findLastIndex((x) => x.day <= day);
+  const [a, b] = [FORECAST_MISS[Math.max(0, i)], FORECAST_MISS[Math.min(FORECAST_MISS.length - 1, i + 1)]];
+  return b.day > a.day ? a[size] + ((b[size] - a[size]) * (day - a.day)) / (b.day - a.day) : a[size];
+}
+
+/** 0 is Monday. Day numbers are days since 1 January 1970, a Thursday. */
+const weekday = (day: number) => (((day + 3) % 7) + 7) % 7;
+
+/**
+ * Forecast of the month from sales by day. Every weekday weighs as much as it sold on average in the last 8 weeks; a
+ * weekday with sales in fewer than half of the weeks is closed, and so is a past day of the month that is not in the
+ * list (a day without sales is in it with 0). Sales on a closed weekday are added as they are and not multiplied.
+ * The last day with sales is today. Null without sales.
+ */
+export function monthPace(rows: { day: number; sales: number }[], plan: number, size: "small" | "large") {
+  const byDay = new Map<number, number>();
+  for (const r of rows) byDay.set(r.day, (byDay.get(r.day) ?? 0) + r.sales);
+  const sold = [...byDay].filter(([, v]) => v > 0).map(([d]) => d);
+  if (!sold.length) return null;
+  const [first, today] = [Math.min(...sold), Math.max(...sold)];
+  const weekdays = Array.from({ length: 7 }, (_, w) => {
+    const all = Array.from({ length: 56 }, (_, i) => today - i).filter((d) => d >= first && weekday(d) === w);
+    const open = all.map((d) => byDay.get(d) ?? 0).filter((v) => v > 0);
+    return open.length && open.length >= all.length / 2 ? open.reduce((a, b) => a + b, 0) / open.length : 0;
+  });
+  const date = new Date(today * 864e5);
+  const start = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), 1) / 864e5;
+  const length = Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 1) / 864e5 - start;
+  const month = Array.from({ length }, (_, i) => start + i);
+  const passed = today - start + 1;
+  const weigh = (d: number) => (d <= today && !byDay.has(d) ? 0 : weekdays[weekday(d)]);
+  const weight = (list: number[]) => list.reduce((n, d) => n + weigh(d), 0);
+  const [before, after, left] = [weight(month.slice(0, passed)), weight(month), month.slice(passed)];
+  const done = month.slice(0, passed).reduce((n, d) => n + (byDay.get(d) ?? 0), 0);
+  const share = after ? before / after : 0;
+  const extra = month.slice(0, passed).reduce((n, d) => n + (weigh(d) ? 0 : (byDay.get(d) ?? 0)), 0);
+  const forecast = share ? (done - extra) / share + extra : 0;
+  const miss = forecastMiss(passed, size);
+  const [low, high] = [forecast / (1 + miss), forecast / (1 - miss)];
+  const openLeft = left.filter((d) => weekdays[weekday(d)] > 0).length;
+  const missing = Math.max(0, plan - done);
+  return {
+    today,
+    history: today - first + 1,
+    passed,
+    done,
+    planned: plan * share,
+    share,
+    forecast,
+    low,
+    high,
+    miss,
+    /** Sales so far ÷ days passed × days in the month. */
+    simple: (done / passed) * length,
+    openLeft,
+    perDay: openLeft ? missing / openLeft : 0,
+    weekdays: weekdays.map((average, w) => ({ average, left: left.filter((d) => weekday(d) === w).length, target: after > before ? (missing * average) / (after - before) : 0 })),
+    verdict: plan <= 0 ? ("none" as const) : done >= plan ? ("done" as const) : low >= plan ? ("likely" as const) : high < plan ? ("unlikely" as const) : ("early" as const),
   };
 }

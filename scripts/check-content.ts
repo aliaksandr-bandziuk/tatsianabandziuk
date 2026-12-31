@@ -16,7 +16,7 @@ import { pl } from "../src/content/fallback/pl";
 import { ru } from "../src/content/fallback/ru";
 import { CALCULATORS, CASE_SLUGS, CATEGORY_SLUGS, POSTS, SERVICE_SLUGS } from "../src/content/fallback/registry";
 import { dayToIso, lastYear, retailWeek, weeksInYear, yearStart } from "../src/content/retailCalendar";
-import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, markdownPlan, median, openToBuy, priceLadder, promotionGrowth, salesReport, salesTotals, type SalesSample, type StoreRow, solveMargin, type MarginInput, SIZE_SAMPLE, sizeReport, PVM_SAMPLE, priceVolumeMix, AGE_SAMPLE, AGE_SAMPLE_DATE, AGE_SAMPLE_PAST, AGE_LIMITS, STOCK_PLAN_SAMPLE, stockPlan, STORE_KPI_SAMPLE, storeKpi, inventoryAge, readDays } from "../src/content/calculators";
+import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, markdownPlan, median, openToBuy, priceLadder, promotionGrowth, salesReport, salesTotals, type SalesSample, type StoreRow, solveMargin, type MarginInput, SIZE_SAMPLE, sizeReport, PVM_SAMPLE, priceVolumeMix, AGE_SAMPLE, AGE_SAMPLE_DATE, AGE_SAMPLE_PAST, AGE_LIMITS, STOCK_PLAN_SAMPLE, stockPlan, STORE_KPI_SAMPLE, storeKpi, MONTH_PACE_SAMPLE, MONTH_PACE_PLAN, monthPace, inventoryAge, readDays } from "../src/content/calculators";
 import { INVENTORY_AGE_TEXT } from "../src/content/inventoryAgeText";
 import { STORE_KPI_TEXT } from "../src/content/storeKpiText";
 import { STOCK_PLAN_TEXT } from "../src/content/stockPlanText";
@@ -262,6 +262,21 @@ for (const patch of [{ mode: "priceFromMargin", targetMargin: 100 }, { cost: NaN
   if (days("05/11/2026", "5.11.26", "46331", "5 Nov 2026", "Date") !== "2026-11-05,2026-11-05,2026-11-05,2026-11-05,-") err(`inventory aging: dates ${days("05/11/2026", "5.11.26", "46331", "5 Nov 2026", "Date")}`);
   if (days("11/05/2026", "11/25/2026") !== "2026-11-05,2026-11-25") err("inventory aging: month first");
   if (Object.values(INVENTORY_AGE_TEXT).some((t) => t.names.length !== AGE_SAMPLE.length)) err("inventory aging: names of the example");
+}
+
+/** Month pace: the same figures as in the workbook; a month without its last days, a store without sales. */
+{
+  const days = readDays(MONTH_PACE_SAMPLE.map(([d]) => d));
+  const rows = MONTH_PACE_SAMPLE.map(([, sales], i) => ({ day: days[i], sales }));
+  const r = monthPace(rows, MONTH_PACE_PLAN, "large");
+  if (!r || [r.done, r.planned, r.forecast, r.low, r.high, r.simple, r.perDay].map(Math.round).join() !== "14758,15991,41530,36752,47735,45749,1680" || r.verdict !== "early") err(`month pace: ${JSON.stringify(r)}`);
+  if (r && Math.abs(r.weekdays.reduce((n, d) => n + d.target * d.left, 0) - (MONTH_PACE_PLAN - r.done)) > 0.01) err("month pace: targets of the days left do not add up to the plan");
+  // Trading Sunday: 1,000 more in the month, not 1,000 multiplied. A holiday without a row does not lower the forecast.
+  const sunday = monthPace([...rows, { day: readDays(["2026-10-04"])[0], sales: 1000 }], MONTH_PACE_PLAN, "large");
+  if (!sunday || !r || Math.abs(sunday.forecast - r.forecast - 1000) > 0.01) err("month pace: sales on a closed weekday");
+  const holiday = monthPace(rows.filter((x) => x.day !== readDays(["2026-10-03"])[0]), MONTH_PACE_PLAN, "large");
+  if (!holiday || holiday.forecast < 36000) err(`month pace: a holiday, ${holiday?.forecast}`);
+  if (monthPace([], 1, "small") !== null || monthPace(rows, 14000, "large")?.verdict !== "done" || monthPace(rows, 60000, "large")?.verdict !== "unlikely") err("month pace: verdicts");
 }
 
 /** Store KPIs: the figures printed in the articles; both calculations add up to the change in sales. */
