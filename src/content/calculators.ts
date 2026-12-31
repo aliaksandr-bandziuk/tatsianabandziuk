@@ -81,6 +81,7 @@ export const CALCULATOR_FIELDS: Record<CalculatorKind, { inputs: Field[]; result
   sizeReport: { inputs: [], results: [] },
   priceVolumeMix: { inputs: [], results: [] },
   inventoryAge: { inputs: [], results: [] },
+  stockPlan: { inputs: [], results: [] },
 };
 
 /* ---------- margin calculator ---------- */
@@ -674,5 +675,61 @@ export function inventoryAge(stock: AgeStock[], receipts: AgeReceipt[], asOf: nu
     byLast: add(rows, (r) => (r.lastAge !== null && r.lastAge > limits[1] ? r.value : 0)),
     byFirst: add(rows, (r) => (r.firstAge !== null && r.firstAge > limits[1] ? r.value : 0)),
     rows: rows.sort((a, b) => b.old - a.old || b.value - a.value),
+  };
+}
+
+/* ---------- stock plan: transfers, markdowns, reorders ---------- */
+
+/** One style in several places. Season goods have to sell out by the end of the season, the rest need a normal cover. */
+export type StockPlanStyle = { seasonal: boolean; cost: number; price: number; places: { stock: number; weekly: number }[] };
+
+/** Online shop, city centre store, shopping centre store. Names are in stockPlanText.ts, in the same order. */
+export const STOCK_PLAN_SAMPLE: StockPlanStyle[] = [
+  { seasonal: true, cost: 20, price: 55, places: [{ stock: 30, weekly: 10 }, { stock: 90, weekly: 5 }, { stock: 60, weekly: 4 }] },
+  { seasonal: true, cost: 60, price: 150, places: [{ stock: 20, weekly: 4 }, { stock: 15, weekly: 3 }, { stock: 45, weekly: 1 }] },
+  { seasonal: true, cost: 14, price: 40, places: [{ stock: 160, weekly: 6 }, { stock: 70, weekly: 2 }, { stock: 80, weekly: 2 }] },
+  { seasonal: true, cost: 22, price: 65, places: [{ stock: 10, weekly: 6 }, { stock: 8, weekly: 4 }, { stock: 4, weekly: 3 }] },
+  { seasonal: false, cost: 14, price: 45, places: [{ stock: 60, weekly: 12 }, { stock: 40, weekly: 6 }, { stock: 30, weekly: 5 }] },
+  { seasonal: false, cost: 6, price: 18, places: [{ stock: 900, weekly: 25 }, { stock: 300, weekly: 10 }, { stock: 240, weekly: 8 }] },
+];
+
+/**
+ * What each place needs until the end of the season, or for a normal cover, against what it has. Surplus first covers
+ * the gaps of the same style elsewhere. A reorder of season goods counts only the weeks left after it arrives.
+ */
+export function stockPlan(styles: StockPlanStyle[], { weeksLeft, cover, lead, change = 0 }: { weeksLeft: number; cover: number; lead: number; change?: number }) {
+  const rows = styles.map((style) => {
+    // `change`: how much the weekly sales differ from the average so far, 0.2 is 20% more.
+    const x = { ...style, places: style.places.map((p) => ({ ...p, weekly: p.weekly * (1 + change) })) };
+    const weeks = x.seasonal ? weeksLeft : cover;
+    const places = x.places.map((p) => ({ ...p, weeks: p.weekly > 0 ? p.stock / p.weekly : null, balance: Math.round(p.stock - p.weekly * weeks) }));
+    const sum = (f: (p: (typeof places)[number]) => number) => places.reduce((n, p) => n + f(p), 0);
+    const surplus = sum((p) => Math.max(0, p.balance));
+    const gap = sum((p) => Math.max(0, -p.balance));
+    const move = Math.min(surplus, gap);
+    const weekly = sum((p) => p.weekly);
+    return {
+      seasonal: x.seasonal,
+      cost: x.cost,
+      price: x.price,
+      places,
+      stock: sum((p) => p.stock),
+      weeks: weekly > 0 ? sum((p) => p.stock) / weekly : null,
+      move,
+      /** Above the need after the transfers: a markdown for season goods, no reorders for the rest. */
+      extra: surplus - move,
+      reorder: Math.round(x.seasonal ? Math.min(gap - move, weekly * Math.max(0, weeksLeft - lead)) : gap - move),
+      missing: gap - move,
+    };
+  });
+  const total = (f: (r: (typeof rows)[number]) => number) => rows.reduce((n, r) => n + f(r), 0);
+  return {
+    rows,
+    value: total((r) => r.stock * r.cost),
+    extraValue: total((r) => r.extra * r.cost),
+    move: total((r) => r.move),
+    moveSales: total((r) => r.move * r.price),
+    reorder: total((r) => r.reorder),
+    reorderCost: total((r) => r.reorder * r.cost),
   };
 }

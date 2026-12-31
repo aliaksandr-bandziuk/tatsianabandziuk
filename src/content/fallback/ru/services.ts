@@ -1,4 +1,5 @@
 import type { ConsultingFormat, Recommendation, Service, Tool } from "../../types";
+import { inventoryConsulting } from "./inventoryConsulting";
 import { powerBiFashion } from "./powerBiFashion";
 import { services as en } from "../en/services";
 import { SERVICE_SLUGS } from "../registry";
@@ -673,6 +674,7 @@ export const services: Service[] = [
         "Календарь отчётности, владельцы отчётов, определения KPI и еженедельные разборы продаж, после которых принимаются решения. Для ритейл-команд.",
     },
   },
+  inventoryConsulting,
   powerBiFashion,
 ];
 
@@ -687,8 +689,8 @@ export const formats: ConsultingFormat[] = [
   },
   {
     label: "ФОРМАТ 02",
-    title: "Проект по ассортименту, ценам или отчётности",
-    suits: "командам с одной понятной задачей: ассортиментный план, ценовая линейка, товарные данные или отчёт по продажам.",
+    title: "Проект по ассортименту, запасам, ценам или отчётности",
+    suits: "командам с одной понятной задачей: ассортиментный план, запасы, ценовая линейка, товарные данные или отчёт по продажам.",
     youGet: "работающие модели или отчёты, документацию и передачу команде.",
     duration: "4–10 недель",
     cta: "Обсудить проект",

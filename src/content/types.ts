@@ -12,7 +12,8 @@ export type ChartKind =
   | "dashboard"
   | "otbTable"
   | "completeness"
-  | "calendar";
+  | "calendar"
+  | "stockBalance";
 
 export type DashboardVariant = "bars" | "trend" | "blocks";
 export type CoverVariant = "bars" | "tag" | "swatches" | "table" | "lines";
@@ -72,7 +73,7 @@ export type Service = {
   includes: TitledText[];
   /** An industry page of another service: linked from it and from the menu, left out of the service cards. */
   parentKey?: string;
-  /** Free part of an industry page: example, tables. Shown after the problems. */
+  /** Free part of a service page: example, tables. Shown after the problems. */
   body?: ArticleBlock[];
   /** Articles shown on the page; by default the newest ones with this service key. */
   postKeys?: string[];
@@ -151,12 +152,13 @@ export type CaseStudy = {
  * - priceLadder: no labels; PriceLadderTool.tsx takes its texts from priceLadderText.ts (articles only, no page)
  * - salesReport: no labels; SalesReportExample.tsx takes its texts from salesReportText.ts and its data from public/downloads/sales-report-sample.json
  * - sizeReport: no labels; SizeReportExample.tsx takes its texts from sizeReportText.ts, the invented season is SIZE_SAMPLE in calculators.ts
+ * - stockPlan: no labels; StockPlanExample.tsx takes its texts from stockPlanText.ts (service page only)
  * - inventoryAge: no labels; InventoryAgeTool.tsx takes its texts from inventoryAgeText.ts (articles only, no page)
  * - priceVolumeMix: no labels; PvmTool.tsx takes its texts from pvmText.ts (articles only, no page)
  * - retailMath: no labels; RetailMathTool.tsx takes everything from retailMath.ts (one English article)
  */
 export type CalculatorKind =
-  "marginMarkup" | "sellThrough" | "gmroi" | "stockTurn" | "openToBuy" | "channelStock" | "retailCalendar" | "likeForLike" | "abcXyz" | "wssi" | "markdownPlan" | "priceLadder" | "salesReport" | "retailMath" | "sizeReport" | "priceVolumeMix" | "inventoryAge";
+  "marginMarkup" | "sellThrough" | "gmroi" | "stockTurn" | "openToBuy" | "channelStock" | "retailCalendar" | "likeForLike" | "abcXyz" | "wssi" | "markdownPlan" | "priceLadder" | "salesReport" | "retailMath" | "sizeReport" | "priceVolumeMix" | "inventoryAge" | "stockPlan";
 
 export type ArticleBlock =
   | { type: "p"; text: string }

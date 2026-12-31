@@ -119,7 +119,7 @@ export function ServiceCard({ lang, service, index = 0 }: { lang: string; servic
 
 export function ServicesGrid({ lang, services }: { lang: string; services: Service[] }) {
   return (
-    <div className="grid-3">
+    <div className={`grid-3 ${s.servicesGrid}`}>
       {services.map((sv, i) => (
         <ServiceCard key={sv.slug} lang={lang} service={sv} index={i} />
       ))}

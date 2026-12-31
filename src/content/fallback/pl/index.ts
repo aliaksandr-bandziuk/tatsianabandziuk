@@ -465,10 +465,10 @@ export const pl: SiteContent = {
     eyebrow: "Usługi",
     h1: "Usługi analityki w handlu i modzie",
     intro:
-      "Sześć usług analitycznych dla marek modowych, dystrybutorów i sklepów internetowych: planowanie asortymentu, analiza cen, raportowanie sprzedaży w Power BI, planowanie zakupów w Excelu, jakość danych produktowych i procesy raportowania. Analitykę można zlecić projektowo lub w stałej współpracy, bez zatrudniania analityka na etat.",
+      "Siedem usług analitycznych dla marek modowych, dystrybutorów i sklepów internetowych: planowanie asortymentu, analiza cen, raportowanie sprzedaży w Power BI, planowanie zakupów w Excelu, jakość danych produktowych, procesy raportowania i optymalizacja zapasów. Analitykę można zlecić projektowo lub w stałej współpracy, bez zatrudniania analityka na etat.",
     ctaTitle: "Porozmawiaj o tym, która usługa analityczna pasuje do Twojej firmy",
     ctaText:
-      "Napisz, gdzie raportowanie lub planowanie sprawia dziś najwięcej kłopotu. Wskażę właściwy punkt startu albo powiem wprost, że żadna z sześciu usług nie jest potrzebna.",
+      "Napisz, gdzie raportowanie lub planowanie sprawia dziś najwięcej kłopotu. Wskażę właściwy punkt startu albo powiem wprost, że żadna z siedmiu usług nie jest potrzebna.",
     recommendationTitle: "Rekomendacja współpracownika z branży mody o usługach analitycznych",
     recommendation: placeholderRec("projekcie doradczym"),
     faqTitle: "Usługi analityczne dla handlu — pytania",
@@ -857,7 +857,7 @@ export const pl: SiteContent = {
     links: [
       {
         title: "Usługi analityki w handlu i modzie",
-        text: "sześć usług i trzy formy współpracy",
+        text: "siedem usług i trzy formy współpracy",
         href: "/services",
       },
       {

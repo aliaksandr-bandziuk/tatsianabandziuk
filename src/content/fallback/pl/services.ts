@@ -1,4 +1,5 @@
 import type { ConsultingFormat, Recommendation, Service, Tool } from "../../types";
+import { inventoryConsulting } from "./inventoryConsulting";
 import { powerBiFashion } from "./powerBiFashion";
 import { services as en } from "../en/services";
 import { SERVICE_SLUGS } from "../registry";
@@ -673,6 +674,7 @@ export const services: Service[] = [
         "Kalendarz raportowy, właściciele raportów, definicje KPI i cotygodniowe przeglądy sprzedaży, które kończą się decyzjami. Dla zespołów w handlu.",
     },
   },
+  inventoryConsulting,
   powerBiFashion,
 ];
 
@@ -687,8 +689,8 @@ export const formats: ConsultingFormat[] = [
   },
   {
     label: "FORMAT 02",
-    title: "Projekt: asortyment, ceny, dane lub raportowanie",
-    suits: "zespołom z jednym jasnym problemem — planem asortymentu, cenami, danymi produktowymi w PLM lub raportem sprzedaży.",
+    title: "Projekt: asortyment, zapasy, ceny, dane lub raportowanie",
+    suits: "zespołom z jednym jasnym problemem — planem asortymentu, zapasami, cenami, danymi produktowymi w PLM lub raportem sprzedaży.",
     youGet: "działający model lub dashboard, dokumentację i przekazanie zespołowi.",
     duration: "3–12 tygodni",
     cta: "Omów projekt",

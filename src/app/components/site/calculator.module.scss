@@ -921,6 +921,19 @@
   }
 }
 
+/* Stock plan: same table without a total row, three inputs that wrap. */
+.stock tbody tr:last-child td {
+  font-weight: 400;
+
+  &[data-mark="out"] {
+    font-weight: 600;
+  }
+}
+
+.stock thead th {
+  white-space: normal;
+}
+
 .sizes [data-mark],
 .marks [data-mark] {
   &[data-mark="out"] {
@@ -1207,4 +1220,9 @@
   .quiz p {
     grid-column: 1;
   }
+}
+
+.filters.stockInputs {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  align-items: end;
 }

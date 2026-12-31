@@ -39,6 +39,11 @@ export const SERVICE_SLUGS: Record<string, Slugs> = {
     pl: "procesy-raportowania",
     ru: "otchetnost-v-ritejle",
   },
+  "retail-inventory-consulting": {
+    en: "retail-inventory-consulting",
+    pl: "optymalizacja-zapasow",
+    ru: "analiz-i-optimizaciya-zapasov",
+  },
   "power-bi-for-fashion": {
     en: "power-bi-for-fashion",
     pl: "power-bi-dla-branzy-modowej",
@@ -145,7 +150,7 @@ export const CALCULATORS: CalculatorPlan[] = [
   {
     key: "stock-turn-calculator",
     kind: "stockTurn",
-    serviceKey: "excel-retail-planning-models",
+    serviceKey: "retail-inventory-consulting",
     slugs: {
       en: "stock-turn-calculator",
       pl: "kalkulator-rotacji-zapasow",
@@ -286,7 +291,7 @@ export const POSTS: PostPlan[] = [
   {
     key: "weeks-of-cover",
     category: "power-bi",
-    serviceKey: "power-bi-dashboards",
+    serviceKey: "retail-inventory-consulting",
     cover: "lines",
     slugs: { en: "weeks-of-cover-power-bi-dax" },
   },
@@ -366,7 +371,7 @@ export const POSTS: PostPlan[] = [
   {
     key: "inventory-aging",
     category: "assortment",
-    serviceKey: "assortment-planning",
+    serviceKey: "retail-inventory-consulting",
     cover: "table",
     slugs: {
       en: "inventory-aging-report",
@@ -388,7 +393,7 @@ export const POSTS: PostPlan[] = [
   {
     key: "inventory-turnover",
     category: "excel",
-    serviceKey: "excel-retail-planning-models",
+    serviceKey: "retail-inventory-consulting",
     cover: "lines",
     slugs: {
       pl: "wskaznik-rotacji-zapasow",

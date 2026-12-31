@@ -16,6 +16,28 @@
   }
 }
 
+/* A card left alone in the last row of the grid (the 7th) takes the whole row. */
+@media (min-width: 721px) {
+  .servicesGrid > .serviceCard:last-child:nth-child(6n + 1) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 40px;
+
+    > * {
+      grid-column: 1;
+    }
+
+    > .cardChart {
+      grid-column: 2;
+      grid-row: 1 / 4;
+      margin: 0;
+      padding: 0;
+      align-self: end;
+    }
+  }
+}
+
 .cardChart {
   margin-top: auto;
   padding-top: 16px;

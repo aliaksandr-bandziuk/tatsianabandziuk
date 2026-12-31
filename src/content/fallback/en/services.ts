@@ -1,4 +1,5 @@
 import type { ConsultingFormat, Recommendation, Service, Tool } from "../../types";
+import { inventoryConsulting } from "./inventoryConsulting";
 import { powerBiFashion } from "./powerBiFashion";
 
 const rec = (topic: string): Recommendation => ({
@@ -581,6 +582,7 @@ export const services: Service[] = [
         "Retail reporting process for fashion brands: reporting calendar, KPI definitions, report owners and weekly review rituals that end in decisions.",
     },
   },
+  inventoryConsulting,
   powerBiFashion,
 ];
 
@@ -595,8 +597,8 @@ export const formats: ConsultingFormat[] = [
   },
   {
     label: "FORMAT 02",
-    title: "Retail Analytics Project: Assortment, Pricing, Data or Reporting",
-    suits: "teams with one clear problem to fix: the range plan, the price architecture, the PLM data or the KPI reporting.",
+    title: "Retail Analytics Project: Assortment, Stock, Pricing, Data or Reporting",
+    suits: "teams with one clear problem to fix: the range plan, the stock, the price architecture, the PLM data or the KPI reporting.",
     youGet: "working models or dashboards, documentation and a team handover.",
     duration: "4–10 weeks",
     cta: "Discuss a project",

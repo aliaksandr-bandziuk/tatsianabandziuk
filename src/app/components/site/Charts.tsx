@@ -62,6 +62,18 @@ export function MiniChart({ kind }: { kind: ChartKind }) {
           ))}
         </div>
       );
+    case "stockBalance": {
+      // Bars: stock in eight stores. Line: what they need. The green ones have goods to give away.
+      const bars = [[0, 9], [33, 31], [66, 12], [99, 38], [132, 6], [165, 20], [198, 35], [231, 11]];
+      return (
+        <svg className={s.svg} viewBox="0 0 260 42" preserveAspectRatio="none" aria-hidden="true">
+          {bars.map(([x, h], i) => (
+            <rect key={x} className={s.grow} x={x} y={42 - h} width="26" height={h} fill={h > 22 ? EM : MUTED} style={{ transitionDelay: `${i * 60}ms` }} />
+          ))}
+          <line x1="0" y1="20" x2="260" y2="20" stroke={GREY} strokeWidth="1.5" strokeDasharray="4 3" />
+        </svg>
+      );
+    }
     case "calendar": {
       const pattern = [1, 0, 0, 2, 1, 0, 0, 2, 1, 0, 0, 2];
       return (

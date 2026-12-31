@@ -36,7 +36,7 @@
     max-width: 760px;
   }
 
-  > ul {
+  > ul:not(.sources) {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   }

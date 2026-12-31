@@ -16,8 +16,9 @@ import { pl } from "../src/content/fallback/pl";
 import { ru } from "../src/content/fallback/ru";
 import { CALCULATORS, CASE_SLUGS, CATEGORY_SLUGS, POSTS, SERVICE_SLUGS } from "../src/content/fallback/registry";
 import { dayToIso, lastYear, retailWeek, weeksInYear, yearStart } from "../src/content/retailCalendar";
-import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, markdownPlan, median, openToBuy, priceLadder, promotionGrowth, salesReport, salesTotals, type SalesSample, type StoreRow, solveMargin, type MarginInput, SIZE_SAMPLE, sizeReport, PVM_SAMPLE, priceVolumeMix, AGE_SAMPLE, AGE_SAMPLE_DATE, AGE_SAMPLE_PAST, AGE_LIMITS, inventoryAge, readDays } from "../src/content/calculators";
+import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, markdownPlan, median, openToBuy, priceLadder, promotionGrowth, salesReport, salesTotals, type SalesSample, type StoreRow, solveMargin, type MarginInput, SIZE_SAMPLE, sizeReport, PVM_SAMPLE, priceVolumeMix, AGE_SAMPLE, AGE_SAMPLE_DATE, AGE_SAMPLE_PAST, AGE_LIMITS, STOCK_PLAN_SAMPLE, stockPlan, inventoryAge, readDays } from "../src/content/calculators";
 import { INVENTORY_AGE_TEXT } from "../src/content/inventoryAgeText";
+import { STOCK_PLAN_TEXT } from "../src/content/stockPlanText";
 import { PVM_TEXT } from "../src/content/pvmText";
 import { SIZE_REPORT_TEXT } from "../src/content/sizeReportText";
 import { formatRetailMath, isRightAnswer, RETAIL_MATH_INPUTS, RETAIL_MATH_METRICS, retailMathQuestions, type RetailMathInput } from "../src/content/retailMath";
@@ -260,6 +261,20 @@ for (const patch of [{ mode: "priceFromMargin", targetMargin: 100 }, { cost: NaN
   if (days("05/11/2026", "5.11.26", "46331", "5 Nov 2026", "Date") !== "2026-11-05,2026-11-05,2026-11-05,2026-11-05,-") err(`inventory aging: dates ${days("05/11/2026", "5.11.26", "46331", "5 Nov 2026", "Date")}`);
   if (days("11/05/2026", "11/25/2026") !== "2026-11-05,2026-11-25") err("inventory aging: month first");
   if (Object.values(INVENTORY_AGE_TEXT).some((t) => t.names.length !== AGE_SAMPLE.length)) err("inventory aging: names of the example");
+}
+
+/** Stock plan: the figures printed on the inventory service pages. */
+{
+  const show = (o: Parameters<typeof stockPlan>[1]) => {
+    const r = stockPlan(STOCK_PLAN_SAMPLE, o);
+    return [r.value, r.extraValue, r.move, r.moveSales, r.reorder, r.reorderCost, ...r.rows.map((x) => `${x.move}-${x.extra}-${x.reorder}-${x.missing}`)].join("/");
+  };
+  const base = show({ weeksLeft: 8, cover: 12, lead: 6 });
+  if (base !== "23684/10284/71/5900/172/2616/50-28-0-0/21-16-0-0/0-230-0-0/0-0-26-82/0-0-146-146/0-924-0-0") err(`stock plan: ${base}`);
+  const jumper = [-0.2, 0.2].map((change) => stockPlan(STOCK_PLAN_SAMPLE, { weeksLeft: 8, cover: 12, lead: 6, change }).rows[0].move).join("/");
+  if (jumper !== "34/64") err(`stock plan: jumper at 20% less and more sales ${jumper}`);
+  if (stockPlan(STOCK_PLAN_SAMPLE, { weeksLeft: 4, cover: 12, lead: 6 }).rows[3].reorder !== 0) err("stock plan: a reorder that arrives after the season");
+  if (Object.values(STOCK_PLAN_TEXT).some((t) => t.styles.length !== STOCK_PLAN_SAMPLE.length)) err("stock plan: names of the example");
 }
 
 /** Style and size report: the figures printed on the Power BI for fashion pages. */

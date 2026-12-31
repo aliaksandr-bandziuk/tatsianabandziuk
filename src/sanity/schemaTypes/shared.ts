@@ -72,4 +72,5 @@ export const chartOptions = [
   { title: "Open-to-buy table", value: "otbTable" },
   { title: "Attribute completeness", value: "completeness" },
   { title: "Reporting calendar", value: "calendar" },
+  { title: "Stock against the need", value: "stockBalance" },
 ];

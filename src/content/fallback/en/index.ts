@@ -482,7 +482,7 @@ export const en: SiteContent = {
     eyebrow: "Services",
     h1: "Retail and Fashion Analytics Consulting Services",
     intro:
-      "Six retail analytics consulting services for fashion brands, distributors and e-commerce retailers: assortment planning, retail pricing, Power BI dashboards, Excel planning models, product data quality and reporting processes. Each follows the same method: read the data first, agree the definitions, then build something your team can keep running.",
+      "Seven retail analytics consulting services for fashion brands, distributors and e-commerce retailers: assortment planning, retail pricing, Power BI dashboards, Excel planning models, product data quality, reporting processes and inventory analysis. Each follows the same method: read the data first, agree the definitions, then build something your team can keep running.",
     ctaTitle: "Discuss Which Retail Analytics Consulting Service Fits Your Brand",
     ctaText:
       "Tell me where the reporting or planning hurts most. I will reply with the service I would start with — or tell you honestly if none of them fits.",
@@ -902,7 +902,7 @@ export const en: SiteContent = {
     links: [
       {
         title: "Retail Analytics Consulting Services",
-        text: "six services and three formats",
+        text: "seven services and three formats",
         href: "/services",
       },
       {
