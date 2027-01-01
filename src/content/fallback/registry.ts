@@ -44,6 +44,11 @@ export const SERVICE_SLUGS: Record<string, Slugs> = {
     pl: "optymalizacja-zapasow",
     ru: "analiz-i-optimizaciya-zapasov",
   },
+  "power-bi-excel-training": {
+    en: "power-bi-excel-training-retail-teams",
+    pl: "szkolenie-power-bi-excel-dla-handlu",
+    ru: "obuchenie-power-bi-excel-dlya-ritejla",
+  },
   "power-bi-for-fashion": {
     en: "power-bi-for-fashion",
     pl: "power-bi-dla-branzy-modowej",

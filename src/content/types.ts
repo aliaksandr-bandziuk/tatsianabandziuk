@@ -154,13 +154,14 @@ export type CaseStudy = {
  * - sizeReport: no labels; SizeReportExample.tsx takes its texts from sizeReportText.ts, the invented season is SIZE_SAMPLE in calculators.ts
  * - storeKpi: no labels; StoreKpiTool.tsx takes its texts from storeKpiText.ts (articles only, no page)
  * - monthPace: no labels; MonthPaceTool.tsx takes its texts from monthPaceText.ts (articles only, no page)
+ * - skillCheck: no labels; SkillCheck.tsx takes its questions from skillCheckText.ts (training page only)
  * - stockPlan: no labels; StockPlanExample.tsx takes its texts from stockPlanText.ts (service page only)
  * - inventoryAge: no labels; InventoryAgeTool.tsx takes its texts from inventoryAgeText.ts (articles only, no page)
  * - priceVolumeMix: no labels; PvmTool.tsx takes its texts from pvmText.ts (articles only, no page)
  * - retailMath: no labels; RetailMathTool.tsx takes everything from retailMath.ts (one English article)
  */
 export type CalculatorKind =
-  "marginMarkup" | "sellThrough" | "gmroi" | "stockTurn" | "openToBuy" | "channelStock" | "retailCalendar" | "likeForLike" | "abcXyz" | "wssi" | "markdownPlan" | "priceLadder" | "salesReport" | "retailMath" | "sizeReport" | "priceVolumeMix" | "inventoryAge" | "stockPlan" | "storeKpi" | "monthPace";
+  "marginMarkup" | "sellThrough" | "gmroi" | "stockTurn" | "openToBuy" | "channelStock" | "retailCalendar" | "likeForLike" | "abcXyz" | "wssi" | "markdownPlan" | "priceLadder" | "salesReport" | "retailMath" | "sizeReport" | "priceVolumeMix" | "inventoryAge" | "stockPlan" | "storeKpi" | "monthPace" | "skillCheck";
 
 export type ArticleBlock =
   | { type: "p"; text: string }

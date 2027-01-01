@@ -72,7 +72,8 @@ export default async function ServicePage(props: { params: Promise<Params> }) {
     provider: { "@id": SERVICE_ID },
     broker: { "@id": PERSON_ID },
     areaServed: { "@type": "Place", name: "Europe" },
-    availableLanguage: ["en", "pl", "ru"],
+    // The training is held in English and Russian only (owner, 2026-12-31).
+    availableLanguage: sv.key === "power-bi-excel-training" ? ["en", "ru"] : ["en", "pl", "ru"],
   };
 
   return (

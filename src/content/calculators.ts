@@ -84,6 +84,7 @@ export const CALCULATOR_FIELDS: Record<CalculatorKind, { inputs: Field[]; result
   stockPlan: { inputs: [], results: [] },
   storeKpi: { inputs: [], results: [] },
   monthPace: { inputs: [], results: [] },
+  skillCheck: { inputs: [], results: [] },
 };
 
 /* ---------- margin calculator ---------- */

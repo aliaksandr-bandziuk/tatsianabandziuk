@@ -1239,3 +1239,98 @@
     }
   }
 }
+
+.quiz ~ .note {
+  padding-bottom: 18px;
+}
+
+/* Level check on the training page: a question, three answers and an explanation. */
+.quiz {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--line, rgba(20, 38, 31, 0.1));
+  }
+
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--text-primary);
+
+    small {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--grey);
+    }
+  }
+
+  label {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 15px;
+    line-height: 1.4;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--sand);
+    }
+
+    &[data-state="right"] {
+      background: #e4efe9;
+      font-weight: 600;
+    }
+
+    &[data-state="wrong"] {
+      background: #f8e9e7;
+      text-decoration: line-through;
+    }
+  }
+
+  /* The site-wide input style draws full-width text fields. */
+  input[type="radio"] {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    align-self: flex-start;
+    margin-top: 2px;
+    accent-color: var(--accent);
+  }
+
+  label > span {
+    flex: 1;
+    min-width: 0;
+  }
+
+  p {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--grey);
+
+    &:empty {
+      display: none;
+    }
+  }
+}

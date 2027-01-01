@@ -1,6 +1,7 @@
 import type { ConsultingFormat, Recommendation, Service, Tool } from "../../types";
 import { inventoryConsulting } from "./inventoryConsulting";
 import { powerBiFashion } from "./powerBiFashion";
+import { teamTraining } from "./teamTraining";
 
 const rec = (topic: string): Recommendation => ({
   quote: `“Placeholder recommendation text. Two or three sentences from a colleague on ${topic}, quoted with permission once the real recommendation is in place.”`,
@@ -584,6 +585,7 @@ export const services: Service[] = [
   },
   inventoryConsulting,
   powerBiFashion,
+  teamTraining,
 ];
 
 export const formats: ConsultingFormat[] = [

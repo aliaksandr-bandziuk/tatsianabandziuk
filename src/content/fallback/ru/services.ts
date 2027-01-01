@@ -1,6 +1,7 @@
 import type { ConsultingFormat, Recommendation, Service, Tool } from "../../types";
 import { inventoryConsulting } from "./inventoryConsulting";
 import { powerBiFashion } from "./powerBiFashion";
+import { teamTraining } from "./teamTraining";
 import { services as en } from "../en/services";
 import { SERVICE_SLUGS } from "../registry";
 
@@ -676,6 +677,7 @@ export const services: Service[] = [
   },
   inventoryConsulting,
   powerBiFashion,
+  teamTraining,
 ];
 
 export const formats: ConsultingFormat[] = [

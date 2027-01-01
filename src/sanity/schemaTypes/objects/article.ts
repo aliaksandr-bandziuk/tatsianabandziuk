@@ -27,6 +27,7 @@ const CALCULATOR_KINDS = [
   "stockPlan",
   "storeKpi",
   "monthPace",
+  "skillCheck",
 ];
 
 const block = (
@@ -111,7 +112,7 @@ export const articleCalculator = block(
     str("title"),
     objects("labels", [str("id", { title: "Field id" }), str("label")], {
       description:
-        "One label per input and result of this kind. Leave empty for marginMarkup, retailCalendar, openToBuy, likeForLike, abcXyz, wssi, markdownPlan, priceLadder, salesReport, retailMath, sizeReport, priceVolumeMix, inventoryAge, stockPlan, storeKpi and monthPace: their texts are in the code",
+        "One label per input and result of this kind. Leave empty for marginMarkup, retailCalendar, openToBuy, likeForLike, abcXyz, wssi, markdownPlan, priceLadder, salesReport, retailMath, sizeReport, priceVolumeMix, inventoryAge, stockPlan, storeKpi, monthPace and skillCheck: their texts are in the code",
       preview: { title: "label", subtitle: "id" },
     }),
     txt("note"),

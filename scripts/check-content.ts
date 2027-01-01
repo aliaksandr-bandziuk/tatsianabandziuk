@@ -18,6 +18,7 @@ import { CALCULATORS, CASE_SLUGS, CATEGORY_SLUGS, POSTS, SERVICE_SLUGS } from ".
 import { dayToIso, lastYear, retailWeek, weeksInYear, yearStart } from "../src/content/retailCalendar";
 import { abcXyz, averageStock, wssi, CALCULATOR_FIELDS, likeForLike, markdownPlan, median, openToBuy, priceLadder, promotionGrowth, salesReport, salesTotals, type SalesSample, type StoreRow, solveMargin, type MarginInput, SIZE_SAMPLE, sizeReport, PVM_SAMPLE, priceVolumeMix, AGE_SAMPLE, AGE_SAMPLE_DATE, AGE_SAMPLE_PAST, AGE_LIMITS, STOCK_PLAN_SAMPLE, stockPlan, STORE_KPI_SAMPLE, storeKpi, MONTH_PACE_SAMPLE, MONTH_PACE_PLAN, monthPace, inventoryAge, readDays } from "../src/content/calculators";
 import { INVENTORY_AGE_TEXT } from "../src/content/inventoryAgeText";
+import { SKILL_CHECK_TEXT } from "../src/content/skillCheckText";
 import { STORE_KPI_TEXT } from "../src/content/storeKpiText";
 import { STOCK_PLAN_TEXT } from "../src/content/stockPlanText";
 import { PVM_TEXT } from "../src/content/pvmText";
@@ -262,6 +263,14 @@ for (const patch of [{ mode: "priceFromMargin", targetMargin: 100 }, { cost: NaN
   if (days("05/11/2026", "5.11.26", "46331", "5 Nov 2026", "Date") !== "2026-11-05,2026-11-05,2026-11-05,2026-11-05,-") err(`inventory aging: dates ${days("05/11/2026", "5.11.26", "46331", "5 Nov 2026", "Date")}`);
   if (days("11/05/2026", "11/25/2026") !== "2026-11-05,2026-11-25") err("inventory aging: month first");
   if (Object.values(INVENTORY_AGE_TEXT).some((t) => t.names.length !== AGE_SAMPLE.length)) err("inventory aging: names of the example");
+}
+
+/** Level check: the same right answers in every language, and the arithmetic behind them. */
+{
+  const key = (lang: string) => SKILL_CHECK_TEXT[lang].questions.map((q) => `${q.session}${q.right}`).join();
+  if (key("pl") !== key("en") || key("ru") !== key("en") || key("en") !== "12,11,20,22,32,30,40,41") err(`skill check: answers ${key("en")}`);
+  if (Math.round((30 / (52 * 0.9 - 22)) * 100) !== 121 || Math.round((910 / 1100) * 100) !== 83) err("skill check: arithmetic");
+  if (new Date(Date.UTC(2026, 9, 10) - 364 * 864e5).toISOString().slice(0, 10) !== "2025-10-11" || new Date(Date.UTC(2025, 9, 11)).getUTCDay() !== 6) err("skill check: dates");
 }
 
 /** Month pace: the same figures as in the workbook; a month without its last days, a store without sales. */

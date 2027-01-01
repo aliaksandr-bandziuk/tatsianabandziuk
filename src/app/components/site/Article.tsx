@@ -30,6 +30,7 @@ import InventoryAgeTool from "./InventoryAgeTool";
 import PvmTool from "./PvmTool";
 import StoreKpiTool from "./StoreKpiTool";
 import MonthPaceTool from "./MonthPaceTool";
+import SkillCheck from "./SkillCheck";
 import StockPlanExample from "./StockPlanExample";
 import SizeReportExample from "./SizeReportExample";
 import RetailCalendar from "./RetailCalendar";
@@ -240,6 +241,8 @@ export async function ArticleBody({
                   <InventoryAgeTool title={b.title} note={b.note} hint={ui.calculatorHint} lang={lang} />
                 ) : b.kind === "priceVolumeMix" ? (
                   <PvmTool title={b.title} note={b.note} hint={ui.calculatorHint} lang={lang} />
+                ) : b.kind === "skillCheck" ? (
+                  <SkillCheck title={b.title} note={b.note} lang={lang} />
                 ) : b.kind === "monthPace" ? (
                   <MonthPaceTool title={b.title} note={b.note} hint={ui.calculatorHint} lang={lang} />
                 ) : b.kind === "storeKpi" ? (

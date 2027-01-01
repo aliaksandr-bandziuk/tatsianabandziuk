@@ -783,3 +783,15 @@ timestamp,endpoint,cache_name,tasks,cost_usd
 2026-12-31T12:58:26.549Z,/v3/serp/google/organic/live/advanced,xd-us-sales-run-rate-calculator-2026-12-31,1,0.004
 2026-12-31T12:58:32.658Z,/v3/serp/google/organic/live/advanced,xd-uk-retail-store-dashboard-2026-12-31,1,0.004
 2026-12-31T12:58:37.447Z,/v3/serp/google/organic/live/advanced,xd-kz-дашборд-в-excel-2026-12-31,1,0.004
+2026-12-31T14:04:01.198Z,/v3/dataforseo_labs/google/keyword_overview/live,tr-vol-us-2026-12-31,1,0.01476
+2026-12-31T14:04:01.503Z,/v3/dataforseo_labs/google/keyword_overview/live,tr-vol-uk-2026-12-31,1,0.01452
+2026-12-31T14:04:04.827Z,/v3/dataforseo_labs/google/keyword_overview/live,tr-vol-pl-2026-12-31,1,0.01356
+2026-12-31T14:04:05.206Z,/v3/dataforseo_labs/google/keyword_overview/live,tr-vol-kz-2026-12-31,1,0.01224
+2026-12-31T14:04:13.523Z,/v3/serp/google/organic/live/advanced,tr-pl-szkolenie-power-bi-dla-firm-2026-12-31,1,0.004
+2026-12-31T14:04:19.339Z,/v3/serp/google/organic/live/advanced,tr-pl-szkolenie-category-management-2026-12-31,1,0.004
+2026-12-31T14:04:48.357Z,/v3/serp/google/organic/live/advanced,tr-pl-szkolenie-analiza-sprzedaży-excel-2026-12-31,1,0
+2026-12-31T14:05:00.784Z,/v3/serp/google/organic/live/advanced,tr-uk-power-bi-training-for-retail-2026-12-31,1,0
+2026-12-31T14:05:09.848Z,/v3/serp/google/organic/live/advanced,tr-us-retail-math-training-2026-12-31,1,0.004
+2026-12-31T14:05:15.592Z,/v3/serp/google/organic/live/advanced,tr-us-merchandise-planning-training-2026-12-31,1,0.004
+2026-12-31T14:05:28.779Z,/v3/serp/google/organic/live/advanced,tr-uk-corporate-excel-training-2026-12-31,1,0.004
+2026-12-31T14:05:37.217Z,/v3/serp/google/organic/live/advanced,tr-kz-корпоративное-обучение-power-bi-2026-12-31,1,0.004

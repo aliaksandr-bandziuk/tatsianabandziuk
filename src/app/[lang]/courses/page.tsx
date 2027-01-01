@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getContent, localeParams, localizeHref, pageMetadata } from "@/content";
+import { getContent, localeParams, localizeHref, pageMetadata, serviceByKey, serviceHref } from "@/content";
 import { FaqSection, NumberedList } from "@/app/components/site/Blocks";
 import { EmailSignup } from "@/app/components/site/Forms";
 import s from "../pages.module.scss";
@@ -17,6 +17,7 @@ export default async function CoursesPage(props: { params: Promise<{ lang: strin
   const { lang } = params;
   const c = await getContent(lang);
   const p = c.courses;
+  const team = serviceByKey(c, "power-bi-excel-training");
 
   return (
     <>
@@ -62,6 +63,19 @@ export default async function CoursesPage(props: { params: Promise<{ lang: strin
           </p>
         </div>
       </section>
+      {team && (
+        <section className="container section">
+          <h2 className="h2-sm" style={{ marginBottom: 14 }} data-reveal>
+            {team.cardTitle}
+          </h2>
+          <p className="body" style={{ maxWidth: 640, marginBottom: 14 }}>
+            {team.cardText}
+          </p>
+          <Link href={serviceHref(lang, team.slug)} className="link">
+            {team.breadcrumb}
+          </Link>
+        </section>
+      )}
       {p.faq && p.faq.length > 0 && <FaqSection title={p.faqTitle ?? p.h1} items={p.faq} />}
     </>
   );
